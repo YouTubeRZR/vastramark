@@ -1599,7 +1599,7 @@
         function handleImgError(imgEl, label) {
             if (!imgEl) return;
             imgEl.onerror = null;
-            imgEl.src = ''Front.png';
+            imgEl.src = 'Front.png';
         }
 
         const $ = id => document.getElementById(id);
@@ -2190,7 +2190,7 @@
             if (!imgEl) return;
             imgEl.onerror = null;
             const z = ZODIAC_SIGNS[zodiacState.signIndex] || ZODIAC_SIGNS[0];
-            imgEl.src = '(zodiacState.side === 'back' ? (z.backImg || 'aries-back.png') : 'Front.png');
+            imgEl.src = (zodiacState.side === 'back' ? (z.backImg || 'aries-back.png') : 'Front.png');
         }
         function initZodiacSection() {
             const sg = $('zodiacSignGrid'), gp = $('zodiacGarmentPicker'), cp = $('zodiacColorSwatches'), sp = $('zodiacSizePicker');
