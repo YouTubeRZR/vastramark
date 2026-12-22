@@ -171,7 +171,6 @@
             border: 1px solid rgba(255, 255, 255, 0.95);
         }
 
-        /* Solid opaque account dropdown */
         #accountDropdown {
             background: rgba(255, 255, 255, 0.98) !important;
             backdrop-filter: blur(24px) !important;
@@ -713,7 +712,7 @@
                                 <button type="button" id="zSideBackBtn" onclick="setZodiacSide('back')" class="py-2 rounded-xl text-[11px] font-extrabold text-zinc-700 dark:text-zinc-300 transition cursor-pointer">Back Side</button>
                             </div>
                             <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-900 shadow-inner">
-                                <img id="zodiacPreviewImg" src="35337.png" onerror="handleZodiacImgError(this)" alt="Zodiac apparel preview" class="w-full h-full object-cover">
+                                <img id="zodiacPreviewImg" src="assets/zodiac/Front.png" onerror="handleZodiacImgError(this)" alt="Zodiac apparel preview" class="w-full h-full object-cover">
                                 <span id="zodiacViewBadge" class="absolute top-3 left-3 z-20 glass-strong text-[9px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full">FRONT VIEW</span>
                                 <div id="zodiacColorTint" class="absolute inset-0 mix-blend-multiply opacity-0 pointer-events-none transition-all duration-300"></div>
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15 pointer-events-none"></div>
@@ -1467,7 +1466,7 @@
         </div>
     </div>
 
-    <!-- Store Admin Panel Modal (6 Clickable Stat-Card Tabs) -->
+    <!-- Store Admin Panel Modal -->
     <div id="adminModal" class="fixed inset-0 z-[9999] hidden flex items-center justify-center p-4">
         <div onclick="closeAdminModal()" class="absolute inset-0 bg-black/55 backdrop-blur-sm"></div>
         <div class="glass-strong relative z-10 w-full max-w-4xl rounded-3xl p-5 sm:p-6 shadow-2xl max-h-[90vh] flex flex-col">
@@ -1628,6 +1627,8 @@
             }, 2400);
         }
 
+        const ZODIAC_BASE = 'assets/zodiac/';
+
         const defaultProducts = [
             { id: 1, name: 'Heavyweight Oversized Tee', category: 'Men', tier: 'Entry', price: 699, mrp: 999, stock: '240 GSM', colors: ['#18181b', '#f4f4f5', '#78716c'], img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80', rating: '4.9' },
             { id: 2, name: 'Utility Cargo Joggers', category: 'Men', tier: 'Mid', price: 1299, mrp: 1799, stock: 'Bestseller', colors: ['#3f3f46', '#18181b', '#57534e'], img: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80', rating: '4.8' },
@@ -1644,26 +1645,25 @@
             { id: 13, name: 'M.A.R.K Court Low', category: 'Footwear', tier: 'Mid', price: 1799, mrp: 2399, stock: 'In Stock', colors: ['#f4f4f5', '#18181b'], img: 'https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=600&q=80', rating: '4.8' },
             { id: 14, name: 'M.A.R.K Phantom High', category: 'Footwear', tier: 'Premium', price: 2599, mrp: 3499, stock: 'Limited', colors: ['#18181b', '#d97706'], img: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80', rating: '5.0' },
             { id: 15, name: 'M.A.R.K Cloud Slide', category: 'Footwear', tier: 'Entry', price: 899, mrp: 1299, stock: 'New Drop', colors: ['#0ea5e9', '#18181b'], img: 'https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=600&q=80', rating: '4.7' },
-            { id: 16, name: 'Plain Zodiac Essential T-Shirt', category: 'Zodiac Signs', tier: 'Entry', price: 799, mrp: 1199, stock: 'Plain 240 GSM', colors: ['#18181b', '#f4f4f5', '#1e3a8a', '#3f6212', '#7f1d1d'], img: '35337.png', rating: '4.9' },
+            { id: 16, name: 'Plain Zodiac Essential T-Shirt', category: 'Zodiac Signs', tier: 'Entry', price: 799, mrp: 1199, stock: 'Plain 240 GSM', colors: ['#18181b', '#f4f4f5', '#1e3a8a', '#3f6212', '#7f1d1d'], img: ZODIAC_BASE + 'Front.png', rating: '4.9' },
             { id: 17, name: 'Plain Zodiac Classic Shirt', category: 'Zodiac Signs', tier: 'Mid', price: 1399, mrp: 1899, stock: 'Plain Oxford', colors: ['#f4f4f5', '#1e3a8a', '#18181b', '#d6c7b2', '#52525b'], img: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80', rating: '4.8' },
             { id: 18, name: 'Plain Zodiac Fleece Hoodie', category: 'Zodiac Signs', tier: 'Mid', price: 1699, mrp: 2299, stock: 'Plain 420 GSM', colors: ['#18181b', '#f4f4f5', '#3f6212', '#7f1d1d', '#d97706'], img: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80', rating: '4.9' }
         ];
 
-        
         const ZODIAC_SIGNS = [
-    { name: 'Aries',       symbol: '♈', dates: 'Mar 21 – Apr 19', element: 'Fire',  frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/aries-back.png' },
-    { name: 'Taurus',      symbol: '♉', dates: 'Apr 20 – May 20', element: 'Earth', frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/taurus-back.png' },
-    { name: 'Gemini',      symbol: '♊', dates: 'May 21 – Jun 20', element: 'Air',   frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/gemini-back.png' },
-    { name: 'Cancer',      symbol: '♋', dates: 'Jun 21 – Jul 22', element: 'Water', frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/cancer-back.png' },
-    { name: 'Leo',         symbol: '♌', dates: 'Jul 23 – Aug 22', element: 'Fire',  frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/leo-back.png' },
-    { name: 'Virgo',       symbol: '♍', dates: 'Aug 23 – Sep 22', element: 'Earth', frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/virgo-back.png' },
-    { name: 'Libra',       symbol: '♎', dates: 'Sep 23 – Oct 22', element: 'Air',   frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/libra-back.png' },
-    { name: 'Scorpio',     symbol: '♏', dates: 'Oct 23 – Nov 21', element: 'Water', frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/scorpio-back.png' },
-    { name: 'Sagittarius', symbol: '♐', dates: 'Nov 22 – Dec 21', element: 'Fire',  frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/sagittarius-back.png' },
-    { name: 'Capricorn',   symbol: '♑', dates: 'Dec 22 – Jan 19', element: 'Earth', frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/capricorn-back.png' },
-    { name: 'Aquarius',    symbol: '♒', dates: 'Jan 20 – Feb 18', element: 'Air',   frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/aquarius-back.png' },
-    { name: 'Pisces',      symbol: '♓', dates: 'Feb 19 – Mar 20', element: 'Water', frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/pisces-back.png' }
-];
+            { name: 'Aries',       symbol: '♈', dates: 'Mar 21 – Apr 19', element: 'Fire',  frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/aries-back.png' },
+            { name: 'Taurus',      symbol: '♉', dates: 'Apr 20 – May 20', element: 'Earth', frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/taurus-back.png' },
+            { name: 'Gemini',      symbol: '♊', dates: 'May 21 – Jun 20', element: 'Air',   frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/gemini-back.png' },
+            { name: 'Cancer',      symbol: '♋', dates: 'Jun 21 – Jul 22', element: 'Water', frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/cancer-back.png' },
+            { name: 'Leo',         symbol: '♌', dates: 'Jul 23 – Aug 22', element: 'Fire',  frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/leo-back.png' },
+            { name: 'Virgo',       symbol: '♍', dates: 'Aug 23 – Sep 22', element: 'Earth', frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/virgo-back.png' },
+            { name: 'Libra',       symbol: '♎', dates: 'Sep 23 – Oct 22', element: 'Air',   frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/libra-back.png' },
+            { name: 'Scorpio',     symbol: '♏', dates: 'Oct 23 – Nov 21', element: 'Water', frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/scorpio-back.png' },
+            { name: 'Sagittarius', symbol: '♐', dates: 'Nov 22 – Dec 21', element: 'Fire',  frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/sagittarius-back.png' },
+            { name: 'Capricorn',   symbol: '♑', dates: 'Dec 22 – Jan 19', element: 'Earth', frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/capricorn-back.png' },
+            { name: 'Aquarius',    symbol: '♒', dates: 'Jan 20 – Feb 18', element: 'Air',   frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/aquarius-back.png' },
+            { name: 'Pisces',      symbol: '♓', dates: 'Feb 19 – Mar 20', element: 'Water', frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/pisces-back.png' }
+        ];
 
         const ZODIAC_PLAIN_COLORS = [
             { name: 'Black', hex: '#18181b' },
@@ -1700,7 +1700,9 @@
 
         let products = lsGet('vastra_products', defaultProducts);
         defaultProducts.forEach(dp => {
-            if (!products.some(p => p.id === dp.id)) products.push(dp);
+            const existing = products.find(p => p.id === dp.id);
+            if (!existing) products.push(dp);
+            else if (dp.id === 16 && (!existing.img || existing.img === '35337.png')) existing.img = dp.img;
         });
         let customColors = lsGet('vastra_colors', defaultColors);
         let activeCategory = 'All';
@@ -2164,7 +2166,7 @@
             $('checkoutForm')?.classList.add('hidden'); $('orderSuccess')?.classList.remove('hidden');
         }
 
-        // Zodiac Section (12 Western Zodiac Signs Horizontal Slider + Front/Back Code-Configured Images, NO Upload UI)
+        // Zodiac Section (12 Western Zodiac Signs Horizontal Slider + Front/Back Code-Configured Images)
         function scrollZodiacSlider(dir) {
             const sg = $('zodiacSignGrid');
             if (!sg) return;
@@ -2189,8 +2191,28 @@
         }
         function handleZodiacImgError(imgEl) {
             if (!imgEl) return;
-            imgEl.onerror = null;
             const z = ZODIAC_SIGNS[zodiacState.signIndex] || ZODIAC_SIGNS[0];
+            const slug = z.name.toLowerCase();
+            const isBack = zodiacState.side === 'back';
+            const candidates = isBack
+                ? [
+                    `${ZODIAC_BASE}${slug}-back.jpg`,
+                    `${ZODIAC_BASE}${slug}-back.jpeg`,
+                    `${ZODIAC_BASE}${slug}-back.webp`,
+                    `${ZODIAC_BASE}Front.png`
+                ]
+                : [
+                    `${ZODIAC_BASE}front.png`,
+                    `${ZODIAC_BASE}Front.jpg`,
+                    `${ZODIAC_BASE}Front.webp`
+                ];
+            const idx = Number(imgEl.dataset.fbIdx || 0);
+            if (idx < candidates.length) {
+                imgEl.dataset.fbIdx = String(idx + 1);
+                imgEl.src = candidates[idx];
+                return;
+            }
+            imgEl.onerror = null;
             imgEl.src = 'https://placehold.co/600x750/18181b/f4f4f5?text=' + encodeURIComponent(z.name + ' ' + zodiacState.side.toUpperCase());
         }
         function initZodiacSection() {
@@ -2200,8 +2222,8 @@
             sg.innerHTML = ZODIAC_SIGNS.map((z, i) => {
                 const isSelected = i === zodiacState.signIndex;
                 const activeSide = isSelected ? zodiacState.side : 'front';
-                const frontSrc = z.frontImg || '35337.png';
-                const backSrc = z.backImg || '35336.png';
+                const frontSrc = z.frontImg || (ZODIAC_BASE + 'Front.png');
+                const backSrc = z.backImg || `${ZODIAC_BASE}${z.name.toLowerCase()}-back.png`;
                 return `<div onclick="selectZodiacSign(${i})" class="snap-start shrink-0 w-44 sm:w-48 rounded-2xl p-2.5 text-left transition cursor-pointer flex flex-col justify-between ${isSelected ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 shadow-lg ring-2 ring-amber-500/60' : 'glass hover:bg-black/5 dark:hover:bg-white/10'}"><div class="grid grid-cols-2 gap-1.5 mb-2"><button type="button" onclick="event.stopPropagation(); selectZodiacSign(${i},'front')" class="relative aspect-[4/5] rounded-xl overflow-hidden bg-zinc-900/10 dark:bg-white/5 cursor-pointer ${isSelected && activeSide === 'front' ? 'ring-2 ring-amber-400' : ''}"><img src="${esc(frontSrc)}" onerror="handleImgError(this,'${esc(z.name)} Front')" alt="${esc(z.name)} Front" class="w-full h-full object-cover"><span class="absolute bottom-1 left-1 glass-strong text-zinc-900 dark:text-white text-[8px] font-black uppercase px-1.5 py-0.5 rounded">Front</span></button><button type="button" onclick="event.stopPropagation(); selectZodiacSign(${i},'back')" class="relative aspect-[4/5] rounded-xl overflow-hidden bg-zinc-900/10 dark:bg-white/5 cursor-pointer ${isSelected && activeSide === 'back' ? 'ring-2 ring-amber-400' : ''}"><img src="${esc(backSrc)}" onerror="handleImgError(this,'${esc(z.name)} Back')" alt="${esc(z.name)} Back" class="w-full h-full object-cover"><span class="absolute bottom-1 left-1 glass-strong text-zinc-900 dark:text-white text-[8px] font-black uppercase px-1.5 py-0.5 rounded">Back</span></button></div><div class="flex items-center justify-between"><span class="text-sm">${z.symbol}</span><span class="text-[9px] font-extrabold uppercase opacity-75">${z.element}</span></div><p class="text-xs font-black mt-0.5 truncate">${z.name}</p><p class="text-[9px] opacity-70 truncate">${z.dates}</p></div>`;
             }).join('');
             sg.scrollLeft = prevScroll;
@@ -2220,7 +2242,7 @@
             const c = ZODIAC_PLAIN_COLORS.find(x => x.hex.toLowerCase() === zodiacState.colorHex.toLowerCase()) || ZODIAC_PLAIN_COLORS[1];
             const note = ($('zodiacRecipientName')?.value || '').trim();
             const isBack = zodiacState.side === 'back';
-            const finalSrc = isBack ? (z.backImg || '35336.png') : (z.frontImg || '35337.png');
+            const finalSrc = isBack ? (z.backImg || `${ZODIAC_BASE}${z.name.toLowerCase()}-back.png`) : (z.frontImg || `${ZODIAC_BASE}Front.png`);
             const metaText = `${z.symbol} ${z.name} • ${z.dates} • ${z.element}`;
             if ($('zodiacSelectedSignMeta')) $('zodiacSelectedSignMeta').textContent = metaText;
             if ($('zodiacSelectedSignMetaMobile')) $('zodiacSelectedSignMetaMobile').textContent = metaText;
@@ -2232,7 +2254,10 @@
             if ($('zodiacPreviewTitle')) $('zodiacPreviewTitle').textContent = `${z.symbol} ${z.name} • ${g.name.replace('Plain Zodiac ', '')}`;
             if ($('zodiacPreviewSub')) $('zodiacPreviewSub').textContent = `${c.name} • ${zodiacState.recipient}${note ? ' (' + note + ')' : ''}`;
             const imgEl = $('zodiacPreviewImg');
-            if (imgEl && imgEl.getAttribute('src') !== finalSrc) imgEl.src = finalSrc;
+            if (imgEl && imgEl.getAttribute('src') !== finalSrc) {
+                imgEl.dataset.fbIdx = '0';
+                imgEl.src = finalSrc;
+            }
             const tint = $('zodiacColorTint');
             if (tint) { tint.style.backgroundColor = c.hex; tint.style.opacity = c.hex.toLowerCase() === '#f4f4f5' ? '0' : '0.25'; }
         }
@@ -2439,204 +2464,128 @@
             const good = ordersDB.filter(o => !o.cancelled), todayStr = new Date().toLocaleDateString('en-IN');
             const filtered = good.filter(o => (revFilter === 'UPI' || revFilter === 'Card' || revFilter === 'COD') ? o.method === revFilter : revFilter === 'today' ? (o.date === todayStr || o.date === '21/12/2026') : true);
             const sum = filtered.reduce((s, o) => s + (+o.total || 0), 0);
-            box.innerHTML = adminFilterBar('revFilterBar', [['all', 'All'], ['UPI', 'UPI'], ['Card', 'Card'], ['COD', 'COD'], ['today', 'Today/Recent']], revFilter, 'setRevFilter') + `<div class="glass rounded-2xl p-3.5 flex items-center justify-between text-xs font-black"><span>Filtered Revenue (${filtered.length} orders)</span><span class="text-emerald-600 dark:text-emerald-400 text-sm">₹${sum}</span></div>` + (filtered.map(o => `<div class="glass rounded-2xl p-3 flex items-center justify-between text-xs"><div><p class="font-bold">Order #${esc(o.id)} • ${esc(o.method)}</p><p class="text-[10px] text-zinc-500">${esc(o.date)} • ${esc(o.userContact)}</p></div><span class="font-black text-emerald-600 dark:text-emerald-400">₹${o.total}</span></div>`).join('') || '<p class="text-xs text-zinc-500 glass rounded-2xl p-4 text-center">No revenue records.</p>');
+            box.innerHTML = adminFilterBar('revFilterBar', [['all', 'All'], ['UPI', 'UPI'], ['Card', 'Card'], ['COD', 'COD'], ['today', 'Today/Recent']], revFilter, 'setRevFilter') + `<div class="glass rounded-2xl p-3.5 flex items-center justify-between text-xs font-black"><span>Filtered Revenue (${filtered.length} orders)</span><span class="text-emerald-600 dark:text-emerald-400 text-sm">₹${sum}</span></div>` + (filtered.map(o => `<div class="glass rounded-2xl p-3 flex items-center justify-between text-xs"><div><p class="font-bold">Order #${esc(o.id)} • ${esc(o.method)}</p><p class="text-[10px] text-zinc-500">${esc(o.date)} • ${esc(o.userContact)}</p></div><span class="font-black text-emerald-600 dark:text-emerald-400">₹${o.total}</span></div>`).join('') || '<p class="text-xs text-zinc-500 glass rounded-2xl p-4 text-center">No matching revenue orders.</p>');
+        }
+        function renderAdminPanel() {
+            const good = ordersDB.filter(o => !o.cancelled);
+            const rev = good.reduce((s, o) => s + (+o.total || 0), 0);
+            if ($('adminRevenue')) $('adminRevenue').textContent = '₹' + rev;
+            if ($('adminActiveOrders')) $('adminActiveOrders').textContent = good.length;
+            if ($('adminProductCount')) $('adminProductCount').textContent = products.length;
+            if ($('adminColorCount')) $('adminColorCount').textContent = customColors.length;
+            updateFeedbackNotificationBadges();
+            renderAdminRevenue(); renderAdminOrders(); renderAdminProducts(); renderAdminInventory(); renderAdminColors(); renderAdminFeedbacks();
         }
         function renderAdminOrders() {
             const box = $('adminOrdersList'); if (!box) return;
-            const L = ['Placed', 'Packed', 'Shipped', 'Delivered'];
-            const list = ordersDB.map((o, i) => [o, i]).filter(([o]) => orderFilter === 'active' ? (!o.cancelled && (o.statusIndex ?? 1) < 3) : orderFilter === 'pending' ? (!o.cancelled && !o.accepted) : orderFilter === 'accepted' ? (!o.cancelled && o.accepted) : orderFilter === 'delivered' ? (!o.cancelled && (o.statusIndex ?? 1) === 3) : orderFilter === 'cancelled' ? !!o.cancelled : orderFilter === 'exchange' ? !!o.exchangeRequested : true);
-            box.innerHTML = adminFilterBar('orderFilterBar', [['all', 'All'], ['active', 'Active'], ['pending', 'Pending'], ['accepted', 'Accepted'], ['delivered', 'Delivered'], ['cancelled', 'Cancelled'], ['exchange', 'Exchange Req']], orderFilter, 'setOrderFilter') + (list.map(([o, i]) => {
-                const statusIdx = o.statusIndex ?? 1, isDelivered = o.status === 'Delivered' || statusIdx === 3;
+            const list = ordersDB.filter(o => orderFilter === 'active' ? !o.cancelled : orderFilter === 'cancelled' ? !!o.cancelled : orderFilter === 'exchange' ? !!o.exchangeRequested : orderFilter === 'cod' ? o.method === 'COD' : true);
+            box.innerHTML = adminFilterBar('orderFilterBar', [['all', 'All'], ['active', 'Active'], ['cancelled', 'Cancelled'], ['exchange', 'Exchange'], ['cod', 'COD']], orderFilter, 'setOrderFilter') + (list.map(o => {
+                const idx = ordersDB.indexOf(o), statusText = o.cancelled ? 'Cancelled' : ['Placed', 'Packed', 'Shipped', 'Delivered'][o.statusIndex ?? 1];
                 const codRec = o.method === 'COD' ? getCodLimitRecord(o.userContact) : null;
-                const codBadge = codRec ? ` <span class="text-[10px] font-bold text-sky-600 dark:text-sky-400">• COD Limit: ${codRec.remainingCancels ?? 3}/${codRec.maxLimit ?? 3}</span>` : '';
-                const statusSelect = `<select onchange="updateOrderStatus(${i},this.value)" class="glass text-xs rounded-lg p-1 cursor-pointer">${L.map((l, j) => `<option value="${j}" ${j === statusIdx ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
-                const actionControls = o.cancelled ? '<b class="text-xs text-rose-500">Cancelled</b>' : isDelivered ? '<b class="text-xs text-emerald-600 dark:text-emerald-400">Delivered</b>' : o.accepted ? `${statusSelect} <button type="button" class="abtn" style="background:#e11d48" onclick="orderAct(${i},0)">Cancel</button>` : `<button type="button" class="abtn" style="background:#059669" onclick="orderAct(${i},1)">Accept</button> ${statusSelect} <button type="button" class="abtn" style="background:#e11d48" onclick="orderAct(${i},0)">Cancel</button>`;
-                return `<div class="glass rounded-2xl p-3 space-y-2"><p class="text-xs font-black">Order #${esc(o.id)} • ${esc(o.userContact)}${codBadge} ${o.exchangeRequested ? '<span class="text-amber-500">• EXCHANGE REQ</span>' : ''}</p><p class="text-[11px] text-zinc-500">${esc(o.date)} • ${o.itemsCount} item(s) • ₹${o.total} (${esc(o.method)})</p>${(o.items || []).map(it => `<p class="text-[11px] font-bold">${esc(it.name)} × ${it.qty} • Size: ${esc(it.size || 'L')}${it.zodiacSign ? ` • ♈ ${esc(it.zodiacSign)} (${esc(it.recipient || 'For Me')})` : ''}</p>`).join('')}<div class="flex flex-wrap items-center gap-2 pt-0.5">${actionControls}</div></div>`;
+                return `<div class="glass rounded-2xl p-3.5 text-xs space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><div><span class="font-black">Order #${esc(o.id)}</span> <span class="text-[10px] text-zinc-500">(${esc(o.userContact)})</span>${codRec ? ` <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">COD Limit: ${codRec.remainingCancels ?? 3}/${codRec.maxLimit ?? 3}</span>` : ''}</div><span class="font-black text-emerald-600 dark:text-emerald-400">₹${o.total} • ${esc(o.method)} • ${esc(statusText)}</span></div><div class="flex flex-wrap gap-1.5">${!o.cancelled ? `<button type="button" onclick="adminOrderAction(${idx},'accept')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-bold cursor-pointer">Accept</button><button type="button" onclick="adminOrderAction(${idx},'pack')" class="px-2.5 py-1 rounded-lg bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-[10px] font-bold cursor-pointer">Packed</button><button type="button" onclick="adminOrderAction(${idx},'ship')" class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-[10px] font-bold cursor-pointer">Shipped</button><button type="button" onclick="adminOrderAction(${idx},'deliver')" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[10px] font-bold cursor-pointer">Delivered</button><button type="button" onclick="adminOrderAction(${idx},'cancel')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[10px] font-bold cursor-pointer">Cancel</button>` : `<button type="button" onclick="adminOrderAction(${idx},'restore')" class="px-2.5 py-1 rounded-lg bg-amber-500 text-zinc-950 text-[10px] font-bold cursor-pointer">Restore</button>`}</div></div>`;
             }).join('') || '<p class="text-xs text-zinc-500 glass rounded-2xl p-4 text-center">No matching orders.</p>');
+        }
+        function adminOrderAction(idx, act) {
+            const o = ordersDB[idx]; if (!o) return;
+            if (act === 'accept') { o.accepted = true; o.cancelled = false; }
+            if (act === 'pack') { o.statusIndex = 1; o.cancelled = false; }
+            if (act === 'ship') { o.statusIndex = 2; o.cancelled = false; }
+            if (act === 'deliver') { o.statusIndex = 3; o.cancelled = false; awardCodDeliveryQuota(o); }
+            if (act === 'cancel') { o.cancelled = true; applyCodCancelPenalty(o); }
+            if (act === 'restore') o.cancelled = false;
+            saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${o.id} updated`);
         }
         function renderAdminProducts() {
             const box = $('adminProductsList'); if (!box) return;
-            const list = products.filter(p => prodFilter === 'low' ? (inv[p.id]?.qty ?? 10) <= 3 : prodFilter !== 'all' ? p.category === prodFilter : true);
-            box.innerHTML = adminFilterBar('prodFilterBar', [['all', 'All'], ['low', 'Low Stock'], ['Men', 'Men'], ['Women', 'Women'], ['Kids', 'Kids'], ['Footwear', 'Footwear'], ['Zodiac Signs', 'Zodiac Signs']], prodFilter, 'setProdFilter') + (list.map(p => `<div class="glass rounded-2xl p-3 flex items-center justify-between gap-2 text-xs"><div class="flex items-center gap-2.5 min-w-0"><img src="${p.img}" onerror="handleImgError(this,'V')" class="w-10 h-11 rounded-xl object-cover shrink-0"><div class="min-w-0"><p class="font-bold truncate">${esc(p.name)}</p><p class="text-[10px] text-zinc-500">${esc(p.category)} • ₹${p.price} • Stock: ${inv[p.id]?.qty ?? 10}</p></div></div><button type="button" onclick="restock5(${p.id})" class="abtn" style="background:#059669">+5 Stock</button></div>`).join('') || '<p class="text-xs text-zinc-500 glass rounded-2xl p-4 text-center">No products.</p>');
+            const list = products.filter(p => prodFilter === 'all' ? true : p.category === prodFilter);
+            box.innerHTML = adminFilterBar('prodFilterBar', [['all', 'All'], ['Men', 'Men'], ['Women', 'Women'], ['Kids', 'Kids'], ['Footwear', 'Footwear'], ['Zodiac Signs', 'Zodiac Signs']], prodFilter, 'setProdFilter') + list.map(p => `<div class="glass rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs"><div class="flex items-center gap-2.5 min-w-0"><img src="${p.img}" onerror="handleImgError(this,'${esc(p.name)}')" class="w-10 h-12 rounded-xl object-cover shrink-0"><div class="min-w-0"><p class="font-bold truncate">${esc(p.name)}</p><p class="text-[10px] text-zinc-500">${esc(p.category)} • ₹${p.price}</p></div></div><div class="flex items-center gap-1.5"><input id="admPrice_${p.id}" type="number" value="${p.price}" class="w-20 glass px-2 py-1 rounded-lg text-xs"><button type="button" onclick="adminSavePrice(${p.id})" class="px-2.5 py-1 rounded-lg bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-[10px] font-bold cursor-pointer">Save</button><button type="button" onclick="adminDeleteProduct(${p.id})" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[10px] font-bold cursor-pointer">Del</button></div></div>`).join('');
         }
-        function updateOrderStatus(idx, val) {
-            if (!ordersDB[idx]) return;
-            const newStatus = Number(val); ordersDB[idx].statusIndex = newStatus;
-            if (newStatus === 3) awardCodDeliveryQuota(ordersDB[idx]);
-            saveAuthState(); syncOpenAccountOrdersIfVisible(); renderAdminPanel(); showToast('Status updated!');
+        function adminSavePrice(id) { const p = products.find(x => x.id === id), v = Number($('admPrice_' + id)?.value || 0); if (!p || v < 50) return; p.price = v; lsSet('vastra_products', products); renderProducts(); renderAdminPanel(); showToast('Price updated'); }
+        function adminDeleteProduct(id) { products = products.filter(x => x.id !== id); lsSet('vastra_products', products); renderProducts(); renderAdminPanel(); showToast('Product removed'); }
+        function adminAddProduct(e) {
+            e.preventDefault();
+            const name = ($('admProdName')?.value || '').trim(), cat = $('admProdCat')?.value || 'Men', price = Number($('admProdPrice')?.value || 0), badge = ($('admProdBadge')?.value || '').trim() || 'New Drop';
+            if (!name || price < 99) return;
+            const id = Math.max(0, ...products.map(p => p.id)) + 1;
+            products.unshift({ id, name, category: cat, tier: price < 1000 ? 'Entry' : price < 2000 ? 'Mid' : 'Premium', price, mrp: Math.round(price * 1.3), stock: badge, colors: ['#18181b', '#f4f4f5'], img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80', rating: '4.9' });
+            inv[id] = { qty: 10, min: 3 }; lsSet('vastra_inv', inv); lsSet('vastra_products', products);
+            e.target.reset(); renderProducts(); renderAdminPanel(); showToast('Added to catalog!');
         }
+        function syncInventory() { products.forEach(p => { if (!inv[p.id]) inv[p.id] = { qty: 10, min: 3 }; }); lsSet('vastra_inv', inv); }
         function renderAdminInventory() {
-            const kpiBox = $('adminInvKPIs'), listBox = $('adminInvList'); if (!kpiBox || !listBox) return;
-            let totalUnits = 0, inStock = 0, lowStock = 0, outStock = 0;
-            products.forEach(p => { const q = inv[p.id]?.qty ?? 10; totalUnits += q; if (q === 0) outStock++; else if (q <= 3) lowStock++; else inStock++; });
+            syncInventory();
+            const totalUnits = products.reduce((s, p) => s + (+inv[p.id]?.qty || 0), 0);
+            const lowCount = products.filter(p => (+inv[p.id]?.qty || 0) <= (+inv[p.id]?.min ?? 3) && (+inv[p.id]?.qty || 0) > 0).length;
+            const outCount = products.filter(p => (+inv[p.id]?.qty || 0) <= 0).length;
             if ($('adminInvTotalUnits')) $('adminInvTotalUnits').textContent = totalUnits;
-            if ($('adminInvLowBadge')) $('adminInvLowBadge').textContent = `${lowStock + outStock} low/out`;
-            kpiBox.innerHTML = `<div class="glass rounded-2xl p-2.5 text-center"><p class="text-base font-black text-sky-600 dark:text-sky-400">${totalUnits}</p><p class="text-[9px] font-bold uppercase text-zinc-500">Total Units</p></div><div class="glass rounded-2xl p-2.5 text-center"><p class="text-base font-black text-emerald-600 dark:text-emerald-400">${inStock}</p><p class="text-[9px] font-bold uppercase text-zinc-500">In Stock</p></div><div class="glass rounded-2xl p-2.5 text-center"><p class="text-base font-black text-amber-500">${lowStock}</p><p class="text-[9px] font-bold uppercase text-zinc-500">Low (≤3)</p></div><div class="glass rounded-2xl p-2.5 text-center"><p class="text-base font-black text-rose-500">${outStock}</p><p class="text-[9px] font-bold uppercase text-zinc-500">Out of Stock</p></div>`;
-            const list = products.filter(p => { const q = inv[p.id]?.qty ?? 10; return invFilter === 'instock' ? q > 3 : invFilter === 'low' ? (q > 0 && q <= 3) : invFilter === 'out' ? q === 0 : invFilter !== 'all' ? p.category === invFilter : true; });
-            listBox.innerHTML = adminFilterBar('invFilterBar', [['all', 'All'], ['instock', 'In Stock'], ['low', 'Low Stock'], ['out', 'Out of Stock'], ['Men', 'Men'], ['Women', 'Women'], ['Kids', 'Kids'], ['Footwear', 'Footwear'], ['Zodiac Signs', 'Zodiac Signs']], invFilter, 'setInvFilter') + list.map(p => { const q = inv[p.id]?.qty ?? 10; return `<div class="glass rounded-2xl p-3 flex items-center justify-between gap-2 text-xs"><div class="min-w-0"><p class="font-bold truncate">${esc(p.name)}</p><p class="text-[10px] text-zinc-500">${esc(p.category)} • ₹${p.price}</p></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="invDelta(${p.id},-1)" class="abtn" style="background:#e11d48">-1</button><span class="font-black text-xs w-14 text-center ${q === 0 ? 'text-rose-500' : q <= 3 ? 'text-amber-500' : 'text-emerald-600 dark:text-emerald-400'}">${q} left</span><button type="button" onclick="invDelta(${p.id},1)" class="abtn" style="background:#059669">+1</button><button type="button" onclick="invDelta(${p.id},5)" class="abtn">+5</button></div></div>`; }).join('');
+            if ($('adminInvLowBadge')) $('adminInvLowBadge').textContent = (lowCount + outCount) + ' low';
+            if ($('adminInvKPIs')) $('adminInvKPIs').innerHTML = `<div class="glass rounded-xl p-2.5 text-center"><p class="text-sm font-black">${totalUnits}</p><p class="text-[9px] text-zinc-500 uppercase">Total Units</p></div><div class="glass rounded-xl p-2.5 text-center"><p class="text-sm font-black text-emerald-600">${products.length - lowCount - outCount}</p><p class="text-[9px] text-zinc-500 uppercase">Healthy</p></div><div class="glass rounded-xl p-2.5 text-center"><p class="text-sm font-black text-amber-500">${lowCount}</p><p class="text-[9px] text-zinc-500 uppercase">Low Stock</p></div><div class="glass rounded-xl p-2.5 text-center"><p class="text-sm font-black text-rose-500">${outCount}</p><p class="text-[9px] text-zinc-500 uppercase">Out</p></div>`;
+            const list = products.filter(p => { const q = +(inv[p.id]?.qty || 0), m = +(inv[p.id]?.min ?? 3); return invFilter === 'low' ? (q > 0 && q <= m) : invFilter === 'out' ? q <= 0 : true; });
+            if ($('adminInvList')) $('adminInvList').innerHTML = adminFilterBar('invFilterBar', [['all', 'All'], ['low', 'Low Stock'], ['out', 'Out of Stock']], invFilter, 'setInvFilter') + list.map(p => {
+                const q = +(inv[p.id]?.qty || 0), m = +(inv[p.id]?.min ?? 3), st = q <= 0 ? 'OUT' : q <= m ? 'LOW' : 'OK';
+                return `<div class="glass rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs"><div><p class="font-bold">${esc(p.name)} <span class="text-[9px] font-black px-2 py-0.5 rounded-full ${st === 'OK' ? 'bg-emerald-500/15 text-emerald-600' : st === 'LOW' ? 'bg-amber-500/15 text-amber-600' : 'bg-rose-500/15 text-rose-600'}">${st}</span></p><p class="text-[10px] text-zinc-500">${esc(p.category)} • Min: ${m}</p></div><div class="flex items-center gap-1.5"><button type="button" onclick="adjustStock(${p.id},-1)" class="w-7 h-7 rounded-lg glass font-black cursor-pointer">-</button><span class="w-8 text-center font-black">${q}</span><button type="button" onclick="adjustStock(${p.id},1)" class="w-7 h-7 rounded-lg glass font-black cursor-pointer">+</button><button type="button" onclick="adjustStock(${p.id},5)" class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-bold cursor-pointer">+5</button></div></div>`;
+            }).join('');
         }
-        function invDelta(id, d) { inv[id] = { qty: Math.max(0, (inv[id]?.qty ?? 10) + d) }; lsSet('vastra_inv', inv); renderAdminPanel(); renderProducts(); showToast('Stock updated!'); }
-        function restockAllLow() { products.forEach(p => { const q = inv[p.id]?.qty ?? 10; if (q <= 3) inv[p.id] = { qty: q + 5 }; }); lsSet('vastra_inv', inv); renderAdminPanel(); renderProducts(); showToast('Low-stock items restocked (+5)!'); }
+        function adjustStock(id, d) { syncInventory(); inv[id].qty = Math.max(0, (inv[id].qty || 0) + d); lsSet('vastra_inv', inv); renderAdminInventory(); }
+        function restockAllLow() { syncInventory(); products.forEach(p => { if ((inv[p.id]?.qty || 0) <= (inv[p.id]?.min ?? 3)) inv[p.id].qty += 5; }); lsSet('vastra_inv', inv); renderAdminInventory(); showToast('Low-stock items restocked!'); }
         function renderAdminColors() {
-            if ($('adminColorCount')) $('adminColorCount').textContent = customColors.length;
             const grid = $('adminCustomColorsGrid');
-            if (grid) grid.innerHTML = customColors.map((c, i) => `<div class="glass rounded-xl px-3 py-1.5 flex items-center gap-2 text-xs"><span class="w-4 h-4 rounded-full border border-black/20 shrink-0" style="background:${esc(c.hex)}"></span><span class="font-bold">${esc(c.name)}</span><span class="text-[10px] font-mono text-zinc-500">${esc(c.hex)}</span>${customColors.length > 1 ? `<button type="button" onclick="adminRemoveCustomColor(${i})" class="text-rose-500 font-black ml-1 cursor-pointer">✕</button>` : ''}</div>`).join('');
+            if (grid) grid.innerHTML = customColors.map((c, i) => `<span class="glass rounded-full px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full border border-black/20" style="background:${esc(c.hex)}"></span>${esc(c.name)} <button type="button" onclick="adminRemoveCustomColor(${i})" class="text-rose-500 font-black cursor-pointer">×</button></span>`).join('');
             const sel = $('admColorProdSelect');
-            if (sel) { const prev = sel.value; sel.innerHTML = products.map(p => `<option value="${p.id}">#${p.id} ${esc(p.name)} (${esc(p.category)})</option>`).join(''); if (prev && products.some(p => String(p.id) === String(prev))) sel.value = prev; }
+            if (sel) { const prev = sel.value; sel.innerHTML = products.map(p => `<option value="${p.id}">${esc(p.name)} (${esc(p.category)})</option>`).join(''); if (prev) sel.value = prev; }
             renderAdminProductColors();
         }
         function adminAddCustomColor(e) {
             e.preventDefault();
             const hex = ($('admColorHex')?.value || '').trim(), name = ($('admColorName')?.value || '').trim();
-            if (!/^#[0-9A-Fa-f]{6}$/.test(hex) || !name) return showToast('Enter valid #RRGGBB hex and color name.');
-            if (customColors.some(c => c.hex.toLowerCase() === hex.toLowerCase())) return showToast('Color already exists.');
-            customColors.push({ name, hex }); lsSet('vastra_colors', customColors); customState.color = hex;
-            if ($('admColorName')) $('admColorName').value = '';
-            renderAdminColors(); initCustomStudio(); showToast(`Color ${name} added!`);
+            if (!/^#[0-9A-Fa-f]{6}$/.test(hex) || !name) return;
+            customColors.push({ name, hex }); lsSet('vastra_colors', customColors);
+            if ($('admColorName')) $('admColorName').value = ''; initCustomStudio(); renderAdminPanel(); showToast('Fabric color added!');
         }
-        function adminRemoveCustomColor(idx) {
-            if (customColors.length <= 1) return showToast('Keep at least one color.');
-            const removed = customColors[idx]; customColors.splice(idx, 1); lsSet('vastra_colors', customColors);
-            if (removed && customState.color.toLowerCase() === removed.hex.toLowerCase()) customState.color = customColors[0].hex;
-            renderAdminColors(); initCustomStudio(); showToast('Color removed.');
-        }
+        function adminRemoveCustomColor(i) { customColors.splice(i, 1); lsSet('vastra_colors', customColors); initCustomStudio(); renderAdminPanel(); }
         function renderAdminProductColors() {
-            const sel = $('admColorProdSelect'), box = $('adminProductColorsList'); if (!sel || !box) return;
-            const p = products.find(x => String(x.id) === String(sel.value)) || products[0]; if (!p) return;
-            p.colors = Array.isArray(p.colors) ? p.colors : ['#18181b'];
-            box.innerHTML = p.colors.map((hex, i) => `<div class="glass rounded-xl px-2.5 py-1.5 flex items-center gap-1.5 text-xs"><span class="w-4 h-4 rounded-full border border-black/20" style="background:${esc(hex)}"></span><span class="font-mono text-[10px]">${esc(hex)}</span>${p.colors.length > 1 ? `<button type="button" onclick="adminRemoveProductColor(${p.id},${i})" class="text-rose-500 font-black cursor-pointer">✕</button>` : ''}</div>`).join('');
+            const id = Number($('admColorProdSelect')?.value || 0), p = products.find(x => x.id === id), box = $('adminProductColorsList');
+            if (!p || !box) return;
+            box.innerHTML = (p.colors || []).map((hex, i) => `<span class="glass rounded-full px-3 py-1 text-[11px] font-mono inline-flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full border border-black/20" style="background:${esc(hex)}"></span>${esc(hex)} <button type="button" onclick="adminRemoveProductColor(${p.id},${i})" class="text-rose-500 font-black cursor-pointer">×</button></span>`).join('');
         }
-        function adminAddProductColor(hex) {
-            const sel = $('admColorProdSelect'); if (!sel) return;
-            const p = products.find(x => String(x.id) === String(sel.value)); if (!p) return;
-            const clean = String(hex || '').trim(); if (!/^#[0-9A-Fa-f]{6}$/.test(clean)) return showToast('Invalid hex.');
-            p.colors = Array.isArray(p.colors) ? p.colors : [];
-            if (p.colors.some(c => c.toLowerCase() === clean.toLowerCase())) return showToast('Variant already on product.');
-            p.colors.push(clean); lsSet('vastra_products', products); renderAdminProductColors(); renderProducts(); showToast('Variant added!');
-        }
-        function adminRemoveProductColor(prodId, idx) {
-            const p = products.find(x => x.id === prodId); if (!p || !Array.isArray(p.colors) || p.colors.length <= 1) return showToast('Keep at least 1 variant.');
-            p.colors.splice(idx, 1); lsSet('vastra_products', products); renderAdminProductColors(); renderProducts(); showToast('Variant removed.');
-        }
+        function adminAddProductColor(hex) { const id = Number($('admColorProdSelect')?.value || 0), p = products.find(x => x.id === id); if (!p) return; p.colors = p.colors || []; p.colors.push(hex); lsSet('vastra_products', products); renderProducts(); renderAdminProductColors(); showToast('Variant added!'); }
+        function adminRemoveProductColor(id, i) { const p = products.find(x => x.id === id); if (!p) return; p.colors.splice(i, 1); lsSet('vastra_products', products); renderProducts(); renderAdminProductColors(); }
         function renderAdminFeedbacks() {
             const box = $('adminFeedbackList'); if (!box) return;
-            const list = feedbacksDB.filter(f => fbFilter === 'unread' ? (!f.reply || !String(f.reply).trim()) : fbFilter === 'replied' ? !!(f.reply && String(f.reply).trim()) : fbFilter === '5star' ? Number(f.rating) === 5 : true);
-            box.innerHTML = adminFilterBar('fbFilterBar', [['all', 'All'], ['unread', 'Unread'], ['replied', 'Replied'], ['5star', '5★']], fbFilter, 'setFbFilter') + (list.length ? list.map(f => `<div class="glass rounded-2xl p-4 space-y-2 text-xs"><div class="flex items-center justify-between gap-2"><div><span class="font-black">${esc(f.name)}</span><span class="text-[10px] text-zinc-500 ml-2">${esc(f.topic)} • ${'★'.repeat(f.rating)}${'☆'.repeat(5 - f.rating)}</span></div><span class="text-[10px] text-zinc-500">${esc(f.date)}</span></div><p class="text-zinc-700 dark:text-zinc-300">${esc(f.message)}</p>${f.reply ? `<div class="glass rounded-xl p-2.5 text-[11px] text-emerald-700 dark:text-emerald-300"><b>Admin Reply:</b> ${esc(f.reply)}</div>` : ''}<div class="flex gap-2 pt-1"><input id="fbReplyInput_${f.id}" type="text" value="${esc(f.reply || '')}" placeholder="Write a reply..." class="flex-1 glass px-3 py-1.5 rounded-xl text-xs focus:outline-none"><button type="button" onclick="replyFeedback(${f.id})" class="bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-[10px] font-bold uppercase px-3 py-1.5 rounded-xl cursor-pointer">Save Reply</button></div></div>`).join('') : '<p class="text-xs text-zinc-500 glass rounded-2xl p-4 text-center">No customer feedback yet.</p>');
+            const list = feedbacksDB.filter(f => fbFilter === 'unread' ? (!f.reply || !String(f.reply).trim()) : fbFilter === 'replied' ? !!(f.reply && String(f.reply).trim()) : true);
+            box.innerHTML = adminFilterBar('fbFilterBar', [['all', 'All'], ['unread', 'Unread'], ['replied', 'Replied']], fbFilter, 'setFbFilter') + (list.map(f => {
+                const idx = feedbacksDB.indexOf(f), isUnread = !f.reply || !String(f.reply).trim();
+                return `<div class="glass rounded-2xl p-4 text-xs space-y-2.5"><div class="flex flex-wrap items-center justify-between gap-2"><div><span class="font-black">${esc(f.name)}</span> ${isUnread ? '<span class="ml-1 text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-500">New</span>' : '<span class="ml-1 text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600">Replied</span>'}<span class="text-[10px] text-zinc-500 ml-1.5">${esc(f.topic)} • ${esc(f.date)}</span></div><span class="text-amber-500 font-bold">${'★'.repeat(f.rating || 5)}</span></div><p class="text-zinc-700 dark:text-zinc-300">${esc(f.message)}</p><div class="flex gap-2"><input id="fbReply_${idx}" type="text" value="${esc(f.reply || '')}" placeholder="Write admin reply..." class="flex-1 glass px-3 py-1.5 rounded-xl text-xs"><button type="button" onclick="adminSaveFeedbackReply(${idx})" class="px-3 py-1.5 rounded-xl bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-[10px] font-bold cursor-pointer">Save Reply</button></div></div>`;
+            }).join('') || '<p class="text-xs text-zinc-500 glass rounded-2xl p-4 text-center">No matching feedback.</p>');
         }
-        function replyFeedback(id) {
-            const inp = $('fbReplyInput_' + id), fb = feedbacksDB.find(x => x.id === id);
-            if (!inp || !fb) return;
-            fb.reply = inp.value.trim(); lsSet('vastra_feedbacks', feedbacksDB);
-            updateFeedbackNotificationBadges(); renderAdminFeedbacks(); showToast('Reply saved!');
-        }
-        function renderAdminPanel() {
-            const rev = ordersDB.filter(o => !o.cancelled).reduce((s, o) => s + (+o.total || 0), 0);
-            const active = ordersDB.filter(o => !o.cancelled && (o.statusIndex ?? 1) < 3).length;
-            if ($('adminRevenue')) $('adminRevenue').textContent = '₹' + rev;
-            if ($('adminActiveOrders')) $('adminActiveOrders').textContent = active;
-            if ($('adminProductCount')) $('adminProductCount').textContent = products.length;
-            updateFeedbackNotificationBadges();
-            renderAdminRevenue(); renderAdminOrders(); renderAdminProducts(); renderAdminInventory(); renderAdminColors(); renderAdminFeedbacks();
-        }
-        function orderAct(i, accept) {
-            const o = ordersDB[i]; if (!o) return;
-            if (accept) o.accepted = true;
-            else { o.cancelled = true; o.accepted = false; if (o.method === 'COD') applyCodCancelPenalty(o); }
-            saveAuthState(); syncOpenAccountOrdersIfVisible(); renderAdminPanel(); showToast(accept ? 'Order accepted!' : 'Order cancelled.');
-        }
-        function restock5(id) { inv[id] = { qty: (inv[id]?.qty ?? 10) + 5 }; lsSet('vastra_inv', inv); renderAdminPanel(); renderProducts(); showToast('Stock +5 added!'); }
-        function adminAddProduct(e) {
-            e.preventDefault();
-            const name = ($('admProdName')?.value || '').trim(), category = $('admProdCat')?.value || 'Men', price = Number($('admProdPrice')?.value || 0), stock = ($('admProdBadge')?.value || '').trim() || 'New Drop';
-            if (!name || price < 99) return;
-            const newId = Math.max(0, ...products.map(p => p.id)) + 1;
-            products.unshift({ id: newId, name, category, tier: price >= 2000 ? 'Premium' : price >= 1000 ? 'Mid' : 'Entry', price, mrp: Math.round(price * 1.3), stock, colors: ['#18181b', '#f4f4f5'], img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80', rating: '4.9' });
-            inv[newId] = { qty: 10 }; lsSet('vastra_products', products); lsSet('vastra_inv', inv);
-            e.target.reset(); renderProducts(); renderAdminPanel(); showToast(`${name} added to catalog!`);
-        }
+        function adminSaveFeedbackReply(idx) { const f = feedbacksDB[idx]; if (!f) return; f.reply = ($('fbReply_' + idx)?.value || '').trim(); lsSet('vastra_feedbacks', feedbacksDB); updateFeedbackNotificationBadges(); renderAdminFeedbacks(); showToast('Reply saved!'); }
         function exportCSV(type) {
-            let csv = '';
-            if (type === 'orders') csv = 'ID,User,Date,Total,Method,Cancelled,StatusIndex\n' + ordersDB.map(o => `${o.id},"${o.userContact}",${o.date},${o.total},${o.method},${o.cancelled},${o.statusIndex}`).join('\n');
-            else if (type === 'feedback') csv = 'ID,Name,Topic,Rating,Message,Reply\n' + feedbacksDB.map(f => `${f.id},"${f.name}","${f.topic}",${f.rating},"${(f.message || '').replace(/"/g, '""')}","${(f.reply || '').replace(/"/g, '""')}"`).join('\n');
-            else csv = 'ID,Name,Category,Price,Stock\n' + products.map(p => `${p.id},"${p.name}",${p.category},${p.price},${inv[p.id]?.qty ?? 10}`).join('\n');
+            const rows = type === 'orders' ? [['Order ID', 'Contact', 'Date', 'Method', 'Total', 'Status'], ...ordersDB.map(o => [o.id, o.userContact, o.date, o.method, o.total, o.cancelled ? 'Cancelled' : 'Active'])]
+                : type === 'feedback' ? [['Name', 'Topic', 'Rating', 'Message', 'Reply'], ...feedbacksDB.map(f => [f.name, f.topic, f.rating, f.message, f.reply || ''])]
+                : [['ID', 'Name', 'Category', 'Price', 'Stock'], ...products.map(p => [p.id, p.name, p.category, p.price, inv[p.id]?.qty ?? 10])];
+            const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' }), url = URL.createObjectURL(blob), a = document.createElement('a');
             a.href = url; a.download = `vastra_${type}.csv`; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
-            showToast(`Exported ${type}.csv`);
+            showToast(`Exported ${type} CSV`);
         }
 
-        // Countdown Timer
-        let cdSeconds = 8 * 3600 + 42 * 60 + 10;
-        function startCountdown() {
-            const tick = () => {
-                if (cdSeconds <= 0) cdSeconds = 8 * 3600 + 42 * 60 + 10;
-                const h = Math.floor(cdSeconds / 3600), m = Math.floor((cdSeconds % 3600) / 60), s = cdSeconds % 60;
-                if ($('cdHours')) $('cdHours').textContent = String(h).padStart(2, '0');
-                if ($('cdMins')) $('cdMins').textContent = String(m).padStart(2, '0');
-                if ($('cdSecs')) $('cdSecs').textContent = String(s).padStart(2, '0');
-                cdSeconds -= 1;
-            };
-            tick(); setInterval(tick, 1000);
+        // Countdown & Boot
+        let cdTotal = 8 * 3600 + 42 * 60 + 10;
+        function tickCountdown() {
+            cdTotal = cdTotal > 0 ? cdTotal - 1 : 8 * 3600;
+            const h = String(Math.floor(cdTotal / 3600)).padStart(2, '0'), m = String(Math.floor((cdTotal % 3600) / 60)).padStart(2, '0'), s = String(cdTotal % 60).padStart(2, '0');
+            if ($('cdHours')) $('cdHours').textContent = h; if ($('cdMins')) $('cdMins').textContent = m; if ($('cdSecs')) $('cdSecs').textContent = s;
         }
-
-        // Window Bindings & Safe Delegated Header/Drawer Handling
-        Object.assign(window, {
-            copyPromoCode, toggleDarkMode, toggleMobileMenu, toggleSearchOverlay, toggleWishlistDrawer, toggleCartDrawer,
-            handleUserBtnClick, closeAccountDropdown, openAuthModal, closeAuthModal, switchAuthTab, togglePasswordVisibility,
-            openGooglePicker, loginWithGoogleAccount, handleLogin, handleSignup, handleForgotPassword, logoutUser,
-            openAccountModal, closeAccountModal, switchAccountTab, saveAccountAddress, applyQuickFilter, applyTierFilter,
-            resetFilters, openSizePickerModal, closeSizePickerModal, selectPickerSize, selectPickerColor, confirmSizePickerAdd,
-            pickColor, pickSize, toggleWishlist, addToCart, addBundleToCart, changeCartQty, applyPromo, openCheckoutModal,
-            closeCheckoutModal, updateCheckoutTotal, setCodAdvancePct, confirmOrder, openQuickView, addFromQuickView,
-            closeQuickView, openLookPopup, closeLookPopup, openSizeChartModal, closeSizeChartModal, switchSizeChartTab,
-            clearRecentlyViewed, selectCustomBase, selectCustomColor, selectCustomSize, toggleCustomFlip, applyPresetBadge,
-            handlePlacementChange, handleCustomDesignUpload, clearCustomDesign, resetCustomPosition, shareCustomWhatsApp,
-            updateCustomPreview, orderCustomPiece, selectZodiacSign, selectZodiacGarment, selectZodiacColor, selectZodiacSize,
-            selectZodiacRecipient, setZodiacSide, scrollZodiacSlider, handleZodiacImgError, updateZodiacPreview, addZodiacToCart,
-            setFeedbackRating, handleFeedbackSubmit, handleSubscribeSubmit, openAdminModal, closeAdminModal, switchAdminTab,
-            setRevFilter, setOrderFilter, setProdFilter, setInvFilter, setFbFilter, updateOrderStatus, invDelta, restockAllLow,
-            adminAddCustomColor, adminRemoveCustomColor, renderAdminProductColors, adminAddProductColor, adminRemoveProductColor,
-            replyFeedback, orderAct, restock5, adminAddProduct, exportCSV, openPolicyModal, closePolicyModal
-        });
-
-        let booted = false;
+        document.addEventListener('click', (e) => { const dd = $('accountDropdown'), btn = $('navUserBtn'); if (dd && !dd.classList.contains('hidden') && !dd.contains(e.target) && !btn?.contains(e.target)) closeAccountDropdown(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { toggleSearchOverlay(false); toggleMobileMenu(false); closeAuthModal(); closeAccountModal(); closeAdminModal(); closeCheckoutModal(); closeQuickView(); closeSizeChartModal(); closePolicyModal(); closeSizePickerModal(); } });
+        window.addEventListener('storage', (e) => { if (e.key === 'vastra_orders' || e.key === 'vastra_cod_limits') { ordersDB = lsGet('vastra_orders', ordersDB); codLimitsDB = lsGet('vastra_cod_limits', codLimitsDB); syncOpenAccountOrdersIfVisible(); if (!$('adminModal')?.classList.contains('hidden')) renderAdminPanel(); } });
         function boot() {
-            if (booted) return;
-            booted = true;
-            const savedTheme = lsGet('vastra_theme', null);
-            const isDark = savedTheme !== null ? savedTheme === 'dark' : Boolean(lsGet('vastra_dark', false));
-            applyThemeState(isDark, false);
-            products.forEach(p => { if (inv[p.id] === undefined) inv[p.id] = { qty: 10 }; });
-            lsSet('vastra_inv', inv);
-            renderProducts(); renderRecentlyViewed(); initZodiacSection(); initCustomStudio();
-            updateCartUI(); updateWishlistUI(); updateAuthUI(); startCountdown();
-            document.addEventListener('click', (e) => {
-                const navBtn = e.target.closest('[data-nav-action]');
-                if (navBtn) {
-                    const act = navBtn.dataset.navAction;
-                    if (act === 'menu') { e.preventDefault(); toggleMobileMenu(true); return; }
-                    if (act === 'theme') { e.preventDefault(); e.stopImmediatePropagation(); toggleDarkMode(); return; }
-                    if (act === 'search') { e.preventDefault(); toggleSearchOverlay(true); return; }
-                    if (act === 'wishlist') { e.preventDefault(); toggleWishlistDrawer(true); return; }
-                    if (act === 'account') { e.preventDefault(); handleUserBtnClick(e); return; }
-                    if (act === 'cart') { e.preventDefault(); toggleCartDrawer(true); return; }
-                }
-                if (!e.target.closest('#navUserBtn') && !e.target.closest('#accountDropdown')) closeAccountDropdown();
-            }, true);
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') {
-                    closeAccountDropdown(); toggleSearchOverlay(false); toggleMobileMenu(false);
-                    closeSizePickerModal(); closeQuickView(); closeLookPopup(); closeSizeChartModal();
-                    closePolicyModal(); closeAuthModal(); closeAccountModal(); closeAdminModal(); closeCheckoutModal();
-                }
-            });
-            window.addEventListener('storage', (e) => {
-                if (e.key === 'vastra_orders') { ordersDB = lsGet('vastra_orders', ordersDB); syncOpenAccountOrdersIfVisible(); renderAdminPanel(); }
-                if (e.key === 'vastra_cod_limits') { codLimitsDB = lsGet('vastra_cod_limits', codLimitsDB); updateCheckoutTotal(); syncOpenAccountOrdersIfVisible(); }
-                if (e.key === 'vastra_feedbacks') { feedbacksDB = lsGet('vastra_feedbacks', feedbacksDB); updateFeedbackNotificationBadges(); renderAdminFeedbacks(); }
-            });
+            const savedTheme = lsGet('vastra_theme', null), savedDark = lsGet('vastra_dark', false);
+            applyThemeState(savedTheme === 'dark' || savedDark === true, false);
+            syncInventory(); renderProducts(); initZodiacSection(); initCustomStudio(); updateCartUI(); updateWishlistUI(); renderRecentlyViewed(); updateAuthUI();
+            setInterval(tickCountdown, 1000);
         }
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-        else boot();
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
     </script>
 </body>
 </html>
