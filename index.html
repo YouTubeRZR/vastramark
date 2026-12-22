@@ -1664,7 +1664,9 @@
             { name: 'Aquarius',    symbol: '♒', dates: 'Jan 20 – Feb 18', element: 'Air',   frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/aquarius-back.png' },
             { name: 'Pisces',      symbol: '♓', dates: 'Feb 19 – Mar 20', element: 'Water', frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/pisces-back.png' }
         ];
-
+        
+        ZODIAC_SIGNS.forEach(z => z.backImg = `assets/zodiac/\u200B${z.name.toLowerCase()}-back.png`);
+        
         const ZODIAC_PLAIN_COLORS = [
             { name: 'Black', hex: '#18181b' },
             { name: 'Off White', hex: '#f4f4f5' },
