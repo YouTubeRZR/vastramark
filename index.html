@@ -713,7 +713,7 @@
                                 <button type="button" id="zSideBackBtn" onclick="setZodiacSide('back')" class="py-2 rounded-xl text-[11px] font-extrabold text-zinc-700 dark:text-zinc-300 transition cursor-pointer">Back Side</button>
                             </div>
                             <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-900 shadow-inner">
-                                <img id="zodiacPreviewImg" src="35337.png" onerror="handleZodiacImgError(this)" alt="Zodiac apparel preview" class="w-full h-full object-cover">
+                                <img id="zodiacPreviewImg" src="Front.png" onerror="handleZodiacImgError(this)" alt="Zodiac apparel preview" class="w-full h-full object-cover">
                                 <span id="zodiacViewBadge" class="absolute top-3 left-3 z-20 glass-strong text-[9px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full">FRONT VIEW</span>
                                 <div id="zodiacColorTint" class="absolute inset-0 mix-blend-multiply opacity-0 pointer-events-none transition-all duration-300"></div>
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15 pointer-events-none"></div>
@@ -1130,9 +1130,9 @@
                 <div class="border-t border-zinc-300/60 dark:border-white/10 mt-8 pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-zinc-500">
                     <span>© 2026 Vastra | M.A.R.K Fashion. All rights reserved.</span>
                     <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-semibold">
-                        <button type="button" onclick="openPolicyModal('privacy')" class="hover:text-zinc-900 dark:hover:text-white hover:underline transition cursor-pointer">Privacy Policy</button>
-                        <button type="button" onclick="openPolicyModal('terms')" class="hover:text-zinc-900 dark:hover:text-white hover:underline transition cursor-pointer">Terms &amp; Conditions</button>
-                        <button type="button" onclick="openPolicyModal('shipping')" class="hover:text-zinc-900 dark:hover:text-white hover:underline transition cursor-pointer">Shipping &amp; Refund Policy</button>
+                        <a href="privacy-policy.html" onclick="openPolicyModal('privacy'); return false;" class="hover:text-zinc-900 dark:hover:text-white hover:underline transition cursor-pointer">Privacy Policy</a>
+                        <a href="terms.html" onclick="openPolicyModal('terms'); return false;" class="hover:text-zinc-900 dark:hover:text-white hover:underline transition cursor-pointer">Terms &amp; Conditions</a>
+                        <a href="shipping-refund.html" onclick="openPolicyModal('shipping'); return false;" class="hover:text-zinc-900 dark:hover:text-white hover:underline transition cursor-pointer">Shipping &amp; Refund Policy</a>
                     </div>
                 </div>
             </div>
@@ -1599,7 +1599,7 @@
         function handleImgError(imgEl, label) {
             if (!imgEl) return;
             imgEl.onerror = null;
-            imgEl.src = 'https://placehold.co/600x750/18181b/f4f4f5?text=' + encodeURIComponent(label || 'VASTRA');
+            imgEl.src = ''Front.png';
         }
 
         const $ = id => document.getElementById(id);
@@ -1644,24 +1644,24 @@
             { id: 13, name: 'M.A.R.K Court Low', category: 'Footwear', tier: 'Mid', price: 1799, mrp: 2399, stock: 'In Stock', colors: ['#f4f4f5', '#18181b'], img: 'https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=600&q=80', rating: '4.8' },
             { id: 14, name: 'M.A.R.K Phantom High', category: 'Footwear', tier: 'Premium', price: 2599, mrp: 3499, stock: 'Limited', colors: ['#18181b', '#d97706'], img: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80', rating: '5.0' },
             { id: 15, name: 'M.A.R.K Cloud Slide', category: 'Footwear', tier: 'Entry', price: 899, mrp: 1299, stock: 'New Drop', colors: ['#0ea5e9', '#18181b'], img: 'https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=600&q=80', rating: '4.7' },
-            { id: 16, name: 'Plain Zodiac Essential T-Shirt', category: 'Zodiac Signs', tier: 'Entry', price: 799, mrp: 1199, stock: 'Plain 240 GSM', colors: ['#18181b', '#f4f4f5', '#1e3a8a', '#3f6212', '#7f1d1d'], img: '35337.png', rating: '4.9' },
+            { id: 16, name: 'Plain Zodiac Essential T-Shirt', category: 'Zodiac Signs', tier: 'Entry', price: 799, mrp: 1199, stock: 'Plain 240 GSM', colors: ['#18181b', '#f4f4f5', '#1e3a8a', '#3f6212', '#7f1d1d'], img: 'Front.png', rating: '4.9' },
             { id: 17, name: 'Plain Zodiac Classic Shirt', category: 'Zodiac Signs', tier: 'Mid', price: 1399, mrp: 1899, stock: 'Plain Oxford', colors: ['#f4f4f5', '#1e3a8a', '#18181b', '#d6c7b2', '#52525b'], img: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80', rating: '4.8' },
             { id: 18, name: 'Plain Zodiac Fleece Hoodie', category: 'Zodiac Signs', tier: 'Mid', price: 1699, mrp: 2299, stock: 'Plain 420 GSM', colors: ['#18181b', '#f4f4f5', '#3f6212', '#7f1d1d', '#d97706'], img: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80', rating: '4.9' }
         ];
 
         const ZODIAC_SIGNS = [
-            { name: 'Aries', symbol: '♈', dates: 'Mar 21 – Apr 19', element: 'Fire', frontImg: '35337.png', backImg: '35336.png' },
-            { name: 'Taurus', symbol: '♉', dates: 'Apr 20 – May 20', element: 'Earth', frontImg: '35337.png', backImg: 'https://placehold.co/600x750/f4f4f5/18181b?text=TAURUS+BACK' },
-            { name: 'Gemini', symbol: '♊', dates: 'May 21 – Jun 20', element: 'Air', frontImg: '35337.png', backImg: 'https://placehold.co/600x750/f4f4f5/18181b?text=GEMINI+BACK' },
-            { name: 'Cancer', symbol: '♋', dates: 'Jun 21 – Jul 22', element: 'Water', frontImg: '35337.png', backImg: 'https://placehold.co/600x750/f4f4f5/18181b?text=CANCER+BACK' },
-            { name: 'Leo', symbol: '♌', dates: 'Jul 23 – Aug 22', element: 'Fire', frontImg: '35337.png', backImg: 'https://placehold.co/600x750/f4f4f5/18181b?text=LEO+BACK' },
-            { name: 'Virgo', symbol: '♍', dates: 'Aug 23 – Sep 22', element: 'Earth', frontImg: '35337.png', backImg: 'https://placehold.co/600x750/f4f4f5/18181b?text=VIRGO+BACK' },
-            { name: 'Libra', symbol: '♎', dates: 'Sep 23 – Oct 22', element: 'Air', frontImg: '35337.png', backImg: 'https://placehold.co/600x750/f4f4f5/18181b?text=LIBRA+BACK' },
-            { name: 'Scorpio', symbol: '♏', dates: 'Oct 23 – Nov 21', element: 'Water', frontImg: '35337.png', backImg: 'https://placehold.co/600x750/f4f4f5/18181b?text=SCORPIO+BACK' },
-            { name: 'Sagittarius', symbol: '♐', dates: 'Nov 22 – Dec 21', element: 'Fire', frontImg: '35337.png', backImg: 'https://placehold.co/600x750/f4f4f5/18181b?text=SAGITTARIUS+BACK' },
-            { name: 'Capricorn', symbol: '♑', dates: 'Dec 22 – Jan 19', element: 'Earth', frontImg: '35337.png', backImg: 'https://placehold.co/600x750/f4f4f5/18181b?text=CAPRICORN+BACK' },
-            { name: 'Aquarius', symbol: '♒', dates: 'Jan 20 – Feb 18', element: 'Air', frontImg: '35337.png', backImg: 'https://placehold.co/600x750/f4f4f5/18181b?text=AQUARIUS+BACK' },
-            { name: 'Pisces', symbol: '♓', dates: 'Feb 19 – Mar 20', element: 'Water', frontImg: '35337.png', backImg: 'https://placehold.co/600x750/f4f4f5/18181b?text=PISCES+BACK' }
+            { name: 'Aries', symbol: '♈', dates: 'Mar 21 – Apr 19', element: 'Fire', frontImg: 'Front.png', backImg: 'aries-back.png' },
+            { name: 'Taurus', symbol: '♉', dates: 'Apr 20 – May 20', element: 'Earth', frontImg: 'Front.png', backImg: 'taurus-back.png' },
+            { name: 'Gemini', symbol: '♊', dates: 'May 21 – Jun 20', element: 'Air', frontImg: 'Front.png', backImg: 'gemini-back.png' },
+            { name: 'Cancer', symbol: '♋', dates: 'Jun 21 – Jul 22', element: 'Water', frontImg: 'Front.png', backImg: 'cancer-back.png' },
+            { name: 'Leo', symbol: '♌', dates: 'Jul 23 – Aug 22', element: 'Fire', frontImg: 'Front.png', backImg: 'leo-back.png' },
+            { name: 'Virgo', symbol: '♍', dates: 'Aug 23 – Sep 22', element: 'Earth', frontImg: 'Front.png', backImg: 'virgo-back.png' },
+            { name: 'Libra', symbol: '♎', dates: 'Sep 23 – Oct 22', element: 'Air', frontImg: 'Front.png', backImg: 'libra-back.png' },
+            { name: 'Scorpio', symbol: '♏', dates: 'Oct 23 – Nov 21', element: 'Water', frontImg: 'Front.png', backImg: 'scorpio-back.png' },
+            { name: 'Sagittarius', symbol: '♐', dates: 'Nov 22 – Dec 21', element: 'Fire', frontImg: 'Front.png', backImg: 'sagittarius-back.png' },
+            { name: 'Capricorn', symbol: '♑', dates: 'Dec 22 – Jan 19', element: 'Earth', frontImg: 'Front.png', backImg: 'capricorn-back.png' },
+            { name: 'Aquarius', symbol: '♒', dates: 'Jan 20 – Feb 18', element: 'Air', frontImg: 'Front.png', backImg: 'aquarius-back.png' },
+            { name: 'Pisces', symbol: '♓', dates: 'Feb 19 – Mar 20', element: 'Water', frontImg: 'Front.png', backImg: 'pisces-back.png' }
         ];
 
         const ZODIAC_PLAIN_COLORS = [
@@ -2190,7 +2190,7 @@
             if (!imgEl) return;
             imgEl.onerror = null;
             const z = ZODIAC_SIGNS[zodiacState.signIndex] || ZODIAC_SIGNS[0];
-            imgEl.src = 'https://placehold.co/600x750/18181b/f4f4f5?text=' + encodeURIComponent(z.name + ' ' + zodiacState.side.toUpperCase());
+            imgEl.src = '(zodiacState.side === 'back' ? (z.backImg || 'aries-back.png') : 'Front.png');
         }
         function initZodiacSection() {
             const sg = $('zodiacSignGrid'), gp = $('zodiacGarmentPicker'), cp = $('zodiacColorSwatches'), sp = $('zodiacSizePicker');
@@ -2199,8 +2199,8 @@
             sg.innerHTML = ZODIAC_SIGNS.map((z, i) => {
                 const isSelected = i === zodiacState.signIndex;
                 const activeSide = isSelected ? zodiacState.side : 'front';
-                const frontSrc = z.frontImg || '35337.png';
-                const backSrc = z.backImg || '35336.png';
+                const frontSrc = z.frontImg || 'Front.png';
+                const backSrc = z.backImg || 'aries-back.png';
                 return `<div onclick="selectZodiacSign(${i})" class="snap-start shrink-0 w-44 sm:w-48 rounded-2xl p-2.5 text-left transition cursor-pointer flex flex-col justify-between ${isSelected ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 shadow-lg ring-2 ring-amber-500/60' : 'glass hover:bg-black/5 dark:hover:bg-white/10'}"><div class="grid grid-cols-2 gap-1.5 mb-2"><button type="button" onclick="event.stopPropagation(); selectZodiacSign(${i},'front')" class="relative aspect-[4/5] rounded-xl overflow-hidden bg-zinc-900/10 dark:bg-white/5 cursor-pointer ${isSelected && activeSide === 'front' ? 'ring-2 ring-amber-400' : ''}"><img src="${esc(frontSrc)}" onerror="handleImgError(this,'${esc(z.name)} Front')" alt="${esc(z.name)} Front" class="w-full h-full object-cover"><span class="absolute bottom-1 left-1 glass-strong text-zinc-900 dark:text-white text-[8px] font-black uppercase px-1.5 py-0.5 rounded">Front</span></button><button type="button" onclick="event.stopPropagation(); selectZodiacSign(${i},'back')" class="relative aspect-[4/5] rounded-xl overflow-hidden bg-zinc-900/10 dark:bg-white/5 cursor-pointer ${isSelected && activeSide === 'back' ? 'ring-2 ring-amber-400' : ''}"><img src="${esc(backSrc)}" onerror="handleImgError(this,'${esc(z.name)} Back')" alt="${esc(z.name)} Back" class="w-full h-full object-cover"><span class="absolute bottom-1 left-1 glass-strong text-zinc-900 dark:text-white text-[8px] font-black uppercase px-1.5 py-0.5 rounded">Back</span></button></div><div class="flex items-center justify-between"><span class="text-sm">${z.symbol}</span><span class="text-[9px] font-extrabold uppercase opacity-75">${z.element}</span></div><p class="text-xs font-black mt-0.5 truncate">${z.name}</p><p class="text-[9px] opacity-70 truncate">${z.dates}</p></div>`;
             }).join('');
             sg.scrollLeft = prevScroll;
@@ -2219,7 +2219,7 @@
             const c = ZODIAC_PLAIN_COLORS.find(x => x.hex.toLowerCase() === zodiacState.colorHex.toLowerCase()) || ZODIAC_PLAIN_COLORS[1];
             const note = ($('zodiacRecipientName')?.value || '').trim();
             const isBack = zodiacState.side === 'back';
-            const finalSrc = isBack ? (z.backImg || '35336.png') : (z.frontImg || '35337.png');
+            const finalSrc = isBack ? (z.backImg || 'aries-back.png') : (z.frontImg || 'Front.png');
             const metaText = `${z.symbol} ${z.name} • ${z.dates} • ${z.element}`;
             if ($('zodiacSelectedSignMeta')) $('zodiacSelectedSignMeta').textContent = metaText;
             if ($('zodiacSelectedSignMetaMobile')) $('zodiacSelectedSignMetaMobile').textContent = metaText;
