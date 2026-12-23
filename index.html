@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -671,14 +672,14 @@
 
                         <div class="glass rounded-2xl p-4 space-y-3">
                             <p class="text-xs font-black uppercase tracking-wider">2. Select Plain Garment</p>
-                            <div id="zodiacGarmentPicker" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+                            <div id="zodiacGarmentPicker" class="grid grid-cols-3 gap-2 sm:gap-2.5"></div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="glass rounded-2xl p-4 space-y-2.5">
-                                <div class="flex items-center justify-between">
-                                    <p class="text-[10px] font-extrabold uppercase tracking-wider">3. Plain Solid Color (10 Colors)</p>
-                                    <span id="zodiacSelectedColorName" class="text-[10px] font-bold text-amber-600 dark:text-amber-400">Off White</span>
+                                <div class="flex items-center justify-between gap-2">
+                                    <p class="text-[10px] font-extrabold uppercase tracking-wider shrink-0">3. Plain Color (10)</p>
+                                    <span id="zodiacSelectedColorName" class="text-[10px] font-bold text-amber-600 dark:text-amber-400 whitespace-nowrap">Off White</span>
                                 </div>
                                 <div id="zodiacColorSwatches" class="flex flex-wrap gap-2"></div>
                             </div>
@@ -715,7 +716,7 @@
                                 <button type="button" id="zSideBackBtn" onclick="setZodiacSide('back')" class="py-2 rounded-xl text-[11px] font-extrabold text-zinc-700 dark:text-zinc-300 transition cursor-pointer">Back Side</button>
                             </div>
                             <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-900 shadow-inner">
-                                <img id="zodiacPreviewImg" src="https://placehold.co/600x750/18181b/f4f4f5?text=Aries+Front" onerror="handleZodiacImgError(this)" alt="Zodiac apparel preview" class="w-full h-full object-cover">
+                                <img id="zodiacPreviewImg" src="assets/zodiac/Front.png" onerror="handleZodiacImgError(this)" alt="Zodiac apparel preview" class="w-full h-full object-cover">
                                 <span id="zodiacViewBadge" class="absolute top-3 left-3 z-20 glass-strong text-[9px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full">FRONT VIEW</span>
                                 <div id="zodiacColorTint" class="absolute inset-0 mix-blend-multiply opacity-0 pointer-events-none transition-all duration-300"></div>
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15 pointer-events-none"></div>
@@ -1519,6 +1520,11 @@
             </div>
 
             <div class="space-y-4">
+                <div id="adminSecRevenue" class="hidden space-y-3">
+                    <h4 class="text-xs font-black uppercase tracking-wider">Revenue Breakdown by Payment Method</h4>
+                    <div id="adminRevenueList" class="space-y-2.5"></div>
+                </div>
+
                 <div id="adminSecOrders" class="space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <h4 class="text-xs font-black uppercase tracking-wider">Manage Customer Orders &amp; Exchanges</h4>
@@ -1638,8 +1644,6 @@
             }, 2400);
         }
 
-        const ZODIAC_BASE = 'assets/zodiac/';
-
         const defaultProducts = [
             { id: 1, name: 'Heavyweight Oversized Tee', category: 'Men', tier: 'Entry', price: 699, mrp: 999, stock: '240 GSM', colors: ['#18181b', '#f4f4f5', '#78716c'], img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80', rating: '4.9' },
             { id: 2, name: 'Utility Cargo Joggers', category: 'Men', tier: 'Mid', price: 1299, mrp: 1799, stock: 'Bestseller', colors: ['#3f3f46', '#18181b', '#57534e'], img: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80', rating: '4.8' },
@@ -1656,7 +1660,7 @@
             { id: 13, name: 'M.A.R.K Court Low', category: 'Footwear', tier: 'Mid', price: 1799, mrp: 2399, stock: 'In Stock', colors: ['#f4f4f5', '#18181b'], img: 'https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=600&q=80', rating: '4.8' },
             { id: 14, name: 'M.A.R.K Phantom High', category: 'Footwear', tier: 'Premium', price: 2599, mrp: 3499, stock: 'Limited', colors: ['#18181b', '#d97706'], img: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80', rating: '5.0' },
             { id: 15, name: 'M.A.R.K Cloud Slide', category: 'Footwear', tier: 'Entry', price: 899, mrp: 1299, stock: 'New Drop', colors: ['#0ea5e9', '#18181b'], img: 'https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=600&q=80', rating: '4.7' },
-            { id: 16, name: 'Plain Zodiac Essential T-Shirt', category: 'Zodiac Signs', tier: 'Entry', price: 799, mrp: 1199, stock: 'Plain 240 GSM', colors: ['#18181b', '#f4f4f5', '#1e3a8a', '#3f6212', '#7f1d1d'], img: 'https://placehold.co/600x750/18181b/f4f4f5?text=Zodiac+Plain+Tee', rating: '4.9' },
+            { id: 16, name: 'Plain Zodiac Essential T-Shirt', category: 'Zodiac Signs', tier: 'Entry', price: 799, mrp: 1199, stock: 'Plain 240 GSM', colors: ['#18181b', '#f4f4f5', '#1e3a8a', '#3f6212', '#7f1d1d'], img: 'assets/zodiac/Front.png', rating: '4.9' },
             { id: 17, name: 'Plain Zodiac Classic Shirt', category: 'Zodiac Signs', tier: 'Mid', price: 1399, mrp: 1899, stock: 'Plain Oxford', colors: ['#f4f4f5', '#1e3a8a', '#18181b', '#d6c7b2', '#52525b'], img: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80', rating: '4.8' },
             { id: 18, name: 'Plain Zodiac Fleece Hoodie', category: 'Zodiac Signs', tier: 'Mid', price: 1699, mrp: 2299, stock: 'Plain 420 GSM', colors: ['#18181b', '#f4f4f5', '#3f6212', '#7f1d1d', '#d97706'], img: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80', rating: '4.9' }
         ];
@@ -1676,8 +1680,8 @@
             { name: 'Pisces',      symbol: '♓', dates: 'Feb 19 – Mar 20', element: 'Water' }
         ].map(z => ({
             ...z,
-            frontImg: `https://placehold.co/600x750/18181b/f4f4f5?text=${encodeURIComponent(z.name + '+Front')}`,
-            backImg: `https://placehold.co/600x750/27272a/fbbf24?text=${encodeURIComponent(z.name + '+Back')}`
+            frontImg: 'assets/zodiac/Front.png',
+            backImg: `assets/zodiac/${z.name.toLowerCase()}-back.png`
         }));
 
         const ZODIAC_PLAIN_COLORS = [
@@ -1702,7 +1706,6 @@
             { name: 'Sage Green', hex: '#059669' }
         ];
 
-        // Pre-populated demo user so the user can immediately inspect Account -> My Orders
         const demoUser = { name: 'Legend Hydra', contact: 'Legendhydra786@gmail.com', provider: 'google' };
 
         const sampleOrders = [
@@ -1809,11 +1812,7 @@
         let codLimitsDB = lsGet('vastra_cod_limits', {});
         let codAdvancePct = 28;
         let activeAdminTab = 'orders';
-        let revFilter = 'all';
         let orderFilter = 'all';
-        let prodFilter = 'all';
-        let invFilter = 'all';
-        let fbFilter = 'all';
         const CUSTOM_FEE = 299;
         const customizableClothIds = [1, 2, 3, 4, 5, 7, 8, 9, 10];
         let customState = { baseId: 1, color: '#18181b', size: 'L', designDataUrl: '', designName: '', offsetX: 0, offsetY: 0, flipped: false };
@@ -2017,7 +2016,6 @@
             ordersDB = lsGet('vastra_orders', ordersDB); renderAccountViews();
         }
 
-        // Updated 4-Step Customer Order Tracker: Accepted -> Packed -> Shipped -> Delivered
         function getOrderStatusMeta(order) {
             const steps = ['Accepted', 'Packed', 'Shipped', 'Delivered'];
             const idx = Math.max(0, Math.min(3, Number(order?.statusIndex ?? 0)));
@@ -2025,7 +2023,7 @@
             if (idx === 3) return { label: 'Delivered', idx, badgeCls: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400', steps };
             if (idx === 2) return { label: 'Shipped', idx, badgeCls: 'bg-sky-500/15 text-sky-600 dark:text-sky-400', steps };
             if (idx === 1) return { label: 'Packed', idx, badgeCls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300', steps };
-            return { label: order?.accepted ? 'Accepted' : 'Accepted', idx, badgeCls: 'bg-zinc-900/10 dark:bg-white/10 text-zinc-800 dark:text-zinc-200', steps };
+            return { label: 'Accepted', idx, badgeCls: 'bg-zinc-900/10 dark:bg-white/10 text-zinc-800 dark:text-zinc-200', steps };
         }
 
         function syncOpenAccountOrdersIfVisible() {
@@ -2362,15 +2360,15 @@
         function handleZodiacCardImgError(imgEl, signName, side) {
             if (!imgEl) return;
             imgEl.onerror = null;
-            const label = `${signName} ${side === 'back' ? 'Back' : 'Front'}`;
-            imgEl.src = 'https://placehold.co/600x750/18181b/f4f4f5?text=' + encodeURIComponent(label);
+            const g = products.find(p => p.id === zodiacState.garmentId) || products[15];
+            imgEl.src = g?.img || 'https://placehold.co/600x750/18181b/f4f4f5?text=' + encodeURIComponent(`${signName} ${side === 'back' ? 'Back' : 'Front'}`);
         }
         function handleZodiacImgError(imgEl) {
             if (!imgEl) return;
             const z = ZODIAC_SIGNS[zodiacState.signIndex] || ZODIAC_SIGNS[0];
-            const side = zodiacState.side === 'back' ? 'back' : 'front';
+            const g = products.find(p => p.id === zodiacState.garmentId) || products[15];
             imgEl.onerror = null;
-            imgEl.src = 'https://placehold.co/600x750/18181b/f4f4f5?text=' + encodeURIComponent(`${z.name} ${side.toUpperCase()}`);
+            imgEl.src = g?.img || 'https://placehold.co/600x750/18181b/f4f4f5?text=' + encodeURIComponent(`${z.name} ${zodiacState.side.toUpperCase()}`);
         }
         function initZodiacSection() {
             const sg = $('zodiacSignGrid'), gp = $('zodiacGarmentPicker'), cp = $('zodiacColorSwatches'), sp = $('zodiacSizePicker');
@@ -2382,7 +2380,7 @@
                 return `<div onclick="selectZodiacSign(${i})" class="snap-start shrink-0 w-44 sm:w-48 rounded-2xl p-2.5 text-left transition cursor-pointer flex flex-col justify-between ${isSelected ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 shadow-lg ring-2 ring-amber-500/60' : 'glass hover:bg-black/5 dark:hover:bg-white/10'}"><div class="grid grid-cols-2 gap-1.5 mb-2"><button type="button" onclick="event.stopPropagation(); selectZodiacSign(${i},'front')" class="relative aspect-[4/5] rounded-xl overflow-hidden bg-zinc-900/10 dark:bg-white/5 cursor-pointer ${isSelected && activeSide === 'front' ? 'ring-2 ring-amber-400' : ''}"><img src="${esc(z.frontImg)}" onerror="handleZodiacCardImgError(this,'${esc(z.name)}','front')" alt="${esc(z.name)} Front" class="w-full h-full object-cover"><span class="absolute bottom-1 left-1 glass-strong text-zinc-900 dark:text-white text-[8px] font-black uppercase px-1.5 py-0.5 rounded">Front</span></button><button type="button" onclick="event.stopPropagation(); selectZodiacSign(${i},'back')" class="relative aspect-[4/5] rounded-xl overflow-hidden bg-zinc-900/10 dark:bg-white/5 cursor-pointer ${isSelected && activeSide === 'back' ? 'ring-2 ring-amber-400' : ''}"><img src="${esc(z.backImg)}" onerror="handleZodiacCardImgError(this,'${esc(z.name)}','back')" alt="${esc(z.name)} Back" class="w-full h-full object-cover"><span class="absolute bottom-1 left-1 glass-strong text-zinc-900 dark:text-white text-[8px] font-black uppercase px-1.5 py-0.5 rounded">Back</span></button></div><div class="flex items-center justify-between"><span class="text-sm">${z.symbol}</span><span class="text-[9px] font-extrabold uppercase opacity-75">${z.element}</span></div><p class="text-xs font-black mt-0.5 truncate">${z.name}</p><p class="text-[9px] opacity-70 truncate">${z.dates}</p></div>`;
             }).join('');
             sg.scrollLeft = prevScroll;
-            gp.innerHTML = [16, 17, 18].map(id => products.find(p => p.id === id)).filter(Boolean).map(g => `<button type="button" onclick="selectZodiacGarment(${g.id})" class="rounded-2xl p-3 text-left transition cursor-pointer ${g.id === zodiacState.garmentId ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 shadow' : 'glass'}"><p class="text-xs font-black truncate">${esc(g.name.replace('Plain Zodiac ', ''))}</p><p class="text-[10px] opacity-75 mt-0.5">₹${g.price} • Plain</p></button>`).join('');
+            gp.innerHTML = [16, 17, 18].map(id => products.find(p => p.id === id)).filter(Boolean).map(g => `<button type="button" onclick="selectZodiacGarment(${g.id})" class="rounded-2xl p-2.5 sm:p-3 text-left transition cursor-pointer ${g.id === zodiacState.garmentId ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 shadow' : 'glass'}"><p class="text-[11px] sm:text-xs font-black truncate">${esc(g.name.replace('Plain Zodiac ', ''))}</p><p class="text-[10px] opacity-75 mt-0.5">₹${g.price}</p></button>`).join('');
             cp.innerHTML = ZODIAC_PLAIN_COLORS.map(c => `<button type="button" onclick="selectZodiacColor('${esc(c.hex)}')" title="${esc(c.name)}" class="w-7 h-7 rounded-full border-2 cursor-pointer transition ${c.hex.toLowerCase() === zodiacState.colorHex.toLowerCase() ? 'border-amber-500 scale-110' : 'border-black/20'}" style="background:${esc(c.hex)}"></button>`).join('');
             sp.innerHTML = ['S', 'M', 'L', 'XL', 'XXL'].map(s => `<button type="button" onclick="selectZodiacSize('${s}')" class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${s === zodiacState.size ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950' : 'glass'}">${s}</button>`).join('');
             document.querySelectorAll('.zodiac-rec-btn').forEach(btn => {
@@ -2485,50 +2483,55 @@
                 e.preventDefault();
                 const clamped = clampOffset(customDragState.baseOffsetX + (e.clientX - customDragState.startX), customDragState.baseOffsetY + (e.clientY - customDragState.startY));
                 customState.offsetX = Math.round(clamped.x); customState.offsetY = Math.round(clamped.y);
-                updateCustomPreview(true);
+                updateCustomPreview();
             }, { passive: false });
-            const finishDrag = (e) => {
-                if (!customDragState.active || (e && e.pointerId !== undefined && e.pointerId !== customDragState.pointerId)) return;
-                customDragState.active = false;
-                try { wrap.releasePointerCapture(customDragState.pointerId); } catch (_) {}
+            const endDrag = (e) => {
+                if (!customDragState.active) return;
+                if (e && e.pointerId !== undefined && e.pointerId !== customDragState.pointerId) return;
+                try { if (wrap.hasPointerCapture(customDragState.pointerId)) wrap.releasePointerCapture(customDragState.pointerId); } catch (_) {}
+                customDragState.active = false; customDragState.pointerId = null;
                 wrap.style.transition = ''; wrap.classList.remove('cursor-grabbing');
             };
-            wrap.addEventListener('pointerup', finishDrag); wrap.addEventListener('pointercancel', finishDrag);
+            wrap.addEventListener('pointerup', endDrag); wrap.addEventListener('pointercancel', endDrag);
         }
-        function initCustomStudio() {
-            initCustomStudioDrag();
-            const picker = $('customClothPicker'), swatches = $('customColorSwatches'), sizePicker = $('customSizePicker');
-            if (!picker || !swatches || !sizePicker) return;
-            picker.innerHTML = customizableClothIds.map(id => products.find(p => p.id === id)).filter(Boolean).map(p => `<button type="button" onclick="selectCustomCloth(${p.id})" class="glass rounded-2xl p-2 flex items-center gap-2 text-left cursor-pointer border-2 ${customState.baseId === p.id ? 'border-amber-500' : 'border-transparent'}"><img src="${p.img}" class="w-10 h-12 rounded-xl object-cover"><div class="min-w-0"><p class="text-[11px] font-bold truncate">${esc(p.name)}</p><p class="text-[10px] text-zinc-500">₹${p.price}</p></div></button>`).join('');
-            const palette = customColors.length ? customColors : defaultColors;
-            swatches.innerHTML = palette.map(c => `<button type="button" title="${esc(c.name)}" onclick="selectCustomColor('${esc(c.hex)}')" class="w-6 h-6 rounded-full border-2 cursor-pointer ${customState.color.toLowerCase() === c.hex.toLowerCase() ? 'border-amber-500 scale-110' : 'border-black/20'}" style="background:${esc(c.hex)}"></button>`).join('');
-            sizePicker.innerHTML = ['S', 'M', 'L', 'XL', 'XXL'].map(sz => `<button type="button" onclick="selectCustomSize('${sz}')" class="px-2.5 py-1 rounded-xl text-[10px] font-bold cursor-pointer ${customState.size === sz ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950' : 'glass'}">${sz}</button>`).join('');
-            updateCustomPreview();
-        }
-        function selectCustomCloth(id) { customState.baseId = id; initCustomStudio(); }
-        function selectCustomColor(hex) { customState.color = hex; initCustomStudio(); }
-        function selectCustomSize(sz) { customState.size = sz; initCustomStudio(); }
-        function toggleCustomFlip() { customState.flipped = !customState.flipped; updateCustomPreview(true); showToast(customState.flipped ? 'Design flipped' : 'Design unflipped'); }
+        function resetCustomPosition() { customState.offsetX = 0; customState.offsetY = 0; customState.flipped = false; updateCustomPreview(); showToast('Design position reset'); }
+        function toggleCustomFlip() { customState.flipped = !customState.flipped; updateCustomPreview(); }
         function applyPresetBadge(text) {
-            const inp = $('customTextInput'); if (inp) inp.value = text;
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="120" viewBox="0 0 320 120"><rect x="8" y="8" width="304" height="104" rx="22" fill="rgba(24,24,27,0.88)" stroke="#fbbf24" stroke-width="5"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#fbbf24" font-family="Arial,sans-serif" font-weight="900" font-size="30" letter-spacing="4">${esc(text)}</text></svg>`;
-            customState.designDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-            customState.designName = text + ' Badge';
-            if ($('customFileLabel')) $('customFileLabel').textContent = customState.designName;
-            updateCustomPreview(); showToast(`Applied badge: ${text}`);
+            const inp = $('customTextInput');
+            if (inp) inp.value = text;
+            customState.designDataUrl = '';
+            customState.designName = '';
+            if ($('customFileLabel')) $('customFileLabel').textContent = 'Upload PNG, JPG, WEBP or SVG';
+            updateCustomPreview();
+            showToast(`Applied text: ${text}`);
         }
-        function handlePlacementChange(mode) {
-            const val = mode === 'back' || mode === 'pocket' ? mode : 'chest';
-            if ($('customPlacement')) $('customPlacement').value = val;
+        function handlePlacementChange(val) {
+            const p = $('customPlacement'); if (p) p.value = val;
             document.querySelectorAll('#customPlacementToggle .placement-btn').forEach(btn => {
                 const active = btn.dataset.placement === val;
                 btn.className = active ? 'placement-btn px-2 py-2 rounded-xl text-[10px] font-extrabold cursor-pointer bg-zinc-950 dark:bg-white text-white dark:text-zinc-950' : 'placement-btn px-2 py-2 rounded-xl text-[10px] font-extrabold cursor-pointer text-zinc-700 dark:text-zinc-300';
             });
-            customState.offsetX = 0; customState.offsetY = 0;
-            if ($('customViewBadge')) $('customViewBadge').textContent = val === 'back' ? 'BACK VIEW' : val === 'pocket' ? 'POCKET VIEW' : 'FRONT VIEW';
             updateCustomPreview();
         }
-        function resetCustomPosition() { customState.offsetX = 0; customState.offsetY = 0; updateCustomPreview(true); showToast('Design position reset'); }
+        function initCustomStudio() {
+            const clothBox = $('customClothPicker'), colorBox = $('customColorSwatches'), sizeBox = $('customSizePicker');
+            if (!clothBox || !colorBox || !sizeBox) return;
+            const cloths = customizableClothIds.map(id => products.find(p => p.id === id)).filter(Boolean);
+            clothBox.innerHTML = cloths.map(c => `<button type="button" onclick="selectCustomCloth(${c.id})" class="rounded-2xl p-2 text-left transition cursor-pointer flex items-center gap-2.5 ${c.id === customState.baseId ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 shadow' : 'glass'}"><img src="${esc(c.img)}" onerror="handleImgError(this,'${esc(c.name)}')" alt="${esc(c.name)}" class="w-11 h-12 rounded-xl object-cover shrink-0 bg-zinc-900/10"><div class="min-w-0 flex-1"><p class="text-[11px] font-black truncate">${esc(c.name)}</p><p class="text-[10px] opacity-75 mt-0.5 truncate">${esc(c.category)} • ₹${c.price}</p></div></button>`).join('');
+            colorBox.innerHTML = customColors.map(col => `<button type="button" onclick="selectCustomColor('${esc(col.hex)}')" title="${esc(col.name)}" class="w-7 h-7 rounded-full border-2 cursor-pointer transition ${col.hex.toLowerCase() === customState.color.toLowerCase() ? 'border-amber-500 scale-110' : 'border-black/20'}" style="background:${esc(col.hex)}"></button>`).join('');
+            sizeBox.innerHTML = ['S', 'M', 'L', 'XL', 'XXL'].map(s => `<button type="button" onclick="selectCustomSize('${s}')" class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${s === customState.size ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950' : 'glass'}">${s}</button>`).join('');
+            initCustomStudioDrag(); updateCustomPreview();
+        }
+        function selectCustomCloth(id) { customState.baseId = id; initCustomStudio(); }
+        function selectCustomColor(hex) { customState.color = hex; initCustomStudio(); }
+        function selectCustomSize(sz) { customState.size = sz; initCustomStudio(); }
+        function handleCustomDesignUpload(e) {
+            const file = e.target.files?.[0]; if (!file) return;
+            if (file.size > 2.5 * 1024 * 1024) return showToast('Please upload an image under 2.5 MB.');
+            const reader = new FileReader();
+            reader.onload = () => { customState.designDataUrl = String(reader.result || ''); customState.designName = file.name; if ($('customFileLabel')) $('customFileLabel').textContent = file.name; updateCustomPreview(); showToast('Design uploaded to live preview'); };
+            reader.readAsDataURL(file);
+        }
         function clearCustomDesign() {
             customState.designDataUrl = ''; customState.designName = ''; customState.offsetX = 0; customState.offsetY = 0; customState.flipped = false;
             if ($('customDesignFile')) $('customDesignFile').value = '';
@@ -2536,395 +2539,271 @@
             if ($('customTextInput')) $('customTextInput').value = '';
             updateCustomPreview();
         }
-        function handleCustomDesignUpload(e) {
-            const file = e.target.files?.[0]; if (!file) return;
-            const reader = new FileReader();
-            reader.onload = ev => { customState.designDataUrl = ev.target.result; customState.designName = file.name; customState.offsetX = 0; customState.offsetY = 0; if ($('customFileLabel')) $('customFileLabel').textContent = file.name; updateCustomPreview(); };
-            reader.readAsDataURL(file);
-        }
-        function updateCustomPreview(preserveDrag = false) {
-            const p = products.find(x => x.id === customState.baseId) || products[0]; if (!p) return;
+        function updateCustomPreview() {
+            const base = products.find(p => p.id === customState.baseId) || products[0]; if (!base) return;
+            const placement = $('customPlacement')?.value || 'chest', text = ($('customTextInput')?.value || '').trim();
             const scale = Number($('customDesignScale')?.value || 85), opacity = Number($('customDesignOpacity')?.value || 100);
-            const placement = $('customPlacement')?.value || 'chest', txt = ($('customTextInput')?.value || '').trim();
+            const total = base.price + CUSTOM_FEE;
+            if ($('customBaseMeta')) $('customBaseMeta').textContent = `${base.category} • ₹${base.price}`;
+            if ($('customOrderPrice')) $('customOrderPrice').textContent = '₹' + total;
+            if ($('customPreviewTotal')) $('customPreviewTotal').textContent = '₹' + total;
+            if ($('customPreviewName')) $('customPreviewName').textContent = base.name;
+            if ($('customPreviewBadge')) $('customPreviewBadge').textContent = `${placement.toUpperCase()} • ${customState.size}`;
+            if ($('customViewBadge')) $('customViewBadge').textContent = placement === 'back' ? 'BACK VIEW' : placement === 'pocket' ? 'POCKET VIEW' : 'FRONT VIEW';
             if ($('customScaleValue')) $('customScaleValue').textContent = scale + '%';
             if ($('customOpacityValue')) $('customOpacityValue').textContent = opacity + '%';
-            if ($('customBaseImg')) { $('customBaseImg').src = p.img; $('customBaseImg').style.transform = placement === 'back' ? 'scaleX(-1)' : 'none'; }
-            if ($('customColorTint')) { $('customColorTint').style.backgroundColor = customState.color; $('customColorTint').style.opacity = customState.color === '#f4f4f5' ? '0.08' : '0.35'; }
-            if ($('customBaseMeta')) $('customBaseMeta').textContent = `${p.category} • ₹${p.price}`;
-            if ($('customPreviewName')) $('customPreviewName').textContent = p.name;
-            if ($('customPreviewBadge')) $('customPreviewBadge').textContent = `${placement === 'back' ? 'BACK' : placement === 'pocket' ? 'POCKET' : 'FRONT'} • ${customState.size}`;
-            if ($('customOrderPrice')) $('customOrderPrice').textContent = '₹' + (p.price + CUSTOM_FEE);
-            if ($('customPreviewTotal')) $('customPreviewTotal').textContent = '₹' + (p.price + CUSTOM_FEE);
-            if ($('customPreviewStatus')) $('customPreviewStatus').textContent = customState.designName ? `Design: ${customState.designName}` : (txt ? `Tag: ${txt}` : 'No design uploaded yet');
-            const wrap = $('customOverlayWrap'), img = $('customOverlayImg'), textEl = $('customOverlayText');
+            const img = $('customBaseImg'); if (img && img.src !== base.img) img.src = base.img;
+            const tint = $('customColorTint'); if (tint) { tint.style.backgroundColor = customState.color; tint.style.opacity = customState.color.toLowerCase() === '#f4f4f5' ? '0.08' : '0.32'; }
+            const wrap = $('customOverlayWrap'), ovImg = $('customOverlayImg'), ovText = $('customOverlayText');
             if (wrap) {
-                wrap.style.top = placement === 'pocket' ? '34%' : placement === 'back' ? '28%' : '24%';
+                wrap.style.top = placement === 'back' ? '28%' : placement === 'pocket' ? '33%' : '24%';
                 wrap.style.left = placement === 'pocket' ? '63%' : '50%';
-                wrap.style.transform = `translate(-50%, 0%) translate3d(${customState.offsetX || 0}px, ${customState.offsetY || 0}px, 0px)${customState.flipped ? ' scaleX(-1)' : ''}`;
+                wrap.style.transform = `translate(-50%, 0%) translate3d(${customState.offsetX || 0}px, ${customState.offsetY || 0}px, 0px)`;
             }
-            if (img) {
-                if (customState.designDataUrl) { img.src = customState.designDataUrl; img.classList.remove('hidden'); img.style.width = `${Math.round(scale * (placement === 'pocket' ? 0.65 : 1.35))}px`; img.style.opacity = String(opacity / 100); }
-                else img.classList.add('hidden');
+            if (ovImg) {
+                if (customState.designDataUrl) {
+                    ovImg.src = customState.designDataUrl; ovImg.classList.remove('hidden');
+                    ovImg.style.width = Math.round((placement === 'pocket' ? 76 : 168) * (scale / 100)) + 'px';
+                    ovImg.style.height = Math.round((placement === 'pocket' ? 76 : 168) * (scale / 100)) + 'px';
+                    ovImg.style.opacity = String(opacity / 100);
+                    ovImg.style.transform = customState.flipped ? 'scaleX(-1)' : 'none';
+                } else { ovImg.classList.add('hidden'); }
             }
-            if (textEl) textEl.textContent = txt;
+            if (ovText) { ovText.textContent = text; ovText.style.opacity = String(opacity / 100); }
+            if ($('customPreviewStatus')) $('customPreviewStatus').textContent = customState.designDataUrl ? `Design: ${customState.designName || 'Uploaded'}` : text ? `Text: ${text}` : 'No design uploaded yet';
         }
-        function orderCustomPiece() {
-            const p = products.find(x => x.id === customState.baseId) || products[0]; if (!p) return;
-            cart.push({ custom: { baseId: p.id, name: `Custom ${p.name}`, price: p.price + CUSTOM_FEE, baseImg: p.img, size: customState.size }, qty: 1, color: customState.color });
-            updateCartUI(); toggleCartDrawer(true); showToast('Custom piece added to bag!');
+        function orderCustomPiece(direct) {
+            const base = products.find(p => p.id === customState.baseId) || products[0]; if (!base) return;
+            const placement = $('customPlacement')?.value || 'chest', text = ($('customTextInput')?.value || '').trim();
+            const total = base.price + CUSTOM_FEE;
+            const item = { id: base.id, name: `Custom ${base.name}`, price: total, img: base.img, size: customState.size, color: customState.color, qty: 1, custom: { name: `Custom ${base.name}`, price: total, baseImg: base.img, size: customState.size, placement, text, designName: customState.designName || '' } };
+            if (direct) { cart = [item]; updateCartUI(); openCheckoutModal(); }
+            else { cart.push(item); updateCartUI(); toggleCartDrawer(true); showToast('Custom piece added to bag!'); }
         }
         function shareCustomWhatsApp() {
-            const p = products.find(x => x.id === customState.baseId) || products[0];
-            window.open(`https://wa.me/917827390048?text=${encodeURIComponent(`Hi Vastra | M.A.R.K Fashion, I customized a ${p.name} (Size ${customState.size}, Color ${customState.color}, Total ₹${p.price + CUSTOM_FEE}).`)}`, '_blank', 'noopener,noreferrer');
+            const base = products.find(p => p.id === customState.baseId) || products[0];
+            const msg = `Hi Vastra | M.A.R.K Fashion, I want to customize ${base?.name || 'a tee'} (${customState.size}, ${$('customPlacement')?.value || 'chest'}).`;
+            window.open('https://wa.me/917827390048?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
         }
 
-        // Feedback & Newsletter
-        function setFeedbackRating(stars) {
-            selectedFeedbackRating = stars;
-            const labels = ['', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent!'];
-            if ($('feedbackRatingLabel')) $('feedbackRatingLabel').textContent = `${stars}/5 — ${labels[stars] || ''}`;
-            document.querySelectorAll('.fb-star').forEach(btn => {
-                const n = Number(btn.dataset.star);
-                btn.classList.toggle('text-amber-400', n <= stars);
-                btn.classList.toggle('text-zinc-300', n > stars);
-                btn.classList.toggle('dark:text-zinc-600', n > stars);
+        // Feedback & Notifications
+        function setFeedbackRating(rating) {
+            selectedFeedbackRating = Number(rating) || 0;
+            const labels = { 1: 'Poor (1/5)', 2: 'Fair (2/5)', 3: 'Good (3/5)', 4: 'Very Good (4/5)', 5: 'Excellent (5/5)' };
+            if ($('feedbackRatingLabel')) $('feedbackRatingLabel').textContent = labels[selectedFeedbackRating] || 'Tap a star to rate (1–5)';
+            document.querySelectorAll('#feedbackStars .fb-star').forEach(btn => {
+                const s = Number(btn.dataset.star);
+                btn.className = s <= selectedFeedbackRating ? 'fb-star p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition text-amber-400 scale-110 cursor-pointer' : 'fb-star p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition text-zinc-300 dark:text-zinc-600 cursor-pointer';
             });
         }
         function handleFeedbackSubmit(e) {
             e.preventDefault();
-            const contact = ($('fbContact')?.value || '').trim();
-            if (!contact) return;
-            feedbacksDB.unshift({ id: Date.now(), name: ($('fbName')?.value || '').trim() || 'Guest Customer', contact, topic: $('fbTopic')?.value || 'Other', rating: selectedFeedbackRating || 5, message: ($('fbMessage')?.value || '').trim(), date: new Date().toLocaleDateString('en-IN'), reply: '' });
+            const name = ($('fbName')?.value || currentUser?.name || 'Guest').trim(), contact = ($('fbContact')?.value || '').trim();
+            const topic = $('fbTopic')?.value || 'Other', message = ($('fbMessage')?.value || '').trim(), err = $('feedbackError');
+            if (!selectedFeedbackRating) { if (err) { err.textContent = 'Please select a star rating (1–5).'; err.classList.remove('hidden'); } return; }
+            if (!contact) { if (err) { err.textContent = 'Please enter your email or mobile number.'; err.classList.remove('hidden'); } return; }
+            if (!message) { if (err) { err.textContent = 'Please write a short feedback message.'; err.classList.remove('hidden'); } return; }
+            err?.classList.add('hidden');
+            feedbacksDB.unshift({ id: Date.now(), name, contact, topic, rating: selectedFeedbackRating, message, date: new Date().toLocaleDateString('en-IN'), reply: '' });
             lsSet('vastra_feedbacks', feedbacksDB);
-            $('feedbackSuccess')?.classList.remove('hidden'); $('feedbackForm')?.reset(); setFeedbackRating(0); updateFeedbackNotificationBadges(); showToast('Feedback submitted!');
-        }
-        function handleSubscribeSubmit(e) {
-            e.preventDefault();
-            const email = ($('subEmail')?.value || '').trim();
-            if (!email || !email.includes('@')) { const err = $('subscribeError'); if (err) { err.textContent = 'Enter a valid email address.'; err.classList.remove('hidden'); } return; }
-            $('subscribeError')?.classList.add('hidden'); $('subscribeSuccess')?.classList.remove('hidden'); if ($('subEmail')) $('subEmail').value = ''; showToast('Subscribed to M.A.R.K Club!');
+            $('feedbackForm')?.reset(); setFeedbackRating(0); $('feedbackSuccess')?.classList.remove('hidden');
+            updateFeedbackNotificationBadges(); showToast('Thank you for your feedback!');
         }
         function updateFeedbackNotificationBadges() {
             const unread = feedbacksDB.filter(f => !f.reply).length;
             $('navFeedbackDot')?.classList.toggle('hidden', unread === 0);
-            const b = $('ddAdminFeedbackBadge'); if (b) { b.textContent = unread; b.classList.toggle('hidden', unread === 0); }
-            const hb = $('adminFeedbackHeaderBadge'); if (hb) { hb.textContent = unread + ' New'; hb.classList.toggle('hidden', unread === 0); }
+            if ($('ddAdminFeedbackBadge')) { $('ddAdminFeedbackBadge').textContent = unread; $('ddAdminFeedbackBadge').classList.toggle('hidden', unread === 0); }
             if ($('adminFeedbackUnreadCount')) $('adminFeedbackUnreadCount').textContent = unread;
+            if ($('adminFeedbackHeaderBadge')) { $('adminFeedbackHeaderBadge').textContent = `${unread} New`; $('adminFeedbackHeaderBadge').classList.toggle('hidden', unread === 0); }
+        }
+        function handleSubscribeSubmit(e) {
+            e.preventDefault();
+            const email = ($('subEmail')?.value || '').trim(), err = $('subscribeError');
+            if (!email || !email.includes('@')) { if (err) { err.textContent = 'Please enter a valid email address.'; err.classList.remove('hidden'); } return; }
+            err?.classList.add('hidden'); $('subscribeSuccess')?.classList.remove('hidden');
+            lsSet('vastra_subscriber', email); showToast('Subscribed to M.A.R.K Club!');
         }
 
         // Admin Panel
-        function ensureInventory() { products.forEach(p => { if (!inv[p.id]) inv[p.id] = { qty: p.stock === 'Low Stock' ? 3 : p.stock === 'Limited' ? 4 : 12, low: 5 }; }); lsSet('vastra_inv', inv); }
-        function openAdminModal(tab = 'orders') { closeAccountDropdown(); ensureInventory(); renderAdminPanel(); switchAdminTab(tab); setOverlayVisible('adminModal', true); }
+        const EX_STEPS = ['Requested', 'Accepted', 'Picked Up', 'Replaced'];
+        const exchangeStatus = (o) => o.exchange?.status || 'Requested';
+        const hasExchangeReq = (o) => Boolean(o.exchangeRequested);
+        function openAdminModal(tab = 'orders') { closeAccountDropdown(); switchAdminTab(tab); setOverlayVisible('adminModal', true); }
         function closeAdminModal() { setOverlayVisible('adminModal', false); }
         function switchAdminTab(tab) {
-            activeAdminTab = tab === 'exchange' ? 'orders' : tab;
-            ['revenue', 'orders', 'products', 'inventory', 'colors', 'feedback'].forEach(t => {
-                const cap = t.charAt(0).toUpperCase() + t.slice(1);
+            activeAdminTab = tab || 'orders';
+            const tabs = ['revenue', 'orders', 'products', 'inventory', 'colors', 'feedback'];
+            tabs.forEach(t => {
+                const cap = t[0].toUpperCase() + t.slice(1);
                 $('atab' + cap)?.classList.toggle('on', t === activeAdminTab);
                 $('adminSec' + cap)?.classList.toggle('hidden', t !== activeAdminTab);
             });
-            const sc = $('adminScroll'); if (sc) sc.scrollTop = 0;
+            renderAdminPanel();
         }
-        function setOrderFilter(f) {
-            orderFilter = f || 'all';
+        function setOrderFilter(filter) {
+            orderFilter = filter || 'all';
             document.querySelectorAll('#adminOrderFilters .ofilt-btn').forEach(btn => {
                 const on = btn.dataset.ofilter === orderFilter;
-                btn.className = on
-                    ? 'ofilt-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 cursor-pointer'
-                    : 'ofilt-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold glass cursor-pointer';
+                btn.className = on ? 'ofilt-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 cursor-pointer' : 'ofilt-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold glass cursor-pointer';
             });
             renderAdminOrders();
         }
+        function ensureInv() {
+            let changed = false;
+            products.forEach(p => { if (!inv[p.id]) { inv[p.id] = { qty: 10, min: 3 }; changed = true; } });
+            if (changed) lsSet('vastra_inv', inv);
+        }
         function renderAdminPanel() {
-            ensureInventory();
-            const liveOrders = ordersDB.filter(o => !o.cancelled);
-            const activePendingCount = ordersDB.filter(o => !o.cancelled && !o.accepted && (o.statusIndex ?? 0) < 3).length;
-            const rev = liveOrders.reduce((s, o) => s + (o.total || 0), 0);
-            const exCount = ordersDB.filter(o => o.exchangeRequested && exchangeStatus(o) !== 'Rejected').length;
-            const totalUnits = Object.values(inv).reduce((s, v) => s + (v.qty || 0), 0);
-            const lowCount = products.filter(p => (inv[p.id]?.qty ?? 0) <= (inv[p.id]?.low ?? 5)).length;
-            if ($('adminRevenue')) $('adminRevenue').textContent = '₹' + rev.toLocaleString('en-IN');
-            if ($('adminActiveOrders')) $('adminActiveOrders').textContent = activePendingCount;
+            ensureInv();
+            const totalRev = ordersDB.filter(o => !o.cancelled).reduce((s, o) => s + (Number(o.total) || 0), 0);
+            const activeOrders = ordersDB.filter(o => !o.cancelled && !o.accepted && (o.statusIndex ?? 0) < 3).length;
+            const exCount = ordersDB.filter(hasExchangeReq).length;
+            if ($('adminRevenue')) $('adminRevenue').textContent = '₹' + totalRev.toLocaleString('en-IN');
+            if ($('adminActiveOrders')) $('adminActiveOrders').textContent = activeOrders;
             if ($('adminOrderExchangeSub')) $('adminOrderExchangeSub').textContent = `${exCount} exchange`;
             if ($('adminProductCount')) $('adminProductCount').textContent = products.length;
+            const totalUnits = products.reduce((s, p) => s + (inv[p.id]?.qty ?? 0), 0);
+            const lowCount = products.filter(p => (inv[p.id]?.qty ?? 0) <= (inv[p.id]?.min ?? 3)).length;
             if ($('adminInvTotalUnits')) $('adminInvTotalUnits').textContent = totalUnits;
             if ($('adminInvLowBadge')) $('adminInvLowBadge').textContent = `${lowCount} low`;
             if ($('adminColorCount')) $('adminColorCount').textContent = customColors.length;
             updateFeedbackNotificationBadges();
-            renderAdminRevenue(); renderAdminOrders(); renderAdminProducts(); renderAdminInventory(); renderAdminColors(); renderAdminFeedbacks();
+            if (activeAdminTab === 'revenue') renderAdminRevenue();
+            if (activeAdminTab === 'orders') renderAdminOrders();
+            if (activeAdminTab === 'products') renderAdminProducts();
+            if (activeAdminTab === 'inventory') renderAdminInventory();
+            if (activeAdminTab === 'colors') renderAdminColors();
+            if (activeAdminTab === 'feedback') renderAdminFeedback();
         }
         function renderAdminRevenue() {
             const box = $('adminRevenueList'); if (!box) return;
-            const live = ordersDB.filter(o => !o.cancelled);
-            const byMethod = ['UPI', 'Card', 'COD'].map(m => ({ m, total: live.filter(o => o.method === m).reduce((s, o) => s + (o.total || 0), 0), count: live.filter(o => o.method === m).length }));
-            box.innerHTML = byMethod.map(x => `<div class="glass rounded-2xl p-3 flex items-center justify-between text-xs"><span class="font-black">${x.m} (${x.count} orders)</span><span class="font-black text-emerald-600 dark:text-emerald-400">₹${x.total.toLocaleString('en-IN')}</span></div>`).join('');
+            const methods = ['UPI', 'Card', 'COD'];
+            box.innerHTML = methods.map(m => {
+                const list = ordersDB.filter(o => !o.cancelled && o.method === m);
+                const sum = list.reduce((s, o) => s + (Number(o.total) || 0), 0);
+                return `<div class="glass rounded-2xl p-3.5 flex items-center justify-between text-xs"><div><p class="font-black">${m}</p><p class="text-[10px] text-zinc-500">${list.length} order(s)</p></div><span class="text-sm font-black text-emerald-600 dark:text-emerald-400">₹${sum.toLocaleString('en-IN')}</span></div>`;
+            }).join('');
         }
-        const EX_STEPS = ['Accepted', 'Packed', 'Shipped', 'Delivered'];
-        const exchangeStatus = o => o.exchange?.status || (o.exchange?.accepted ? 'Accepted' : 'Requested');
         function renderAdminOrders() {
             const box = $('adminOrdersList'); if (!box) return;
-            const filtered = ordersDB.map((o, i) => ({ o, i })).filter(({ o }) => {
+            const filtered = ordersDB.filter(o => {
                 if (orderFilter === 'pending') return !o.cancelled && !o.accepted && (o.statusIndex ?? 0) < 3;
                 if (orderFilter === 'accepted') return !o.cancelled && o.accepted && (o.statusIndex ?? 0) < 3;
-                if (orderFilter === 'exchange') return Boolean(o.exchangeRequested);
+                if (orderFilter === 'exchange') return hasExchangeReq(o);
                 if (orderFilter === 'delivered') return !o.cancelled && (o.statusIndex ?? 0) >= 3;
                 if (orderFilter === 'cancelled') return Boolean(o.cancelled);
                 return !o.cancelled && !o.accepted && (o.statusIndex ?? 0) < 3;
             });
-
-            const buildOrderCard = (o, i) => {
-                const meta = getOrderStatusMeta(o);
-                const it = o.items?.[0];
-                const curIdx = Math.max(0, Math.min(3, Number(o.statusIndex ?? 0)));
-                const itemRow = (dividerCls) => it ? `<div class="flex flex-col sm:flex-row sm:items-center gap-2.5 pt-2 border-t border-dashed ${dividerCls}">
-                    <img src="${esc(it.img || findOrderProduct(it || {})?.img || '')}" onerror="handleImgError(this,'Product')" alt="${esc(it.name || 'Item')}" class="w-12 h-14 rounded-xl object-cover shrink-0">
-                    <div class="flex-1 min-w-0 space-y-0.5">
-                        <p class="text-[11px] font-bold truncate">${esc(it.name || 'Item')}</p>
-                        <p class="text-[10px] text-zinc-500 truncate">Size ${esc(it.size || 'L')} • Qty ${Number(it.qty) || 1}${o.items.length > 1 ? ` • +${o.items.length - 1} more` : ''}</p>
-                    </div>
-                </div>` : '';
-
-                // 1. Cancelled card (no active action buttons)
-                if (o.cancelled) {
-                    return `<div class="glass rounded-2xl p-3.5 text-xs space-y-2.5 border border-rose-500/30">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span class="font-black">Order #${esc(o.id)} • ₹${o.total} (${esc(o.method)})</span>
-                            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400">Cancelled</span>
-                        </div>
-                        <p class="text-[10px] text-zinc-500">${esc(o.userContact)} • ${esc(o.date)}</p>
-                        ${itemRow('border-rose-500/30')}
-                    </div>`;
+            box.innerHTML = filtered.length ? filtered.map(o => {
+                const meta = getOrderStatusMeta(o), idx = Number(o.statusIndex ?? 0), exSt = exchangeStatus(o);
+                const exBadge = hasExchangeReq(o) ? `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300">Exchange: ${esc(exSt)}</span>` : '';
+                let actions = '';
+                if (orderFilter === 'exchange') {
+                    const nextEx = EX_STEPS[EX_STEPS.indexOf(exSt) + 1];
+                    actions = `<div class="flex flex-wrap gap-1.5 mt-2">${nextEx ? `<button type="button" onclick="adminAdvanceExchange('${esc(o.id)}','${nextEx}')" class="abtn" style="background:#059669">Mark ${nextEx}</button>` : ''}${exSt === 'Requested' ? `<button type="button" onclick="adminRejectExchange('${esc(o.id)}')" class="abtn" style="background:#e11d48">Reject</button>` : ''}</div>`;
+                } else if (!o.cancelled && !o.accepted && idx < 3) {
+                    actions = `<div class="flex flex-wrap gap-1.5 mt-2"><button type="button" onclick="adminAcceptOrder('${esc(o.id)}')" class="abtn" style="background:#059669">Accept</button><button type="button" onclick="adminCancelOrder('${esc(o.id)}')" class="abtn" style="background:#e11d48">Cancel</button></div>`;
+                } else if (!o.cancelled && o.accepted && idx < 3) {
+                    actions = `<div class="flex flex-wrap gap-1.5 mt-2">${idx < 1 ? `<button type="button" onclick="adminSetOrderStep('${esc(o.id)}',1)" class="abtn">Packed</button>` : ''}${idx < 2 ? `<button type="button" onclick="adminSetOrderStep('${esc(o.id)}',2)" class="abtn">Shipped</button>` : ''}<button type="button" onclick="adminSetOrderStep('${esc(o.id)}',3)" class="abtn" style="background:#059669">Delivered</button>${idx < 2 ? `<button type="button" onclick="adminCancelOrder('${esc(o.id)}')" class="abtn" style="background:#e11d48">Cancel</button>` : ''}</div>`;
                 }
-
-                // 2. Exchange card (Packed, Shipped, Delivered + optional Reject if still Requested)
-                if (o.exchangeRequested && (orderFilter === 'exchange' || orderFilter === 'all')) {
-                    const ex = o.exchange || {}, status = exchangeStatus(o), idx = EX_STEPS.indexOf(status);
-                    const exIt = (o.items || []).find(x => x.name === ex.name) || it;
-                    const exBtns = ['Packed', 'Shipped', 'Delivered'].map((st) => {
-                        const sIdx = EX_STEPS.indexOf(st);
-                        const isActive = status === st;
-                        const isDone = idx > sIdx;
-                        const isRejected = status === 'Rejected';
-                        if (isRejected) {
-                            return `<button type="button" disabled class="px-2.5 py-1.5 rounded-xl text-[10px] font-extrabold opacity-40 cursor-not-allowed glass">${st}</button>`;
-                        }
-                        if (isActive) {
-                            return `<button type="button" disabled class="px-2.5 py-1.5 rounded-xl text-[10px] font-extrabold bg-amber-500 text-zinc-950 shadow ring-2 ring-amber-400/50 cursor-default">✓ ${st}</button>`;
-                        }
-                        if (isDone) {
-                            return `<button type="button" disabled class="px-2.5 py-1.5 rounded-xl text-[10px] font-extrabold opacity-45 cursor-not-allowed bg-emerald-600/20 text-emerald-700 dark:text-emerald-300">✓ ${st}</button>`;
-                        }
-                        return `<button type="button" onclick="adminSetExchange('${esc(o.id)}','${st}')" class="abtn" style="background:#18181b">${st}</button>`;
-                    }).join('');
-                    const rejectBtn = status === 'Requested'
-                        ? `<button type="button" onclick="adminSetExchange('${esc(o.id)}','Rejected')" class="abtn" style="background:#e11d48">Reject</button>`
-                        : '';
-                    return `<div class="glass rounded-2xl p-3.5 text-xs space-y-2.5 border border-amber-500/30">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span class="font-black">Order #${esc(o.id)} • ₹${o.total} (${esc(o.method)})</span>
-                            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${status === 'Rejected' ? 'bg-rose-500/15 text-rose-500' : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'}">${esc(status)}</span>
-                        </div>
-                        <p class="text-[10px] text-zinc-500">${esc(o.userContact)} • ${esc(o.date)}</p>
-                        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 pt-2 border-t border-dashed border-amber-500/40">
-                            <img src="${esc(exIt?.img || findOrderProduct(exIt || {})?.img || '')}" onerror="handleImgError(this,'Product')" alt="${esc(ex.name || 'Item')}" class="w-12 h-14 rounded-xl object-cover shrink-0">
-                            <div class="flex-1 min-w-0 space-y-0.5">
-                                <span class="text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-300">⇄ Exchange Request</span>
-                                <p class="text-[11px] font-bold truncate">${esc(ex.name || 'Item')} • Size ${esc(ex.from || '?')} → ${esc(ex.to || '?')}</p>
-                                ${ex.reason ? `<p class="text-[10px] text-zinc-500 truncate">${esc(ex.reason)}</p>` : ''}
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-1.5">${exBtns}${rejectBtn}</div>
-                    </div>`;
-                }
-
-                // 3. Pending card (ONLY Accept and Cancel)
-                if (!o.accepted && curIdx === 0) {
-                    return `<div class="glass rounded-2xl p-3.5 text-xs space-y-2.5 border border-amber-500/30">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span class="font-black">Order #${esc(o.id)} • ₹${o.total} (${esc(o.method)})</span>
-                            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300">Pending</span>
-                        </div>
-                        <p class="text-[10px] text-zinc-500">${esc(o.userContact)} • ${esc(o.date)}</p>
-                        ${itemRow('border-amber-500/40')}
-                        <div class="flex flex-wrap items-center gap-1.5">
-                            <button type="button" onclick="adminAcceptOrder(${i})" class="abtn" style="background:#059669">Accept</button>
-                            <button type="button" onclick="adminCancelOrder(${i})" class="abtn" style="background:#e11d48">Cancel</button>
-                        </div>
-                    </div>`;
-                }
-
-                // 4. Delivered card
-                if (curIdx >= 3) {
-                    const donePills = ['Accept', 'Packed', 'Shipped', 'Delivered']
-                        .map(label => `<button type="button" disabled class="px-2.5 py-1.5 rounded-xl text-[10px] font-extrabold bg-emerald-600/20 text-emerald-700 dark:text-emerald-300 cursor-default">✓ ${label}</button>`).join('');
-                    return `<div class="glass rounded-2xl p-3.5 text-xs space-y-2.5 border border-emerald-500/30">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span class="font-black">Order #${esc(o.id)} • ₹${o.total} (${esc(o.method)})</span>
-                            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Delivered</span>
-                        </div>
-                        <p class="text-[10px] text-zinc-500">${esc(o.userContact)} • ${esc(o.date)}</p>
-                        ${itemRow('border-emerald-500/30')}
-                        <div class="flex flex-wrap items-center gap-1.5">${donePills}</div>
-                    </div>`;
-                }
-
-                // 5. Accepted card (Packed, Shipped, Delivered, and Cancel)
-                const stageBtns = [['Packed', 1], ['Shipped', 2], ['Delivered', 3]].map(([label, sIdx]) => {
-                    if (sIdx === curIdx) {
-                        return `<button type="button" disabled class="px-2.5 py-1.5 rounded-xl text-[10px] font-extrabold bg-amber-500 text-zinc-950 shadow ring-2 ring-amber-400/50 cursor-default">✓ ${label}</button>`;
-                    }
-                    if (sIdx < curIdx) {
-                        return `<button type="button" disabled class="px-2.5 py-1.5 rounded-xl text-[10px] font-extrabold opacity-45 cursor-not-allowed bg-emerald-600/20 text-emerald-700 dark:text-emerald-300">✓ ${label}</button>`;
-                    }
-                    return `<button type="button" onclick="adminSetOrderStage(${i}, ${sIdx})" class="abtn" style="background:#18181b">${label}</button>`;
-                }).join('');
-
-                return `<div class="glass rounded-2xl p-3.5 text-xs space-y-2.5 border border-amber-500/30">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="font-black">Order #${esc(o.id)} • ₹${o.total} (${esc(o.method)})</span>
-                        <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300">${esc(meta.label)}</span>
-                    </div>
-                    <p class="text-[10px] text-zinc-500">${esc(o.userContact)} • ${esc(o.date)}</p>
-                    ${itemRow('border-amber-500/40')}
-                    <div class="flex flex-wrap items-center gap-1.5">
-                        ${stageBtns}
-                        <button type="button" onclick="adminCancelOrder(${i})" class="abtn" style="background:#e11d48">Cancel</button>
-                    </div>
-                </div>`;
-            };
-
-            box.innerHTML = filtered.length
-                ? filtered.map(({ o, i }) => buildOrderCard(o, i)).join('')
-                : `<p class="text-xs text-zinc-500 glass rounded-2xl p-4 text-center">${orderFilter === 'all' ? 'All orders accepted — no active orders pending.' : 'No orders match this filter.'}</p>`;
+                return `<div class="glass rounded-2xl p-3.5 text-xs space-y-1.5"><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2 flex-wrap"><span class="font-black">Order #${esc(o.id)}</span><span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${meta.badgeCls}">${esc(meta.label)}</span>${exBadge}</div><span class="font-black">₹${o.total} • ${esc(o.method)}</span></div><p class="text-[10px] text-zinc-500">${esc(o.shipName || 'Customer')} • ${esc(o.userContact)} • ${esc(o.date)}</p>${o.exchange ? `<p class="text-[10px] font-bold text-amber-700 dark:text-amber-300">Exchange: ${esc(o.exchange.name)} (${esc(o.exchange.from)} → ${esc(o.exchange.to)})${o.exchange.reason ? ' — ' + esc(o.exchange.reason) : ''}</p>` : ''}${actions}</div>`;
+            }).join('') : '<p class="text-xs text-zinc-500 glass rounded-2xl p-4 text-center">No orders in this view.</p>';
         }
-        function adminSetExchange(id, status) {
-            const o = ordersDB.find(x => String(x.id) === String(id)); if (!o?.exchangeRequested) return;
-            o.exchange = { ...(o.exchange || {}), status }; saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Exchange #${id} marked ${status}`);
-        }
-        function adminAcceptOrder(i) { const o = ordersDB[i]; if (!o) return; o.accepted = true; saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${o.id} accepted`); }
-        function adminSetOrderStage(i, sIdx) {
-            const o = ordersDB[i]; if (!o || o.cancelled) return;
-            o.accepted = true;
-            o.statusIndex = Math.max(0, Math.min(3, Number(sIdx)));
-            if (o.statusIndex === 3) { o.deliveredAt = o.deliveredAt || Date.now(); awardCodDeliveryQuota(o); }
-            saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible();
-            showToast(`Order #${o.id} -> ${getOrderStatusMeta(o).label}`);
-        }
-        function adminAdvanceOrder(i) {
-            const o = ordersDB[i]; if (!o || o.cancelled) return;
-            o.accepted = true; o.statusIndex = Math.min(3, (o.statusIndex ?? 0) + 1);
-            if (o.statusIndex === 3) { o.deliveredAt = o.deliveredAt || Date.now(); awardCodDeliveryQuota(o); }
-            saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${o.id} -> ${getOrderStatusMeta(o).label}`);
-        }
-        function adminCancelOrder(i) {
-            const o = ordersDB[i]; if (!o) return;
-            o.cancelled = true; o.accepted = false; applyCodCancelPenalty(o); saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${o.id} cancelled`);
-        }
+        function adminAcceptOrder(id) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o) return; o.accepted = true; o.cancelled = false; saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} accepted`); }
+        function adminSetOrderStep(id, step) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o) return; o.accepted = true; o.cancelled = false; o.statusIndex = Math.max(Number(o.statusIndex ?? 0), Number(step)); if (o.statusIndex >= 3) { o.deliveredAt = o.deliveredAt || Date.now(); awardCodDeliveryQuota(o); } saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} updated`); }
+        function adminCancelOrder(id) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o) return; o.cancelled = true; o.accepted = false; applyCodCancelPenalty(o); saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} cancelled`); }
+        function adminAdvanceExchange(id, nextStatus) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o || !o.exchange) return; o.exchange.status = nextStatus; o.exchangeRequested = nextStatus !== 'Replaced'; saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Exchange #${id} → ${nextStatus}`); }
+        function adminRejectExchange(id) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o || !o.exchange) return; o.exchange.status = 'Rejected'; o.exchangeRequested = false; saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Exchange #${id} rejected`); }
         function renderAdminProducts() {
             const box = $('adminProductsList'); if (!box) return;
-            box.innerHTML = products.map(p => `<div class="glass rounded-2xl p-2.5 flex items-center justify-between gap-3 text-xs"><div class="flex items-center gap-2.5 min-w-0"><img src="${p.img}" onerror="handleImgError(this,'${esc(p.name)}')" class="w-10 h-12 rounded-xl object-cover shrink-0"><div class="min-w-0"><p class="font-bold truncate">${esc(p.name)}</p><p class="text-[10px] text-zinc-500">${esc(p.category)} • ₹${p.price}</p></div></div><span class="text-[10px] font-bold glass px-2.5 py-1 rounded-full shrink-0">${inv[p.id]?.qty ?? 0} in stock</span></div>`).join('');
+            box.innerHTML = products.map(p => `<div class="glass rounded-2xl p-3 flex items-center justify-between gap-3 text-xs"><div class="flex items-center gap-3 min-w-0"><img src="${p.img}" onerror="handleImgError(this,'${esc(p.name)}')" class="w-11 h-12 rounded-xl object-cover shrink-0"><div class="min-w-0"><p class="font-bold truncate">${esc(p.name)}</p><p class="text-[10px] text-zinc-500">${esc(p.category)} • ₹${p.price}</p></div></div><button type="button" onclick="adminDeleteProduct(${p.id})" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 text-rose-500 text-[10px] font-bold cursor-pointer shrink-0">Remove</button></div>`).join('');
         }
         function adminAddProduct(e) {
             e.preventDefault();
-            const name = ($('admProdName')?.value || '').trim(), cat = $('admProdCat')?.value || 'Men', price = Number($('admProdPrice')?.value || 999), badge = ($('admProdBadge')?.value || '').trim() || 'New Drop';
-            if (!name) return;
-            const id = Math.max(0, ...products.map(p => p.id)) + 1;
-            const tier = price < 1000 ? 'Entry' : price < 2000 ? 'Mid' : 'Premium';
-            products.unshift({ id, name, category: cat, tier, price, mrp: Math.round(price * 1.35), stock: badge, colors: ['#18181b', '#f4f4f5'], img: 'https://placehold.co/600x750/18181b/f4f4f5?text=' + encodeURIComponent(name), rating: '4.9' });
-            inv[id] = { qty: 10, low: 5 };
-            lsSet('vastra_products', products); lsSet('vastra_inv', inv);
+            const name = ($('admProdName')?.value || '').trim(), category = $('admProdCat')?.value || 'Men', price = Number($('admProdPrice')?.value || 0), badge = ($('admProdBadge')?.value || 'New Drop').trim();
+            if (!name || price <= 0) return;
+            const id = Date.now(), tier = price < 1000 ? 'Entry' : price < 2000 ? 'Mid' : 'Premium';
+            products.unshift({ id, name, category, tier, price, mrp: Math.round(price * 1.3), stock: badge, colors: ['#18181b', '#f4f4f5'], img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80', rating: '4.8' });
+            inv[id] = { qty: 10, min: 3 }; lsSet('vastra_products', products); lsSet('vastra_inv', inv);
             e.target.reset(); renderProducts(); renderAdminPanel(); showToast(`${name} added to catalog!`);
         }
+        function adminDeleteProduct(id) { products = products.filter(p => p.id !== id); lsSet('vastra_products', products); renderProducts(); renderAdminPanel(); showToast('Product removed'); }
         function renderAdminInventory() {
-            const box = $('adminInvList'), kpis = $('adminInvKPIs'); if (!box || !kpis) return;
-            const total = Object.values(inv).reduce((s, v) => s + (v.qty || 0), 0);
-            const low = products.filter(p => (inv[p.id]?.qty ?? 0) > 0 && (inv[p.id]?.qty ?? 0) <= (inv[p.id]?.low ?? 5)).length;
-            const out = products.filter(p => (inv[p.id]?.qty ?? 0) === 0).length;
-            kpis.innerHTML = `<div class="glass rounded-xl p-2 text-center"><p class="text-sm font-black">${products.length}</p><p class="text-[9px] text-zinc-500">SKUs</p></div><div class="glass rounded-xl p-2 text-center"><p class="text-sm font-black text-sky-500">${total}</p><p class="text-[9px] text-zinc-500">Units</p></div><div class="glass rounded-xl p-2 text-center"><p class="text-sm font-black text-amber-500">${low}</p><p class="text-[9px] text-zinc-500">Low Stock</p></div><div class="glass rounded-xl p-2 text-center"><p class="text-sm font-black text-rose-500">${out}</p><p class="text-[9px] text-zinc-500">Out</p></div>`;
-            box.innerHTML = products.map(p => {
-                const qty = inv[p.id]?.qty ?? 0;
-                return `<div class="glass rounded-2xl p-2.5 flex items-center justify-between gap-2 text-xs"><span class="font-bold truncate">${esc(p.name)}</span><div class="flex items-center gap-1.5"><button type="button" onclick="setInvQty(${p.id},${Math.max(0, qty - 1)})" class="w-6 h-6 rounded-lg glass font-bold cursor-pointer">-</button><span class="w-7 text-center font-black ${qty <= 5 ? 'text-rose-500' : ''}">${qty}</span><button type="button" onclick="setInvQty(${p.id},${qty + 1})" class="w-6 h-6 rounded-lg glass font-bold cursor-pointer">+</button></div></div>`;
+            const kpis = $('adminInvKPIs'), list = $('adminInvList'); if (!list) return;
+            const totalQty = products.reduce((s, p) => s + (inv[p.id]?.qty ?? 0), 0);
+            const lowItems = products.filter(p => (inv[p.id]?.qty ?? 0) <= (inv[p.id]?.min ?? 3));
+            const outItems = products.filter(p => (inv[p.id]?.qty ?? 0) <= 0);
+            if (kpis) kpis.innerHTML = `<div class="glass rounded-xl p-2.5 text-center"><p class="text-sm font-black">${totalQty}</p><p class="text-[9px] text-zinc-500 uppercase">Total Units</p></div><div class="glass rounded-xl p-2.5 text-center"><p class="text-sm font-black text-amber-600">${lowItems.length}</p><p class="text-[9px] text-zinc-500 uppercase">Low Stock</p></div><div class="glass rounded-xl p-2.5 text-center"><p class="text-sm font-black text-rose-500">${outItems.length}</p><p class="text-[9px] text-zinc-500 uppercase">Out of Stock</p></div><div class="glass rounded-xl p-2.5 text-center"><p class="text-sm font-black">${products.length}</p><p class="text-[9px] text-zinc-500 uppercase">SKUs</p></div>`;
+            list.innerHTML = products.map(p => {
+                const qty = inv[p.id]?.qty ?? 10, min = inv[p.id]?.min ?? 3, isLow = qty <= min;
+                return `<div class="glass rounded-2xl p-3 flex items-center justify-between gap-2 text-xs"><div class="min-w-0"><p class="font-bold truncate">${esc(p.name)}</p><p class="text-[10px] ${qty <= 0 ? 'text-rose-500 font-bold' : isLow ? 'text-amber-600 font-bold' : 'text-zinc-500'}">${qty <= 0 ? 'Out of stock' : isLow ? 'Low stock' : 'Healthy'} • Min ${min}</p></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="adminAdjustStock(${p.id},-1)" class="w-7 h-7 rounded-lg glass font-black cursor-pointer">-</button><span class="w-7 text-center font-black">${qty}</span><button type="button" onclick="adminAdjustStock(${p.id},1)" class="w-7 h-7 rounded-lg glass font-black cursor-pointer">+</button></div></div>`;
             }).join('');
         }
-        function setInvQty(id, qty) { inv[id] = { ...(inv[id] || { low: 5 }), qty: Math.max(0, qty) }; lsSet('vastra_inv', inv); renderAdminPanel(); renderProducts(); }
-        function restockAllLow() { products.forEach(p => { if ((inv[p.id]?.qty ?? 0) <= (inv[p.id]?.low ?? 5)) inv[p.id].qty = (inv[p.id]?.qty ?? 0) + 5; }); lsSet('vastra_inv', inv); renderAdminPanel(); showToast('Low stock items restocked +5!'); }
+        function adminAdjustStock(id, delta) { inv[id] = inv[id] || { qty: 10, min: 3 }; inv[id].qty = Math.max(0, (inv[id].qty ?? 0) + delta); lsSet('vastra_inv', inv); renderAdminPanel(); }
+        function restockAllLow() { products.forEach(p => { inv[p.id] = inv[p.id] || { qty: 10, min: 3 }; if (inv[p.id].qty <= inv[p.id].min) inv[p.id].qty += 5; }); lsSet('vastra_inv', inv); renderAdminPanel(); showToast('Restocked low items (+5)'); }
         function renderAdminColors() {
-            const grid = $('adminCustomColorsGrid'), sel = $('admColorProdSelect');
-            if (grid) grid.innerHTML = customColors.map((c, idx) => `<span class="glass rounded-full px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full border border-black/20" style="background:${esc(c.hex)}"></span>${esc(c.name)}<button type="button" onclick="adminRemoveCustomColor(${idx})" class="text-rose-500 font-black cursor-pointer">×</button></span>`).join('');
-            if (sel && !sel.options.length) sel.innerHTML = products.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
+            const cg = $('adminCustomColorsGrid'), sel = $('admColorProdSelect');
+            if (cg) cg.innerHTML = customColors.map((c, i) => `<span class="glass rounded-full px-3 py-1.5 text-[11px] font-bold flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full border border-black/20" style="background:${esc(c.hex)}"></span>${esc(c.name)} <button type="button" onclick="adminDeleteCustomColor(${i})" class="text-rose-500 font-black cursor-pointer">✕</button></span>`).join('');
+            if (sel) {
+                const prev = sel.value;
+                sel.innerHTML = products.map(p => `<option value="${p.id}">${esc(p.name)} (${esc(p.category)})</option>`).join('');
+                if (prev && products.some(p => String(p.id) === String(prev))) sel.value = prev;
+            }
             renderAdminProductColors();
         }
-        function adminAddCustomColor(e) {
-            e.preventDefault();
-            const hex = ($('admColorHex')?.value || '').trim(), name = ($('admColorName')?.value || '').trim();
-            if (!/^#[0-9A-Fa-f]{6}$/.test(hex) || !name) return;
-            customColors.push({ name, hex }); lsSet('vastra_colors', customColors); if ($('admColorName')) $('admColorName').value = '';
-            initCustomStudio(); renderAdminPanel(); showToast(`Color ${name} added!`);
-        }
-        function adminRemoveCustomColor(idx) { customColors.splice(idx, 1); lsSet('vastra_colors', customColors); initCustomStudio(); renderAdminPanel(); }
+        function adminAddCustomColor(e) { e.preventDefault(); const hex = ($('admColorHex')?.value || '').trim(), name = ($('admColorName')?.value || '').trim(); if (!/^#[0-9A-Fa-f]{6}$/.test(hex) || !name) return; customColors.push({ name, hex }); lsSet('vastra_colors', customColors); e.target.reset(); initCustomStudio(); renderAdminColors(); showToast(`${name} color added`); }
+        function adminDeleteCustomColor(idx) { customColors.splice(idx, 1); lsSet('vastra_colors', customColors); initCustomStudio(); renderAdminColors(); }
         function renderAdminProductColors() {
-            const id = Number($('admColorProdSelect')?.value || 1), p = products.find(x => x.id === id), box = $('adminProductColorsList');
-            if (!p || !box) return;
-            box.innerHTML = (p.colors || []).map((hex, i) => `<span class="glass rounded-full px-2.5 py-1 text-[10px] font-bold inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full border" style="background:${esc(hex)}"></span>${esc(hex)}<button type="button" onclick="adminRemoveProductColor(${p.id},${i})" class="text-rose-500 cursor-pointer">×</button></span>`).join('');
+            const sel = $('admColorProdSelect'), box = $('adminProductColorsList'); if (!sel || !box) return;
+            const p = products.find(x => String(x.id) === String(sel.value)) || products[0]; if (!p) return;
+            p.colors = p.colors || ['#18181b'];
+            box.innerHTML = p.colors.map(hex => `<span class="glass rounded-full px-3 py-1 text-[11px] font-bold flex items-center gap-1.5"><span class="w-3 h-3 rounded-full border border-black/20" style="background:${esc(hex)}"></span>${esc(hex)} <button type="button" onclick="adminRemoveProductColor('${esc(hex)}')" class="text-rose-500 font-black cursor-pointer">✕</button></span>`).join('');
         }
-        function adminAddProductColor(hex) { const id = Number($('admColorProdSelect')?.value || 1), p = products.find(x => x.id === id); if (!p) return; p.colors = [...(p.colors || []), hex]; lsSet('vastra_products', products); renderProducts(); renderAdminProductColors(); }
-        function adminRemoveProductColor(id, idx) { const p = products.find(x => x.id === id); if (!p || !p.colors) return; p.colors.splice(idx, 1); lsSet('vastra_products', products); renderProducts(); renderAdminProductColors(); }
-        function renderAdminFeedbacks() {
+        function adminAddProductColor(hex) { const sel = $('admColorProdSelect'); const p = products.find(x => String(x.id) === String(sel?.value)); if (!p) return; p.colors = p.colors || []; if (!p.colors.includes(hex)) p.colors.push(hex); lsSet('vastra_products', products); renderProducts(); renderAdminProductColors(); }
+        function adminRemoveProductColor(hex) { const sel = $('admColorProdSelect'); const p = products.find(x => String(x.id) === String(sel?.value)); if (!p) return; p.colors = (p.colors || []).filter(c => c !== hex); if (!p.colors.length) p.colors = ['#18181b']; lsSet('vastra_products', products); renderProducts(); renderAdminProductColors(); }
+        function renderAdminFeedback() {
             const box = $('adminFeedbackList'); if (!box) return;
-            box.innerHTML = feedbacksDB.length ? feedbacksDB.map((f, i) => `<div class="glass rounded-2xl p-3 text-xs space-y-1.5"><div class="flex justify-between"><b>${esc(f.name)} (${f.rating}/5 ★)</b><span class="text-[10px] text-zinc-500">${esc(f.date)}</span></div><p class="text-zinc-600 dark:text-zinc-300">${esc(f.message || f.topic)}</p><div class="flex gap-2"><input id="fbReply_${i}" type="text" value="${esc(f.reply || '')}" placeholder="Write reply..." class="flex-1 glass px-2.5 py-1 rounded-lg text-[11px]"><button type="button" onclick="adminReplyFeedback(${i})" class="abtn">Reply</button></div></div>`).join('') : '<p class="text-xs text-zinc-500 glass rounded-2xl p-4 text-center">No feedback yet.</p>';
+            box.innerHTML = feedbacksDB.length ? feedbacksDB.map(f => `<div class="glass rounded-2xl p-3.5 text-xs space-y-2"><div class="flex items-center justify-between"><span class="font-black">${esc(f.name)} • ${'★'.repeat(f.rating)}</span><span class="text-[10px] text-zinc-500">${esc(f.date)}</span></div><p class="text-[10px] font-bold text-amber-600">${esc(f.topic)} • ${esc(f.contact)}</p><p>${esc(f.message)}</p><div class="flex gap-2"><input id="fbReply_${f.id}" type="text" value="${esc(f.reply || '')}" placeholder="Write reply..." class="flex-1 glass px-3 py-1.5 rounded-xl text-xs"><button type="button" onclick="adminReplyFeedback(${f.id})" class="abtn">Reply</button></div></div>`).join('') : '<p class="text-xs text-zinc-500">No feedback yet.</p>';
         }
-        function adminReplyFeedback(i) { const f = feedbacksDB[i]; if (!f) return; f.reply = ($('fbReply_' + i)?.value || '').trim(); lsSet('vastra_feedbacks', feedbacksDB); updateFeedbackNotificationBadges(); showToast('Reply saved!'); }
+        function adminReplyFeedback(id) { const f = feedbacksDB.find(x => x.id === id); if (!f) return; f.reply = ($('fbReply_' + id)?.value || '').trim(); lsSet('vastra_feedbacks', feedbacksDB); updateFeedbackNotificationBadges(); showToast('Reply saved'); }
         function exportCSV(type) {
-            const rows = type === 'orders'
-                ? [['OrderID', 'Contact', 'Date', 'Total', 'Method', 'Status'], ...ordersDB.map(o => [o.id, o.userContact, o.date, o.total, o.method, getOrderStatusMeta(o).label])]
-                : type === 'feedback'
-                ? [['Name', 'Contact', 'Topic', 'Rating', 'Message'], ...feedbacksDB.map(f => [f.name, f.contact, f.topic, f.rating, f.message])]
-                : [['ID', 'Name', 'Category', 'Price', 'Stock'], ...products.map(p => [p.id, p.name, p.category, p.price, inv[p.id]?.qty ?? 0])];
-            const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
-            const a = document.createElement('a'); a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv); a.download = `vastra_${type}.csv`; a.click(); showToast(`Exported ${type} CSV`);
+            let csv = '';
+            if (type === 'orders') csv = 'ID,Customer,Total,Method,Status,Date\n' + ordersDB.map(o => `${o.id},"${o.shipName || o.userContact}",${o.total},${o.method},${o.cancelled ? 'Cancelled' : getOrderStatusMeta(o).label},"${o.date}"`).join('\n');
+            else if (type === 'feedback') csv = 'ID,Name,Contact,Topic,Rating,Message,Date\n' + feedbacksDB.map(f => `${f.id},"${f.name}","${f.contact}","${f.topic}",${f.rating},"${(f.message || '').replace(/"/g, '""')}","${f.date}"`).join('\n');
+            else csv = 'ID,Name,Category,Price,Stock,Min\n' + products.map(p => `${p.id},"${p.name}",${p.category},${p.price},${inv[p.id]?.qty ?? 10},${inv[p.id]?.min ?? 3}`).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+            a.href = url; a.download = `vastra-${type}.csv`; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url); showToast(`Exported ${type} CSV`);
         }
 
-        // Countdown & Global Listeners
-        function startCountdown() {
-            let secs = 8 * 3600 + 42 * 60 + 10;
-            setInterval(() => {
-                secs = secs > 0 ? secs - 1 : 8 * 3600;
-                const h = Math.floor(secs / 3600), m = Math.floor((secs % 3600) / 60), s = secs % 60;
-                if ($('cdHours')) $('cdHours').textContent = String(h).padStart(2, '0');
-                if ($('cdMins')) $('cdMins').textContent = String(m).padStart(2, '0');
-                if ($('cdSecs')) $('cdSecs').textContent = String(s).padStart(2, '0');
-            }, 1000);
+        // Countdown Timer
+        let remainingSecs = 8 * 3600 + 42 * 60 + 10;
+        function tickCountdown() {
+            remainingSecs = remainingSecs > 0 ? remainingSecs - 1 : 8 * 3600;
+            const h = Math.floor(remainingSecs / 3600), m = Math.floor((remainingSecs % 3600) / 60), s = remainingSecs % 60;
+            if ($('cdHours')) $('cdHours').textContent = String(h).padStart(2, '0');
+            if ($('cdMins')) $('cdMins').textContent = String(m).padStart(2, '0');
+            if ($('cdSecs')) $('cdSecs').textContent = String(s).padStart(2, '0');
         }
 
         document.addEventListener('click', (e) => {
             const dd = $('accountDropdown'), btn = $('navUserBtn');
-            if (dd && !dd.classList.contains('hidden') && !dd.contains(e.target) && (!btn || !btn.contains(e.target))) {
-                closeAccountDropdown();
-            }
+            if (dd && !dd.classList.contains('hidden') && !dd.contains(e.target) && !btn?.contains(e.target)) closeAccountDropdown();
         });
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                closeAccountDropdown(); toggleSearchOverlay(false); toggleMobileMenu(false);
-                closeSizePickerModal(); closeQuickView(); closeSizeChartModal(); closePolicyModal();
-                closeCheckoutModal(); closeAuthModal(); closeAccountModal(); closeAdminModal();
+                toggleSearchOverlay(false); toggleCartDrawer(false); toggleWishlistDrawer(false); toggleMobileMenu(false);
+                closeCheckoutModal(); closeQuickView(); closeLookPopup(); closeSizeChartModal(); closeSizePickerModal(); closePolicyModal(); closeAuthModal(); closeAccountModal(); closeAdminModal(); closeAccountDropdown();
             }
         });
 
-        // Boot Storefront
-        (function init() {
-            const savedTheme = lsGet('vastra_theme', null);
-            const isDark = savedTheme ? savedTheme === 'dark' : Boolean(lsGet('vastra_dark', false));
-            applyThemeState(isDark, false);
-            ensureInventory();
-            renderProducts();
-            initZodiacSection();
-            initCustomStudio();
-            renderRecentlyViewed();
-            updateWishlistUI();
-            updateCartUI();
-            updateAuthUI();
-            startCountdown();
-        })();
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('vastra_theme');
+            applyThemeState(savedTheme ? savedTheme === 'dark' : Boolean(lsGet('vastra_dark', false)), false);
+            ensureInv(); updateAuthUI(); updateWishlistUI(); updateCartUI(); renderProducts(); renderRecentlyViewed();
+            initZodiacSection(); initCustomStudio(); updateFeedbackNotificationBadges(); setOrderFilter('all');
+            tickCountdown(); setInterval(tickCountdown, 1000);
+        });
     </script>
 </body>
 </html>
+```
