@@ -3016,5 +3016,91 @@
             updateCartUI(); updateWishlistUI(); updateAuthUI(); updateFeedbackNotificationBadges(); startCountdown();
         });
     </script>
+
+    <script>
+async function loadVastraZodiacProducts() {
+  const client = vastraSupabaseClient;
+  const oldSection = document.getElementById('vastra-db-zodiac');
+  if (oldSection) oldSection.remove();
+
+  if (!client) {
+    console.error('VASTRA Supabase client not available');
+    return;
+  }
+
+  const { data: products, error } = await client
+    .from('products')
+    .select('id,name,slug,price,compare_at_price,category,is_active')
+    .eq('is_active', true)
+    .eq('category', 'T-Shirt')
+    .order('name');
+
+  if (error) {
+    console.error('Zodiac products error:', error);
+    return;
+  }
+
+  const zodiacProducts = (products || []).filter(p =>
+    /zodiac/i.test(p.name)
+  );
+
+  if (!zodiacProducts.length) return;
+
+  const { data: images, error: imageError } = await client
+    .from('product_images')
+    .select('product_id,image_url,is_cover');
+
+  if (imageError) console.error('Product images error:', imageError);
+
+  const section = document.createElement('section');
+  section.id = 'vastra-db-zodiac';
+  section.className = 'max-w-7xl mx-auto px-4 sm:px-6 py-8';
+
+  section.innerHTML = `
+    <h2 class="text-2xl font-black text-center mb-2">12 Zodiac T-Shirts</h2>
+    <p class="text-center text-sm text-zinc-500 mb-6">
+      Choose your zodiac sign
+    </p>
+    <div id="vastra-db-zodiac-grid"
+      class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+    </div>
+  `;
+
+  const zodiacSection = document.getElementById('zodiac');
+  if (!zodiacSection) return;
+  zodiacSection.insertAdjacentElement('afterend', section);
+
+  const grid = document.getElementById('vastra-db-zodiac-grid');
+
+  zodiacProducts.forEach(product => {
+    const cover = (images || []).find(
+      image => image.product_id === product.id && image.is_cover
+    );
+
+    const card = document.createElement('div');
+    card.className = 'glass rounded-2xl p-3 text-center';
+
+    const img = document.createElement('img');
+    img.src = cover?.image_url || 'assets/zodiac/Front.png';
+    img.alt = product.name;
+    img.className = 'w-full aspect-square object-contain rounded-xl';
+
+    const name = document.createElement('h3');
+    name.className = 'font-bold text-sm mt-3';
+    name.textContent = product.name;
+
+    const price = document.createElement('p');
+    price.className = 'font-black text-lg mt-2';
+    price.textContent = '₹' + product.price;
+
+    card.append(img, name, price);
+    grid.appendChild(card);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadVastraZodiacProducts();
+});
+    </script>
 </body>
 </html>
