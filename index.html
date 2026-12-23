@@ -1745,7 +1745,9 @@
             { name: 'Pisces',      symbol: '♓', dates: 'Feb 19 – Mar 20', element: 'Water', frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/pisces-back.png' }
         ];
         
-        ZODIAC_SIGNS.forEach(z => z.backImg = `assets/zodiac/\u200B${z.name.toLowerCase()}-back.png`);
+        ZODIAC_SIGNS.forEach(z => {
+    z.backImg = `assets/zodiac/${z.name.toLowerCase()}-back.png`;
+});
         
         const ZODIAC_PLAIN_COLORS = [
             { name: 'Black', hex: '#18181b' },
