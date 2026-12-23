@@ -1550,10 +1550,10 @@
                             </select>
                             <input id="admProdPrice" type="number" required min="99" placeholder="Price (₹)" class="glass px-3 py-2 rounded-xl text-xs focus:outline-none">
                             <input id="admProdBadge" type="text" placeholder="Badge (e.g. New Drop)" class="glass px-3 py-2 rounded-xl text-xs focus:outline-none">
-                            <label class="sm:col-span-2 glass rounded-2xl p-3 flex items-center gap-3 cursor-pointer border-2 border-dashed border-amber-500/40">
-                                <img id="admImgPreview" alt="Preview" class="hidden w-16 h-20 rounded-xl object-cover">
-                                <span class="text-xs font-bold">Upload product image<span class="block text-[10px] font-normal text-zinc-500">JPG, PNG or WEBP</span></span>
-                                <input id="admProdImg" type="file" accept="image/jpeg,image/png,image/webp" onchange="adminPickImage(this)" class="sr-only">
+                            <label class="sm:col-span-2 glass rounded-2xl p-3 flex flex-col gap-2 cursor-pointer border-2 border-dashed border-amber-500/40">
+                                <span class="text-xs font-bold">Upload product images (min 2, max 5)<span class="block text-[10px] font-normal text-zinc-500">JPG, PNG or WEBP. Pehli image cover banegi.</span></span>
+                                <div id="admImgPreview" class="flex flex-wrap gap-2"></div>
+                                <input id="admProdImg" type="file" multiple accept="image/jpeg,image/png,image/webp" onchange="adminPickImage(this)" class="sr-only">
                             </label>
                             <div class="sm:col-span-2 glass rounded-2xl p-3 space-y-2">
                                 <p class="text-xs font-bold">Colours</p>
@@ -2069,7 +2069,7 @@
         const getSizesForProduct = (p) => (p?.category === 'Footwear' ? ['UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'] : ['S', 'M', 'L', 'XL', 'XXL']);
 
         const ADM_SWATCHES = ['#18181b', '#f4f4f5', '#dc2626', '#2563eb', '#16a34a', '#f59e0b', '#ec4899', '#78350f'];
-        let admColors = ['#18181b'], admImage = '';
+        let admColors = ['#18181b'];
         function renderAdmColorChips() {
             const box = $('admColorChips'); if (!box) return;
             box.innerHTML = [...new Set([...ADM_SWATCHES, ...admColors])].map(c => `<button type="button" onclick="adminToggleColor('${c}')" aria-label="Colour ${c}" aria-pressed="${admColors.includes(c)}" style="background:${c}" class="w-8 h-8 rounded-full border border-zinc-400 cursor-pointer ${admColors.includes(c) ? 'ring-2 ring-offset-2 ring-amber-500' : ''}"></button>`).join('');
@@ -2079,18 +2079,60 @@
             if (!admColors.includes(c)) admColors.push(c); else if (!addOnly && admColors.length > 1) admColors = admColors.filter(x => x !== c);
             renderAdmColorChips();
         }
-        function adminPickImage(input) {
-            const file = input.files?.[0]; if (!file) return;
-            const url = URL.createObjectURL(file), img = new Image();
-            img.onload = () => {
-                const k = Math.min(1, 600 / Math.max(img.width, img.height)), cv = document.createElement('canvas');
-                cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
-                const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(img, 0, 0, cv.width, cv.height);
-                admImage = cv.toDataURL('image/jpeg', 0.75); URL.revokeObjectURL(url);
-                const pv = $('admImgPreview'); if (pv) { pv.src = admImage; pv.classList.remove('hidden'); }
-            };
-            img.onerror = () => { URL.revokeObjectURL(url); showToast('This image could not be read'); };
-            img.src = url;
+        const MIN_IMAGES = 2, MAX_IMAGES = 5;
+        let admImages = [];
+        const getImages = p => (p.images && p.images.length ? p.images : [p.img]).filter(Boolean);
+        function compressImage(file) {
+            return new Promise((resolve, reject) => {
+                const url = URL.createObjectURL(file), img = new Image();
+                img.onload = () => {
+                    const k = Math.min(1, 600 / Math.max(img.width, img.height)), cv = document.createElement('canvas');
+                    cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+                    const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(img, 0, 0, cv.width, cv.height);
+                    URL.revokeObjectURL(url); resolve(cv.toDataURL('image/jpeg', 0.75));
+                };
+                img.onerror = () => { URL.revokeObjectURL(url); reject(); };
+                img.src = url;
+            });
+        }
+        function renderAdmImages() {
+            const box = $('admImgPreview'); if (!box) return;
+            box.innerHTML = admImages.map((src, i) => `<span class="relative"><img src="${src}" alt="Image ${i + 1}" class="w-16 h-20 rounded-xl object-cover"><button type="button" onclick="event.preventDefault(); admImages.splice(${i},1); renderAdmImages()" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px]">✕</button></span>`).join('');
+        }
+        async function adminPickImage(input) {
+            const files = [...(input.files || [])]; input.value = '';
+            for (const file of files) {
+                if (admImages.length >= MAX_IMAGES) { showToast('Maximum 5 images allowed'); break; }
+                try { const data = await compressImage(file); if (admImages.length < MAX_IMAGES) admImages.push(data); }
+                catch { showToast('This image could not be read'); }
+            }
+            renderAdmImages();
+        }
+        async function adminReplaceImages(id, input) {
+            const files = [...(input.files || [])]; input.value = '';
+            if (files.length < MIN_IMAGES || files.length > MAX_IMAGES) return showToast('Select 2 to 5 images together');
+            const p = products.find(x => x.id === id); if (!p) return;
+            let images; try { images = await Promise.all(files.map(compressImage)); } catch { return showToast('An image could not be read'); }
+            const old = { img: p.img, images: p.images };
+            p.images = images; p.img = images[0];
+            try { localStorage.setItem('vastra_products', JSON.stringify(products)); } catch { Object.assign(p, old); return showToast('Storage is full. Delete some products first.'); }
+            renderProducts(); renderAdminPanel(); showToast('Images updated');
+        }
+        let qvIndex = 0;
+        function sliderHtml(p) {
+            const list = getImages(p), many = list.length > 1;
+            const arrow = (d, side, sym) => `<button type="button" aria-label="${d < 0 ? 'Previous' : 'Next'} image" onclick="qvGo(qvIndex + (${d}))" class="absolute ${side} top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 text-zinc-900 font-black">${sym}</button>`;
+            return `<div class="relative min-w-0"><div id="qvTrack" onscroll="qvSync()" class="flex overflow-x-auto snap-x snap-mandatory rounded-2xl" style="scrollbar-width:none">${list.map((src, i) => `<img src="${esc(src)}" onerror="handleImgError(this,'Product')" alt="${esc(p.name)} ${i + 1}" class="w-full shrink-0 snap-center aspect-[4/5] object-cover">`).join('')}</div>${many ? arrow(-1, 'left-2', '‹') + arrow(1, 'right-2', '›') + `<div class="flex justify-center gap-1.5 mt-2">${list.map((_, i) => `<button type="button" aria-label="Image ${i + 1}" onclick="qvGo(${i})" class="qv-dot w-2 h-2 rounded-full bg-amber-500" style="opacity:${i === qvIndex ? 1 : .3}"></button>`).join('')}</div>` : ''}</div>`;
+        }
+        function qvGo(i, smooth = true) {
+            const t = $('qvTrack'); if (!t) return;
+            const n = t.children.length; qvIndex = (i + n) % n;
+            t.scrollTo({ left: qvIndex * t.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+        }
+        function qvSync() {
+            const t = $('qvTrack'); if (!t || !t.clientWidth) return;
+            qvIndex = Math.round(t.scrollLeft / t.clientWidth);
+            document.querySelectorAll('.qv-dot').forEach((d, i) => d.style.opacity = i === qvIndex ? 1 : .3);
         }
         function renderNewArrivals() {
             const sec = $('newArrivals'), row = $('newArrivalsRow'); if (!sec || !row) return;
@@ -2426,11 +2468,14 @@
         // Quick View & Size Chart
         function openQuickView(id) {
             const p = products.find(x => x.id === id); if (!p || !$('quickViewContent')) return;
+            if ($('quickViewModal').classList.contains('hidden') || $('quickViewContent').dataset.pid !== String(id)) qvIndex = 0;
+            $('quickViewContent').dataset.pid = id;
             recentlyViewed = [id, ...recentlyViewed.filter(x => x !== id)].slice(0, 6);
             lsSet('vastra_recent', recentlyViewed); renderRecentlyViewed();
             const sizes = getSizesForProduct(p), selSize = picked[id]?.size || '', selColor = picked[id]?.color || (p.colors && p.colors[0]) || '#18181b';
-            $('quickViewContent').innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-center"><img src="${p.img}" onerror="handleImgError(this,'${esc(p.name)}')" class="w-full aspect-[4/5] object-cover rounded-2xl"><div class="space-y-3"><div class="flex justify-between items-start"><span class="text-[10px] font-extrabold uppercase text-amber-600">${esc(p.category)}</span><button type="button" onclick="closeQuickView()" class="p-1.5 rounded-lg glass cursor-pointer">✕</button></div><h3 class="text-xl font-black">${esc(p.name)}</h3><p class="text-lg font-black">₹${p.price} <span class="text-xs text-zinc-400 line-through">₹${p.mrp || Math.round(p.price * 1.3)}</span></p><p class="text-xs text-zinc-500">Stock available: ${inv[p.id]?.qty ?? 10} units</p><div><div class="flex items-center justify-between mb-1.5"><p class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500">Select Size <span class="text-rose-500">*</span></p><button type="button" onclick="closeQuickView(); openSizeChartModal();" class="text-[10px] font-bold underline text-amber-600 cursor-pointer">Size Chart</button></div><div class="flex flex-wrap gap-1.5">${sizes.map(sz => `<button type="button" onclick="pickSize(${p.id},'${esc(sz)}'); openQuickView(${p.id});" class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${sz === selSize ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950' : 'glass'}">${esc(sz)}</button>`).join('')}</div></div><div class="flex items-center gap-1.5">${(p.colors || ['#18181b']).map(hex => `<button type="button" onclick="pickColor(${p.id},'${esc(hex)}'); openQuickView(${p.id});" class="w-5 h-5 rounded-full border cursor-pointer ${selColor.toLowerCase() === hex.toLowerCase() ? 'border-amber-500 scale-110' : 'border-black/20'}" style="background:${esc(hex)}"></button>`).join('')}</div><p id="qvSizeError" class="hidden text-[11px] font-bold text-rose-500">Please pick a size before adding to bag.</p><button type="button" onclick="addFromQuickView(${p.id})" class="w-full bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 font-bold text-xs uppercase py-3.5 rounded-2xl cursor-pointer">${selSize ? `Add (${esc(selSize)}) to Bag` : 'Select a Size & Add to Bag'}</button></div></div>`;
+            $('quickViewContent').innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-center">${sliderHtml(p)}<div class="space-y-3"><div class="flex justify-between items-start"><span class="text-[10px] font-extrabold uppercase text-amber-600">${esc(p.category)}</span><button type="button" onclick="closeQuickView()" class="p-1.5 rounded-lg glass cursor-pointer">✕</button></div><h3 class="text-xl font-black">${esc(p.name)}</h3><p class="text-lg font-black">₹${p.price} <span class="text-xs text-zinc-400 line-through">₹${p.mrp || Math.round(p.price * 1.3)}</span></p><p class="text-xs text-zinc-500">Stock available: ${inv[p.id]?.qty ?? 10} units</p><div><div class="flex items-center justify-between mb-1.5"><p class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500">Select Size <span class="text-rose-500">*</span></p><button type="button" onclick="closeQuickView(); openSizeChartModal();" class="text-[10px] font-bold underline text-amber-600 cursor-pointer">Size Chart</button></div><div class="flex flex-wrap gap-1.5">${sizes.map(sz => `<button type="button" onclick="pickSize(${p.id},'${esc(sz)}'); openQuickView(${p.id});" class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${sz === selSize ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950' : 'glass'}">${esc(sz)}</button>`).join('')}</div></div><div class="flex items-center gap-1.5">${(p.colors || ['#18181b']).map(hex => `<button type="button" onclick="pickColor(${p.id},'${esc(hex)}'); openQuickView(${p.id});" class="w-5 h-5 rounded-full border cursor-pointer ${selColor.toLowerCase() === hex.toLowerCase() ? 'border-amber-500 scale-110' : 'border-black/20'}" style="background:${esc(hex)}"></button>`).join('')}</div><p id="qvSizeError" class="hidden text-[11px] font-bold text-rose-500">Please pick a size before adding to bag.</p><button type="button" onclick="addFromQuickView(${p.id})" class="w-full bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 font-bold text-xs uppercase py-3.5 rounded-2xl cursor-pointer">${selSize ? `Add (${esc(selSize)}) to Bag` : 'Select a Size & Add to Bag'}</button></div></div>`;
             setOverlayVisible('quickViewModal', true);
+            qvGo(qvIndex, false);
         }
         function addFromQuickView(id) {
             const sz = picked[id]?.size || '';
@@ -2682,18 +2727,18 @@
         function renderAdminProducts() {
             const box = $('adminProductsList'); if (!box) return;
             const filtered = products.filter(p => prodFilter === 'all' ? true : p.category === prodFilter);
-            box.innerHTML = '<div class="col-span-full">' + adminFilterBar('prodFilterBar', [['all', 'All'], ['Men', 'Men'], ['Women', 'Women'], ['Kids', 'Kids'], ['Footwear', 'Footwear'], ['Zodiac Signs', 'Zodiac Signs']], prodFilter, 'setProdFilter') + '</div>' + filtered.map(p => `<div class="glass rounded-3xl p-2.5 text-xs space-y-2 min-w-0"><div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-900"><img src="${esc(p.img)}" onerror="handleImgError(this,'Product')" alt="${esc(p.name)}" class="w-full h-full object-cover"><span class="absolute top-2 left-2 bg-white/90 text-zinc-900 text-[9px] font-extrabold uppercase px-2 py-1 rounded-full">${esc(p.stock)}</span></div><p class="text-[9px] font-bold uppercase tracking-wider text-zinc-500">${esc(p.category)}</p><p class="font-black truncate">${esc(p.name)}</p><div class="flex flex-wrap gap-1">${(p.colors || []).map(c => `<span style="background:${esc(c)}" class="w-4 h-4 rounded-full border border-zinc-400"></span>`).join('')}</div><div class="border-t border-zinc-300/60 dark:border-white/10 pt-2 flex items-baseline gap-2"><span class="font-black text-sm">₹${p.price}</span>${p.mrp ? `<span class="text-[10px] text-zinc-400 line-through">₹${p.mrp}</span>` : ''}</div><button type="button" onclick="adminDeleteProduct(${p.id})" class="w-full py-2 rounded-xl font-bold bg-rose-500/15 text-rose-600 cursor-pointer">Delete</button></div>`).join('');
+            box.innerHTML = '<div class="col-span-full">' + adminFilterBar('prodFilterBar', [['all', 'All'], ['Men', 'Men'], ['Women', 'Women'], ['Kids', 'Kids'], ['Footwear', 'Footwear'], ['Zodiac Signs', 'Zodiac Signs']], prodFilter, 'setProdFilter') + '</div>' + filtered.map(p => `<div class="glass rounded-3xl p-2.5 text-xs space-y-2 min-w-0"><div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-900"><img src="${esc(p.img)}" onerror="handleImgError(this,'Product')" alt="${esc(p.name)}" class="w-full h-full object-cover"><span class="absolute top-2 left-2 bg-white/90 text-zinc-900 text-[9px] font-extrabold uppercase px-2 py-1 rounded-full">${esc(p.stock)}</span></div><p class="text-[9px] font-bold uppercase tracking-wider text-zinc-500">${esc(p.category)}</p><p class="font-black truncate">${esc(p.name)}</p><div class="flex flex-wrap gap-1">${(p.colors || []).map(c => `<span style="background:${esc(c)}" class="w-4 h-4 rounded-full border border-zinc-400"></span>`).join('')}</div><div class="border-t border-zinc-300/60 dark:border-white/10 pt-2 flex items-baseline gap-2"><span class="font-black text-sm">₹${p.price}</span>${p.mrp ? `<span class="text-[10px] text-zinc-400 line-through">₹${p.mrp}</span>` : ''}</div><label class="block w-full py-2 rounded-xl font-bold text-center glass cursor-pointer">Photos ${getImages(p).length}/5 • Change<input type="file" multiple accept="image/jpeg,image/png,image/webp" onchange="adminReplaceImages(${p.id}, this)" class="sr-only"></label><button type="button" onclick="adminDeleteProduct(${p.id})" class="w-full py-2 rounded-xl font-bold bg-rose-500/15 text-rose-600 cursor-pointer">Delete</button></div>`).join('');
         }
         function adminAddProduct(e) {
             e.preventDefault();
             const name = ($('admProdName')?.value || '').trim(), category = $('admProdCat')?.value || 'Men', price = Number($('admProdPrice')?.value || 0), badge = ($('admProdBadge')?.value || '').trim() || 'New Drop';
             if (!name || price < 99) return;
-            if (!admImage) return showToast('Please upload a product image');
+            if (admImages.length < MIN_IMAGES || admImages.length > MAX_IMAGES) return showToast('Please upload 2 to 5 product images');
             const id = Date.now(), tier = price < 1000 ? 'Entry' : price < 2000 ? 'Mid' : 'Premium';
-            products.unshift({ id, name, category, tier, price, mrp: Math.round(price * 1.3), stock: badge, colors: [...admColors], img: admImage, rating: '4.9', isNew: true });
+            products.unshift({ id, name, category, tier, price, mrp: Math.round(price * 1.3), stock: badge, colors: [...admColors], img: admImages[0], images: [...admImages], rating: '4.9', isNew: true });
             try { localStorage.setItem('vastra_products', JSON.stringify(products)); } catch { products.shift(); return showToast('Storage is full. Delete some products first.'); }
             inv[id] = { qty: 10, reorder: 5 }; lsSet('vastra_inv', inv); lsSet('vastra_products', products);
-            e.target.reset(); admImage = ''; admColors = ['#18181b']; $('admImgPreview')?.classList.add('hidden'); renderProducts(); initCustomStudio(); renderAdminPanel(); showToast(`${name} added to catalog!`);
+            e.target.reset(); admImages = []; renderAdmImages(); admColors = ['#18181b']; renderProducts(); initCustomStudio(); renderAdminPanel(); showToast(`${name} added to catalog!`);
         }
         function adminDeleteProduct(id) { products = products.filter(p => p.id !== id); lsSet('vastra_products', products); renderProducts(); initCustomStudio(); renderAdminPanel(); showToast('Product removed'); }
         function ensureInv() {
