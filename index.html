@@ -162,6 +162,83 @@
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow: 0 12px 30px -10px rgba(24, 24, 27, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(24, 24, 27, 0.04);
+        }
+
+        .glass-strong {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 20px 44px -14px rgba(24, 24, 27, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(24, 24, 27, 0.06);
+        }
+
+        html.dark .glass,
+        body.dark .glass {
+            box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(0, 0, 0, 0.35) !important;
+        }
+
+        html.dark .glass-strong,
+        body.dark .glass-strong {
+            box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.45) !important;
+        }
+
+        /* Non-destructive 3D Depth & Tactile Elevation */
+        header {
+            position: sticky;
+            top: 0.75rem;
+            z-index: 9990;
+            pointer-events: auto;
+        }
+        header nav.glass-strong {
+            pointer-events: auto;
+        }
+        header nav.glass-strong,
+        .hero-bg,
+        #productGrid > div,
+        #zodiacGrid > div,
+        #bundles .glass,
+        #lookbook .aspect-\[4\/5\],
+        #community .group {
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        header nav.glass-strong {
+            box-shadow: 0 18px 36px -12px rgba(24, 24, 27, 0.22), 0 4px 10px -2px rgba(24, 24, 27, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+
+        .hero-bg {
+            perspective: 1000px;
+            box-shadow: 0 30px 60px -18px rgba(15, 23, 42, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        }
+
+        #productGrid > div,
+        #zodiacGrid > div,
+        #bundles .glass,
+        #community .group {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+        }
+
+        #productGrid > div:hover,
+        #zodiacGrid > div:hover,
+        #bundles .glass:hover,
+        #community .group:hover {
+            transform: perspective(1000px) translateY(-6px) rotateX(2deg);
+            box-shadow: 0 24px 44px -14px rgba(24, 24, 27, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        html.dark #productGrid > div:hover,
+        html.dark #zodiacGrid > div:hover,
+        html.dark #bundles .glass:hover,
+        html.dark #community .group:hover {
+            box-shadow: 0 26px 48px -12px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+        }
+
+        button:active,
+        a.bg-zinc-950:active,
+        a.glass:active {
+            transform: scale(0.97) !important;
         }
 
         .glass-strong {
@@ -355,7 +432,7 @@
         <header class="sticky top-3 z-[9990] px-3 sm:px-6 max-w-7xl mx-auto">
             <nav class="glass-strong rounded-2xl px-3 sm:px-6 py-3 shadow-lg flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 sm:gap-3">
-                    <button type="button" data-nav-action="menu" onclick="toggleMobileMenu(true)" class="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition md:hidden cursor-pointer" aria-label="Open menu">
+                    <button type="button" data-nav-action="menu" onclick="toggleMobileMenu(true)" class="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition cursor-pointer" aria-label="Open menu">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10"/>
                         </svg>
@@ -364,17 +441,6 @@
                         <span class="text-lg sm:text-xl font-black tracking-[0.18em]">VASTRA</span>
                         <span class="text-[9px] font-semibold tracking-[0.26em] text-zinc-500 dark:text-zinc-400 mt-0.5">M.A.R.K FASHION</span>
                     </a>
-                </div>
-
-                <div class="hidden md:flex items-center gap-5 text-xs font-bold tracking-wider uppercase">
-                    <button type="button" onclick="applyQuickFilter('All')" class="hover:text-amber-600 dark:hover:text-amber-400 transition cursor-pointer">All</button>
-                    <button type="button" onclick="applyQuickFilter('Men')" class="hover:text-amber-600 dark:hover:text-amber-400 transition cursor-pointer">Men</button>
-                    <button type="button" onclick="applyQuickFilter('Women')" class="hover:text-amber-600 dark:hover:text-amber-400 transition cursor-pointer">Women</button>
-                    <button type="button" onclick="applyQuickFilter('Kids')" class="hover:text-amber-600 dark:hover:text-amber-400 transition cursor-pointer">Kids</button>
-                    <button type="button" onclick="applyQuickFilter('Footwear')" class="hover:text-amber-600 dark:hover:text-amber-400 transition cursor-pointer">Footwear</button>
-                    <a href="#zodiac" class="hover:text-amber-600 dark:hover:text-amber-400 transition cursor-pointer">Zodiac Signs</a>
-                    <a href="#customize" class="hover:text-amber-600 dark:hover:text-amber-400 transition cursor-pointer">Customize</a>
-                    <a href="#lookbook" class="hover:text-amber-600 dark:hover:text-amber-400 transition cursor-pointer">Lookbook</a>
                 </div>
 
                 <div class="flex items-center gap-0.5 sm:gap-1.5">
@@ -648,99 +714,33 @@
 
         <!-- 6.5 The 12 Western Zodiac Signs Plain Collection (#zodiac) -->
         <section id="zodiac" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
-            <div class="glass-strong rounded-3xl p-5 sm:p-8 shadow-xl">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
-                    <div>
-                        <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold tracking-[0.2em] uppercase px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-300">
-                            ♈ The 12 Western Zodiac Signs
-                        </span>
-                        <h2 class="text-2xl sm:text-4xl font-black tracking-tight mt-2">Plain Zodiac Essentials</h2>
-                        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-1">
-                            Clean, solid-color plain T-shirts, Shirts &amp; Hoodies in 10 timeless colors with a subtle zodiac sign identity. Order for yourself, family, or friends.
-                        </p>
-                    </div>
-                    <button type="button" onclick="applyQuickFilter('Zodiac Signs')" class="glass text-[11px] font-bold px-4 py-2 rounded-full hover:scale-105 transition self-start sm:self-auto cursor-pointer">
-                        View All Plain Drops
-                    </button>
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-zinc-300/60 dark:border-white/10">
+                <div>
+                    <span class="text-[10px] font-extrabold tracking-[0.2em] uppercase text-amber-600 dark:text-amber-400">12 Western Zodiac Signs • Plain Drops</span>
+                    <h2 class="text-2xl sm:text-4xl font-black tracking-tight mt-1">Plain Zodiac Essentials</h2>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <div class="lg:col-span-7 space-y-4">
-                        <div class="glass rounded-2xl p-4 space-y-3">
-                            <div class="flex items-center justify-between gap-2">
-                                <p class="text-xs font-black uppercase tracking-wider">1. Choose Zodiac Sign (12 Signs)</p>
-                                <div class="flex items-center gap-2">
-                                    <span id="zodiacSelectedSignMeta" class="hidden sm:inline text-[11px] font-bold text-purple-600 dark:text-purple-300">♈ Aries • Mar 21 – Apr 19 • Fire</span>
-                                    <button type="button" onclick="scrollZodiacSlider(-1)" class="w-7 h-7 rounded-xl glass flex items-center justify-center text-xs font-black hover:bg-black/5 dark:hover:bg-white/10 transition cursor-pointer" aria-label="Previous Zodiac Sign">‹</button>
-                                    <button type="button" onclick="scrollZodiacSlider(1)" class="w-7 h-7 rounded-xl glass flex items-center justify-center text-xs font-black hover:bg-black/5 dark:hover:bg-white/10 transition cursor-pointer" aria-label="Next Zodiac Sign">›</button>
-                                </div>
-                            </div>
-                            <p id="zodiacSelectedSignMetaMobile" class="sm:hidden text-[11px] font-bold text-purple-600 dark:text-purple-300">♈ Aries • Mar 21 – Apr 19 • Fire</p>
-                            <div id="zodiacSignGrid" class="flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-1"></div>
-                        </div>
-
-                        <div class="glass rounded-2xl p-4 space-y-3">
-                            <p class="text-xs font-black uppercase tracking-wider">2. Select Plain Garment</p>
-                            <div id="zodiacGarmentPicker" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="glass rounded-2xl p-4 space-y-2.5">
-                                <div class="flex items-center justify-between">
-                                    <p class="text-[10px] font-extrabold uppercase tracking-wider">3. Plain Solid Color (10 Colors)</p>
-                                    <span id="zodiacSelectedColorName" class="text-[10px] font-bold text-amber-600 dark:text-amber-400">Off White</span>
-                                </div>
-                                <div id="zodiacColorSwatches" class="flex flex-wrap gap-2"></div>
-                            </div>
-
-                            <div class="glass rounded-2xl p-4 space-y-2.5">
-                                <p class="text-[10px] font-extrabold uppercase tracking-wider">4. Size</p>
-                                <div id="zodiacSizePicker" class="flex flex-wrap gap-1.5"></div>
-                            </div>
-                        </div>
-
-                        <div class="glass rounded-2xl p-4 space-y-3">
-                            <p class="text-xs font-black uppercase tracking-wider">5. Who is it for?</p>
-                            <div class="grid grid-cols-3 gap-2">
-                                <button type="button" data-recipient="For Me" onclick="selectZodiacRecipient('For Me')" class="zodiac-rec-btn py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer bg-zinc-950 dark:bg-white text-white dark:text-zinc-950">For Me</button>
-                                <button type="button" data-recipient="Family" onclick="selectZodiacRecipient('Family')" class="zodiac-rec-btn py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer glass">Family</button>
-                                <button type="button" data-recipient="Friend" onclick="selectZodiacRecipient('Friend')" class="zodiac-rec-btn py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer glass">Friend</button>
-                            </div>
-                            <input id="zodiacRecipientName" type="text" maxlength="32" oninput="updateZodiacPreview()" placeholder="Optional name / note (e.g. Mom, Rohan, Birthday)" class="w-full glass px-3.5 py-2.5 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-purple-500/40">
-                        </div>
-
-                        <button type="button" onclick="addZodiacToCart()" class="w-full bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 font-bold text-xs uppercase tracking-widest py-3.5 rounded-2xl shadow-lg hover:scale-[1.01] transition cursor-pointer">
-                            Add Zodiac Piece to Bag — <span id="zodiacOrderPrice">₹799</span>
-                        </button>
-                    </div>
-
-                    <div class="lg:col-span-5">
-                        <div class="glass rounded-3xl p-4 sm:p-5 space-y-3">
-                            <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                                <span>Plain Zodiac Preview</span>
-                                <span id="zodiacPreviewBadge">For Me • L</span>
-                            </div>
-                            <div class="grid grid-cols-2 gap-1 glass rounded-2xl p-1">
-                                <button type="button" id="zSideFrontBtn" onclick="setZodiacSide('front')" class="py-2 rounded-xl text-[11px] font-extrabold bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 transition cursor-pointer">Front Side</button>
-                                <button type="button" id="zSideBackBtn" onclick="setZodiacSide('back')" class="py-2 rounded-xl text-[11px] font-extrabold text-zinc-700 dark:text-zinc-300 transition cursor-pointer">Back Side</button>
-                            </div>
-                            <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-900 shadow-inner">
-                                <img id="zodiacPreviewImg" src="assets/zodiac/Front.png" onerror="handleZodiacImgError(this)" alt="Zodiac apparel preview" class="w-full h-full object-cover">
-                                <span id="zodiacViewBadge" class="absolute top-3 left-3 z-20 glass-strong text-[9px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full">FRONT VIEW</span>
-                                <div id="zodiacColorTint" class="absolute inset-0 mix-blend-multiply opacity-0 pointer-events-none transition-all duration-300"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15 pointer-events-none"></div>
-                                <div class="absolute bottom-3 left-3 right-3 z-20 glass-strong rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-                                    <div class="min-w-0">
-                                        <p id="zodiacPreviewTitle" class="text-xs font-black truncate">♈ Aries • Essential T-Shirt</p>
-                                        <p id="zodiacPreviewSub" class="text-[10px] text-zinc-600 dark:text-zinc-300 truncate">Off White • For Me</p>
-                                    </div>
-                                    <span id="zodiacPreviewPrice" class="text-xs font-black shrink-0">₹799</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <button type="button" data-zgarment="16" onclick="selectZodiacGarmentTab(16)" class="zgarment-pill shrink-0 px-3.5 py-2 rounded-full text-[11px] font-bold bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 transition cursor-pointer">T-Shirt ₹799</button>
+                    <button type="button" data-zgarment="17" onclick="selectZodiacGarmentTab(17)" class="zgarment-pill shrink-0 px-3.5 py-2 rounded-full text-[11px] font-bold glass transition cursor-pointer">Shirt ₹1,399</button>
+                    <button type="button" data-zgarment="18" onclick="selectZodiacGarmentTab(18)" class="zgarment-pill shrink-0 px-3.5 py-2 rounded-full text-[11px] font-bold glass transition cursor-pointer">Hoodie ₹1,699</button>
                 </div>
             </div>
+
+            <div class="flex items-center justify-between gap-3 py-4">
+                <div id="zodiacElementTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                    <button type="button" data-zelem="All" onclick="applyZodiacElementFilter('All')" class="zelem-tab shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 transition cursor-pointer">All</button>
+                    <button type="button" data-zelem="Fire" onclick="applyZodiacElementFilter('Fire')" class="zelem-tab shrink-0 px-4 py-2 rounded-full text-xs font-bold glass transition cursor-pointer">Fire</button>
+                    <button type="button" data-zelem="Earth" onclick="applyZodiacElementFilter('Earth')" class="zelem-tab shrink-0 px-4 py-2 rounded-full text-xs font-bold glass transition cursor-pointer">Earth</button>
+                    <button type="button" data-zelem="Air" onclick="applyZodiacElementFilter('Air')" class="zelem-tab shrink-0 px-4 py-2 rounded-full text-xs font-bold glass transition cursor-pointer">Air</button>
+                    <button type="button" data-zelem="Water" onclick="applyZodiacElementFilter('Water')" class="zelem-tab shrink-0 px-4 py-2 rounded-full text-xs font-bold glass transition cursor-pointer">Water</button>
+                </div>
+                <button type="button" onclick="resetZodiacFilters()" class="shrink-0 glass text-[11px] font-bold px-3.5 py-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition cursor-pointer">
+                    Reset
+                </button>
+            </div>
+
+            <div id="zodiacGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
         </section>
 
         <!-- Recently Viewed Strip -->
@@ -2465,217 +2465,218 @@
             const { total } = getCartTotals(), method = getPayMethod();
             const finalTotal = Math.max(0, total + (method === 'UPI' ? -50 : method === 'COD' ? 49 : 0));
             if ($('coFinalTotal')) $('coFinalTotal').textContent = '₹' + finalTotal;
-            const contact = ($('coContact')?.value || currentUser?.contact || 'guest');
-            const codRec = getCodLimitRecord(contact);
-            const needsAdvance = method === 'COD' && (codRec.remainingCancels ?? 3) <= 0;
-            $('codAdvanceNotice')?.classList.toggle('hidden', !needsAdvance);
-            if (needsAdvance) {
-                const adv = Math.round(finalTotal * (codAdvancePct / 100));
-                if ($('codAdvanceAmt')) $('codAdvanceAmt').textContent = '₹' + adv;
-                if ($('codBalanceAmt')) $('codBalanceAmt').textContent = '₹' + Math.max(0, finalTotal - adv);
-            }
         }
-        function confirmOrder() {
-            const name = ($('coName')?.value || '').trim(), contact = ($('coContact')?.value || '').trim(), address = ($('coAddress')?.value || '').trim();
-            if (!name || !contact || !address) return showToast('Please fill name, contact, and address.');
-            const method = getPayMethod(), { total } = getCartTotals();
-            const finalTotal = Math.max(0, total + (method === 'UPI' ? -50 : method === 'COD' ? 49 : 0));
-            const codRec = getCodLimitRecord(contact);
-            const needsAdvance = method === 'COD' && (codRec.remainingCancels ?? 3) <= 0;
-            if (needsAdvance && !$('codAdvanceConfirm')?.checked) return showToast('Please confirm the advance deposit for COD.');
-            const adv = needsAdvance ? Math.round(finalTotal * (codAdvancePct / 100)) : 0;
-            const orderId = String(Math.floor(100000 + Math.random() * 900000));
-            ordersDB.unshift({
-                id: orderId, userContact: contact, date: new Date().toLocaleDateString('en-IN'),
-                itemsCount: cart.reduce((s, it) => s + (it.qty || 1), 0), total: finalTotal, method,
-                statusIndex: 0, accepted: false, cancelled: false, exchangeRequested: false, shipName: name, address,
-                advanceRequired: needsAdvance, advancePct: needsAdvance ? codAdvancePct : 0, advancePaid: adv, balanceDue: Math.max(0, finalTotal - adv),
-                items: cart.map(it => ({ img: it.custom ? it.custom.baseImg : it.img, name: it.custom ? it.custom.name : it.name, qty: it.qty, size: it.custom ? it.custom.size : it.size, color: it.color, zodiacSign: it.zodiacSign || '', recipient: it.recipient || '', recipientNote: it.recipientNote || '' }))
-            });
-            cart.forEach(it => { if (!it.custom && inv[it.id]) inv[it.id].qty = Math.max(0, (inv[it.id].qty ?? 0) - (it.qty || 1)); });
-            lsSet('vastra_inv', inv);
-            cart = []; bundleDiscount = 0; promoApplied = false;
-            $('promoMsg')?.classList.add('hidden'); if ($('promoInput')) $('promoInput').value = '';
-            updateCartUI(); saveAuthState(); renderProducts();
-            if ($('orderSuccessId')) $('orderSuccessId').textContent = `Order #${orderId} • ₹${finalTotal} (${method})`;
-            $('checkoutForm')?.classList.add('hidden'); $('orderSuccess')?.classList.remove('hidden');
-            updateAuthUI(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${orderId} placed!`);
-        }
+        // Zodiac Essentials (Matches #shop Catalog Look)
+        let activeZodiacElement = 'All';
+        let activeZodiacGarmentId = 16;
+        let zodiacPickedColors = {};
+        let pendingZodiacIdx = null;
+        let pendingZodiacSize = '';
+        let pendingZodiacColor = '#18181b';
+        let pendingZodiacRecipient = 'For Me';
 
-        // Quick View, Lookbook, Size Chart & Recently Viewed
-        function openLookPopup(id) {
-            const p = products.find(x => x.id === id), box = $('lookPopupContent'); if (!p || !box) return;
-            box.innerHTML = `<div class="space-y-3 text-center"><img src="${p.img}" class="w-full aspect-[4/5] object-cover rounded-2xl"><p class="text-sm font-black">${esc(p.name)}</p><p class="text-xs font-bold">₹${p.price}</p><div class="flex gap-2"><button type="button" onclick="openSizePickerModal(${p.id}); closeLookPopup();" class="flex-1 bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-xs font-bold py-2.5 rounded-xl cursor-pointer">Add to Bag</button><button type="button" onclick="closeLookPopup()" class="glass text-xs font-bold px-4 py-2.5 rounded-xl cursor-pointer">Close</button></div></div>`;
-            setOverlayVisible('lookPopup', true);
-        }
-        function closeLookPopup() { setOverlayVisible('lookPopup', false); }
-        function openQuickView(id) {
-            const p = products.find(x => x.id === id), box = $('quickViewContent'); if (!p || !box) return;
-            addRecentlyViewed(id);
-            const sizes = getSizesForProduct(p);
-            qvIndex = 0;
-            box.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-center">${sliderHtml(p)}<div class="space-y-3 min-w-0"><p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600">${esc(p.category)} • ★ ${esc(p.rating || '4.8')}</p><h3 class="text-xl font-black">${esc(p.name)}</h3><p class="text-lg font-black">₹${p.price} <span class="text-xs text-zinc-400 line-through font-semibold">₹${p.mrp || Math.round(p.price * 1.3)}</span></p><div class="flex flex-wrap gap-1.5">${sizes.map(sz => `<button type="button" onclick="openSizePickerModal(${p.id},'${esc(sz)}'); closeQuickView();" class="glass px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">${esc(sz)}</button>`).join('')}</div><div class="flex gap-2 pt-2"><button type="button" onclick="openSizePickerModal(${p.id}); closeQuickView();" class="flex-1 bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-xs font-bold py-3 rounded-2xl cursor-pointer">Add to Bag</button><button type="button" onclick="closeQuickView()" class="glass text-xs font-bold px-4 py-3 rounded-2xl cursor-pointer">Close</button></div></div></div>`;
-            setOverlayVisible('quickViewModal', true);
-        }
-        function closeQuickView() { setOverlayVisible('quickViewModal', false); }
-        function openSizeChartModal() { switchSizeChartTab('apparel'); setOverlayVisible('sizeChartModal', true); }
-        function closeSizeChartModal() { setOverlayVisible('sizeChartModal', false); }
-        function switchSizeChartTab(tab) {
-            const isFoot = tab === 'footwear';
-            $('scTabApparel')?.classList.toggle('bg-zinc-950', !isFoot); $('scTabApparel')?.classList.toggle('text-white', !isFoot);
-            $('scTabFootwear')?.classList.toggle('bg-zinc-950', isFoot); $('scTabFootwear')?.classList.toggle('text-white', isFoot);
-            $('scTabApparel')?.setAttribute('aria-pressed', String(!isFoot));
-            $('scTabFootwear')?.setAttribute('aria-pressed', String(isFoot));
-            $('scApparelView')?.classList.toggle('hidden', isFoot); $('scFootwearView')?.classList.toggle('hidden', !isFoot);
-        }
-        function addRecentlyViewed(id) {
-            recentlyViewed = [id, ...recentlyViewed.filter(x => x !== id)].slice(0, 6);
-            lsSet('vastra_recent', recentlyViewed); renderRecentlyViewed();
-        }
-        function clearRecentlyViewed() { recentlyViewed = []; lsSet('vastra_recent', []); renderRecentlyViewed(); }
-        function renderRecentlyViewed() {
-            const sec = $('recentlyViewedSection'), listEl = $('recentlyViewedList'); if (!sec || !listEl) return;
-            const items = recentlyViewed.map(id => products.find(p => p.id === id)).filter(Boolean);
-            sec.classList.toggle('hidden', !items.length);
-            listEl.innerHTML = items.map(p => `<button type="button" onclick="openQuickView(${p.id})" class="shrink-0 w-28 glass rounded-2xl p-2 text-left cursor-pointer"><img src="${p.img}" class="w-full h-24 object-cover rounded-xl mb-1.5"><p class="text-[10px] font-bold truncate">${esc(p.name)}</p><p class="text-[10px] font-black">₹${p.price}</p></button>`).join('');
-        }
+        const ZODIAC_GARMENT_LABELS = {
+            16: { short: 'Essential T-Shirt', price: 799, mrp: 1199 },
+            17: { short: 'Classic Shirt', price: 1399, mrp: 1899 },
+            18: { short: 'Fleece Hoodie', price: 1699, mrp: 2299 }
+        };
 
-        // Zodiac Essentials
-        function scrollZodiacSlider(dir) {
-            const grid = $('zodiacSignGrid');
-            if (!grid) return;
-            grid.scrollBy({ left: dir * 280, behavior: 'smooth' });
-        }
-        // FIX 7: Graceful placehold.co fallback when local relative assets/zodiac/ PNGs are missing
         function handleZodiacCardImgError(imgEl, label) {
             if (!imgEl) return;
             imgEl.onerror = null;
-            imgEl.src = 'https://placehold.co/320x400/18181b/f4f4f5?text=' + encodeURIComponent(label || 'ZODIAC');
+            imgEl.src = 'https://placehold.co/600x750/18181b/f4f4f5?text=' + encodeURIComponent(label || 'ZODIAC');
         }
+
         function handleZodiacImgError(imgEl) {
             if (!imgEl) return;
             imgEl.onerror = null;
             const sign = ZODIAC_SIGNS[zodiacState.signIndex] || ZODIAC_SIGNS[0];
-            const label = `${sign.symbol} ${sign.name} (${zodiacState.side.toUpperCase()})`;
-            imgEl.src = 'https://placehold.co/600x750/18181b/fbbf24?text=' + encodeURIComponent(label);
+            imgEl.src = 'https://placehold.co/600x750/18181b/fbbf24?text=' + encodeURIComponent(`${sign.symbol} ${sign.name}`);
         }
-        function setZodiacSide(side) {
-            zodiacState.side = side === 'back' ? 'back' : 'front';
-            const isFront = zodiacState.side === 'front';
-            $('zSideFrontBtn')?.classList.toggle('bg-zinc-950', isFront);
-            $('zSideFrontBtn')?.classList.toggle('dark:bg-white', isFront);
-            $('zSideFrontBtn')?.classList.toggle('text-white', isFront);
-            $('zSideFrontBtn')?.classList.toggle('dark:text-zinc-950', isFront);
-            $('zSideFrontBtn')?.classList.toggle('text-zinc-700', !isFront);
-            $('zSideFrontBtn')?.classList.toggle('dark:text-zinc-300', !isFront);
-            $('zSideBackBtn')?.classList.toggle('bg-zinc-950', !isFront);
-            $('zSideBackBtn')?.classList.toggle('dark:bg-white', !isFront);
-            $('zSideBackBtn')?.classList.toggle('text-white', !isFront);
-            $('zSideBackBtn')?.classList.toggle('dark:text-zinc-950', !isFront);
-            $('zSideBackBtn')?.classList.toggle('text-zinc-700', isFront);
-            $('zSideBackBtn')?.classList.toggle('dark:text-zinc-300', isFront);
+
+        function selectZodiacGarmentTab(id) {
+            activeZodiacGarmentId = Number(id) || 16;
+            zodiacState.garmentId = activeZodiacGarmentId;
+            document.querySelectorAll('.zgarment-pill').forEach(btn => {
+                const on = Number(btn.dataset.zgarment) === activeZodiacGarmentId;
+                btn.className = on
+                    ? 'zgarment-pill shrink-0 px-3.5 py-2 rounded-full text-[11px] font-bold bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 transition cursor-pointer'
+                    : 'zgarment-pill shrink-0 px-3.5 py-2 rounded-full text-[11px] font-bold glass transition cursor-pointer';
+            });
             initZodiacSection();
         }
-        function selectZodiacSignAndSide(i, side) {
-            zodiacState.signIndex = i;
-            setZodiacSide(side);
-        }
-        function initZodiacSection() {
-            const signGrid = $('zodiacSignGrid'), garmentPicker = $('zodiacGarmentPicker'), colorWrap = $('zodiacColorSwatches'), sizeWrap = $('zodiacSizePicker');
-            if (signGrid) {
-                signGrid.innerHTML = ZODIAC_SIGNS.map((z, i) => {
-                    const active = zodiacState.signIndex === i;
-                    const frontActive = active && zodiacState.side === 'front';
-                    const backActive = active && zodiacState.side === 'back';
-                    return `<div class="shrink-0 w-[238px] sm:w-[264px] snap-start rounded-2xl p-2.5 text-left transition ${active ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 ring-2 ring-purple-500 shadow-lg' : 'glass hover:bg-black/5 dark:hover:bg-white/10'}">
-                        <div class="grid grid-cols-2 gap-1.5 mb-2.5">
-                            <button type="button" onclick="selectZodiacSignAndSide(${i}, 'front')" class="relative aspect-[4/5] rounded-xl overflow-hidden bg-zinc-900 cursor-pointer transition ${frontActive ? 'ring-2 ring-amber-400 scale-[1.02]' : 'opacity-90 hover:opacity-100'}" aria-label="${esc(z.name)} Front view">
-                                <img src="${z.frontImg}" onerror="handleZodiacCardImgError(this, '${esc(z.symbol + ' ' + z.name + ' FRONT')}')" alt="${esc(z.name)} Front" class="w-full h-full object-cover">
-                                <span class="absolute bottom-1 left-1 right-1 text-center text-[8px] font-black tracking-wider uppercase px-1 py-0.5 rounded-md bg-black/70 text-white backdrop-blur-sm">FRONT</span>
-                            </button>
-                            <button type="button" onclick="selectZodiacSignAndSide(${i}, 'back')" class="relative aspect-[4/5] rounded-xl overflow-hidden bg-zinc-900 cursor-pointer transition ${backActive ? 'ring-2 ring-amber-400 scale-[1.02]' : 'opacity-90 hover:opacity-100'}" aria-label="${esc(z.name)} Back view">
-                                <img src="${z.backImg}" onerror="handleZodiacCardImgError(this, '${esc(z.symbol + ' ' + z.name + ' BACK')}')" alt="${esc(z.name)} Back" class="w-full h-full object-cover">
-                                <span class="absolute bottom-1 left-1 right-1 text-center text-[8px] font-black tracking-wider uppercase px-1 py-0.5 rounded-md bg-black/70 text-white backdrop-blur-sm">BACK</span>
-                            </button>
-                        </div>
-                        <button type="button" onclick="selectZodiacSign(${i})" class="w-full text-left flex items-center justify-between gap-2 cursor-pointer">
-                            <div class="min-w-0">
-                                <p class="text-[11px] font-black truncate">${esc(z.symbol)} ${esc(z.name)}</p>
-                                <p class="text-[9px] opacity-75 truncate">${esc(z.dates)}</p>
-                            </div>
-                            <span class="shrink-0 text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full ${active ? 'bg-amber-400 text-zinc-950' : 'bg-purple-500/15 text-purple-600 dark:text-purple-300'}">${esc(z.element)}</span>
-                        </button>
-                    </div>`;
-                }).join('');
-            }
-            const zGarments = [16, 17, 18].map(id => products.find(p => p.id === id)).filter(Boolean);
-            if (garmentPicker) {
-                garmentPicker.innerHTML = zGarments.map(p => {
-                    const active = zodiacState.garmentId === p.id;
-                    const shortLabel = p.id === 16 ? 'Plain T-Shirt' : p.id === 17 ? 'Plain Shirt' : 'Plain Hoodie';
-                    return `<button type="button" onclick="selectZodiacGarment(${p.id})" class="rounded-2xl p-3 text-left transition cursor-pointer flex items-center gap-3 ${active ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 shadow-md' : 'glass hover:bg-black/5 dark:hover:bg-white/10'}"><img src="${p.img}" onerror="handleImgError(this,'${esc(shortLabel)}')" class="w-11 h-12 rounded-xl object-cover shrink-0"><div class="min-w-0"><p class="text-xs font-black truncate">${shortLabel}</p><p class="text-[10px] opacity-80">₹${p.price} • ${esc(p.stock)}</p></div></button>`;
-                }).join('');
-            }
-            if (colorWrap) {
-                colorWrap.innerHTML = ZODIAC_PLAIN_COLORS.map(c => {
-                    const active = zodiacState.colorHex.toLowerCase() === c.hex.toLowerCase();
-                    return `<button type="button" title="${esc(c.name)}" onclick="selectZodiacColor('${c.hex}')" class="w-6 h-6 rounded-full border-2 cursor-pointer transition ${active ? 'border-purple-500 scale-115 shadow' : 'border-black/20'}" style="background:${c.hex}"></button>`;
-                }).join('');
-            }
-            if (sizeWrap) {
-                sizeWrap.innerHTML = ['S', 'M', 'L', 'XL', 'XXL'].map(sz => {
-                    const active = zodiacState.size === sz;
-                    return `<button type="button" onclick="selectZodiacSize('${sz}')" class="px-2.5 py-1.5 rounded-xl text-[10px] font-extrabold cursor-pointer transition ${active ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950' : 'glass'}">${sz}</button>`;
-                }).join('');
-            }
-            updateZodiacPreview();
-        }
-        function selectZodiacSign(i) { zodiacState.signIndex = i; initZodiacSection(); }
-        function selectZodiacGarment(id) { zodiacState.garmentId = id; initZodiacSection(); }
-        function selectZodiacColor(hex) { zodiacState.colorHex = hex; initZodiacSection(); }
-        function selectZodiacSize(sz) { zodiacState.size = sz; initZodiacSection(); }
-        function selectZodiacRecipient(rec) {
-            zodiacState.recipient = rec;
-            document.querySelectorAll('.zodiac-rec-btn').forEach(btn => {
-                const active = btn.dataset.recipient === rec;
-                btn.className = active ? 'zodiac-rec-btn py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer bg-zinc-950 dark:bg-white text-white dark:text-zinc-950' : 'zodiac-rec-btn py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer glass';
+
+        function applyZodiacElementFilter(elem) {
+            activeZodiacElement = elem || 'All';
+            document.querySelectorAll('.zelem-tab').forEach(btn => {
+                const on = btn.dataset.zelem === activeZodiacElement;
+                btn.className = on
+                    ? 'zelem-tab shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 transition cursor-pointer'
+                    : 'zelem-tab shrink-0 px-4 py-2 rounded-full text-xs font-bold glass transition cursor-pointer';
             });
-            updateZodiacPreview();
+            initZodiacSection();
         }
-        function updateZodiacPreview() {
-            const sign = ZODIAC_SIGNS[zodiacState.signIndex] || ZODIAC_SIGNS[0];
-            const garment = products.find(p => p.id === zodiacState.garmentId) || products.find(p => p.id === 16);
-            const colObj = ZODIAC_PLAIN_COLORS.find(c => c.hex.toLowerCase() === zodiacState.colorHex.toLowerCase()) || ZODIAC_PLAIN_COLORS[1];
-            const note = ($('zodiacRecipientName')?.value || '').trim();
-            const metaText = `${sign.symbol} ${sign.name} • ${sign.dates} • ${sign.element}`;
-            if ($('zodiacSelectedSignMeta')) $('zodiacSelectedSignMeta').textContent = metaText;
-            if ($('zodiacSelectedSignMetaMobile')) $('zodiacSelectedSignMetaMobile').textContent = metaText;
-            if ($('zodiacSelectedColorName')) $('zodiacSelectedColorName').textContent = colObj.name;
-            if ($('zodiacPreviewBadge')) $('zodiacPreviewBadge').textContent = `${zodiacState.recipient} • ${zodiacState.size}`;
-            if ($('zodiacViewBadge')) $('zodiacViewBadge').textContent = zodiacState.side === 'back' ? `${sign.name.toUpperCase()} • BACK` : 'FRONT VIEW';
-            if ($('zodiacPreviewImg') && garment) {
-                const src = zodiacState.side === 'back' ? sign.backImg : sign.frontImg;
-                $('zodiacPreviewImg').onerror = function() { handleZodiacImgError(this); };
-                $('zodiacPreviewImg').src = src;
-            }
-            if ($('zodiacColorTint')) {
-                $('zodiacColorTint').style.backgroundColor = zodiacState.colorHex;
-                $('zodiacColorTint').style.opacity = '0';
-            }
-            if ($('zodiacPreviewTitle')) $('zodiacPreviewTitle').textContent = `${sign.symbol} ${sign.name} • ${garment ? garment.name : 'Plain Essential'}`;
-            if ($('zodiacPreviewSub')) $('zodiacPreviewSub').textContent = `${colObj.name} • ${zodiacState.recipient}${note ? ' (' + note + ')' : ''}`;
-            if ($('zodiacPreviewPrice') && garment) $('zodiacPreviewPrice').textContent = '₹' + garment.price;
-            if ($('zodiacOrderPrice') && garment) $('zodiacOrderPrice').textContent = '₹' + garment.price;
+
+        function resetZodiacFilters() {
+            selectZodiacGarmentTab(16);
+            applyZodiacElementFilter('All');
         }
-        function addZodiacToCart() {
-            const sign = ZODIAC_SIGNS[zodiacState.signIndex] || ZODIAC_SIGNS[0];
-            const garment = products.find(p => p.id === zodiacState.garmentId) || products.find(p => p.id === 16);
-            if (!garment) return;
-            const colObj = ZODIAC_PLAIN_COLORS.find(c => c.hex.toLowerCase() === zodiacState.colorHex.toLowerCase()) || ZODIAC_PLAIN_COLORS[1];
-            const note = ($('zodiacRecipientName')?.value || '').trim();
-            cart.push({ id: garment.id, name: `${garment.name} — ${sign.name} (${colObj.name})`, price: garment.price, img: sign.backImg || garment.img, size: zodiacState.size, color: zodiacState.colorHex, zodiacSign: sign.name, recipient: zodiacState.recipient, recipientNote: note, qty: 1 });
-            updateCartUI(); toggleCartDrawer(true);
-            showToast(`${sign.symbol} ${sign.name} ${garment.name} added for ${zodiacState.recipient}!`);
+
+        function pickZodiacCardColor(signIdx, hex) {
+            zodiacPickedColors[signIdx] = hex;
+            initZodiacSection();
+        }
+
+        function initZodiacSection() {
+            const grid = $('zodiacGrid');
+            if (!grid) return;
+            const garmentMeta = ZODIAC_GARMENT_LABELS[activeZodiacGarmentId] || ZODIAC_GARMENT_LABELS[16];
+            const garment = products.find(p => p.id === activeZodiacGarmentId);
+            const price = garment?.price ?? garmentMeta.price;
+            const mrp = garment?.mrp ?? garmentMeta.mrp;
+            const swatchColors = ZODIAC_PLAIN_COLORS.slice(0, 5);
+            const wished = wishlist.includes(activeZodiacGarmentId);
+
+            const filtered = ZODIAC_SIGNS
+                .map((z, idx) => ({ z, idx }))
+                .filter(({ z }) => activeZodiacElement === 'All' || z.element === activeZodiacElement);
+
+            grid.innerHTML = filtered.map(({ z, idx }) => {
+                const chosenColor = zodiacPickedColors[idx] || swatchColors[0].hex;
+                return `<div class="glass rounded-3xl p-3 flex flex-col justify-between shadow-sm hover:shadow-xl transition">
+                    <div>
+                        <div class="relative rounded-2xl overflow-hidden aspect-[4/5] bg-zinc-900 mb-3">
+                            <div onscroll="cardSync(this)" class="flex w-full h-full overflow-x-auto snap-x snap-mandatory" style="scrollbar-width:none">
+                                <div class="relative w-full h-full shrink-0 snap-center">
+                                    <img src="${z.frontImg}" onerror="handleZodiacCardImgError(this, '${esc(z.symbol + ' ' + z.name + ' FRONT')}')" alt="${esc(z.name)} Front" loading="lazy" onclick="openZodiacSizeModal(${idx})" class="w-full h-full object-cover cursor-pointer">
+                                    <span class="absolute bottom-2 left-2 bg-black/60 text-white text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full pointer-events-none">FRONT</span>
+                                </div>
+                                <div class="relative w-full h-full shrink-0 snap-center">
+                                    <img src="${z.backImg}" onerror="handleZodiacCardImgError(this, '${esc(z.symbol + ' ' + z.name + ' BACK')}')" alt="${esc(z.name)} Back" loading="lazy" onclick="openZodiacSizeModal(${idx})" class="w-full h-full object-cover cursor-pointer">
+                                    <span class="absolute bottom-2 left-2 bg-black/60 text-white text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full pointer-events-none">BACK</span>
+                                </div>
+                            </div>
+                            <span class="card-count absolute bottom-2 right-2 bg-black/60 text-white text-[10px] font-bold px-2 py-0.5 rounded-full pointer-events-none">1/2</span>
+                            <span class="absolute top-2.5 left-2.5 glass-strong text-[9px] font-extrabold uppercase px-2.5 py-1 rounded-full">${esc(z.element)}</span>
+                            <button type="button" onclick="toggleWishlist(${activeZodiacGarmentId})" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full glass-strong flex items-center justify-center text-xs cursor-pointer ${wished ? 'text-rose-500' : ''}" aria-label="Save ${esc(z.name)} to wishlist">${wished ? '♥' : '♡'}</button>
+                        </div>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">${esc(z.symbol)} ${esc(z.element)} • ${esc(z.dates)}</p>
+                        <h3 onclick="openZodiacSizeModal(${idx})" class="text-xs sm:text-sm font-black leading-snug mt-0.5 cursor-pointer hover:underline">${esc(z.name)} ${esc(garmentMeta.short)}</h3>
+                        <div class="flex items-center justify-between gap-2 mt-2">
+                            <div class="flex items-center gap-1.5">
+                                ${swatchColors.map(c => `<button type="button" title="${esc(c.name)}" onclick="pickZodiacCardColor(${idx}, '${c.hex}')" class="w-4 h-4 rounded-full border cursor-pointer ${chosenColor.toLowerCase() === c.hex.toLowerCase() ? 'border-amber-500 scale-110' : 'border-black/20'}" style="background:${c.hex}"></button>`).join('')}
+                            </div>
+                            <span class="text-[10px] font-bold text-zinc-500 dark:text-zinc-400">S–XXL</span>
+                        </div>
+                    </div>
+                    <div class="mt-3 pt-2 border-t border-zinc-200/60 dark:border-white/10 flex items-center justify-between gap-2">
+                        <div>
+                            <p class="text-sm font-black">₹${price}</p>
+                            <p class="text-[10px] text-zinc-400 line-through">₹${mrp}</p>
+                        </div>
+                        <button type="button" onclick="openZodiacSizeModal(${idx})" class="bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-[10px] font-extrabold uppercase tracking-wider px-3.5 py-2 rounded-xl cursor-pointer">ADD</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function openZodiacSizeModal(signIdx) {
+            const z = ZODIAC_SIGNS[signIdx], box = $('sizePickerContent');
+            if (!z || !box) return;
+            const garmentMeta = ZODIAC_GARMENT_LABELS[activeZodiacGarmentId] || ZODIAC_GARMENT_LABELS[16];
+            const garment = products.find(p => p.id === activeZodiacGarmentId);
+            const price = garment?.price ?? garmentMeta.price;
+            pendingZodiacIdx = signIdx;
+            pendingZodiacSize = '';
+            pendingZodiacColor = zodiacPickedColors[signIdx] || ZODIAC_PLAIN_COLORS[0].hex;
+            pendingZodiacRecipient = 'For Me';
+
+            box.innerHTML = `<div class="flex items-start justify-between gap-3 pb-3 border-b border-zinc-300/60 dark:border-white/10">
+                <div class="flex items-center gap-3 min-w-0">
+                    <img src="${z.backImg}" onerror="handleZodiacCardImgError(this,'${esc(z.symbol + ' ' + z.name)}')" class="w-14 h-16 rounded-2xl object-cover shrink-0">
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">${esc(z.symbol)} ${esc(z.element)} • ${esc(z.dates)}</p>
+                        <h3 class="text-sm font-black truncate">${esc(z.name)} ${esc(garmentMeta.short)}</h3>
+                        <p class="text-sm font-black mt-0.5">₹${price}</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeSizePickerModal()" class="p-1.5 rounded-xl glass text-xs font-bold cursor-pointer">✕</button>
+            </div>
+            <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                    <p class="text-[11px] font-black uppercase tracking-wider">Select Size <span class="text-rose-500">*</span></p>
+                    <button type="button" onclick="closeSizePickerModal(); openSizeChartModal();" class="text-[10px] font-bold underline text-amber-600 dark:text-amber-400 cursor-pointer">Size Chart</button>
+                </div>
+                <div id="zPickerSizes" class="grid grid-cols-5 gap-1.5">${['S', 'M', 'L', 'XL', 'XXL'].map(sz => `<button type="button" data-zsz="${sz}" onclick="selectZodiacModalSize('${sz}')" class="z-sz-btn py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer glass">${sz}</button>`).join('')}</div>
+            </div>
+            <div class="space-y-2">
+                <p class="text-[11px] font-black uppercase tracking-wider">Plain Solid Color</p>
+                <div class="flex flex-wrap items-center gap-2">${ZODIAC_PLAIN_COLORS.map(c => `<button type="button" title="${esc(c.name)}" data-zcol="${c.hex}" onclick="selectZodiacModalColor('${c.hex}')" class="z-col-btn w-6 h-6 rounded-full border-2 cursor-pointer transition ${pendingZodiacColor.toLowerCase() === c.hex.toLowerCase() ? 'border-amber-500 scale-110' : 'border-black/20'}" style="background:${c.hex}"></button>`).join('')}</div>
+            </div>
+            <div class="space-y-2">
+                <p class="text-[11px] font-black uppercase tracking-wider">Who is it for?</p>
+                <div class="grid grid-cols-3 gap-2">${['For Me', 'Family', 'Friend'].map(r => `<button type="button" data-zrec="${r}" onclick="selectZodiacModalRecipient('${r}')" class="z-rec-btn py-2 rounded-xl text-xs font-extrabold transition cursor-pointer ${r === 'For Me' ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950' : 'glass'}">${r}</button>`).join('')}</div>
+            </div>
+            <p id="zodiacPickerError" class="hidden text-[11px] font-bold text-rose-500">Please select a size before adding to bag.</p>
+            <button type="button" onclick="confirmZodiacModalAdd()" class="w-full bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 font-bold text-xs uppercase tracking-widest py-3.5 rounded-2xl shadow-lg hover:scale-[1.01] transition cursor-pointer">Add to Bag — ₹${price}</button>`;
+            setOverlayVisible('sizePickerModal', true);
+        }
+
+        function selectZodiacModalSize(sz) {
+            pendingZodiacSize = sz;
+            $('zodiacPickerError')?.classList.add('hidden');
+            document.querySelectorAll('#zPickerSizes .z-sz-btn').forEach(btn => {
+                const on = btn.dataset.zsz === sz;
+                btn.className = on ? 'z-sz-btn py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 shadow' : 'z-sz-btn py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer glass';
+            });
+        }
+
+        function selectZodiacModalColor(hex) {
+            pendingZodiacColor = hex;
+            document.querySelectorAll('.z-col-btn').forEach(btn => {
+                const on = (btn.dataset.zcol || '').toLowerCase() === hex.toLowerCase();
+                btn.className = on ? 'z-col-btn w-6 h-6 rounded-full border-2 cursor-pointer transition border-amber-500 scale-110' : 'z-col-btn w-6 h-6 rounded-full border-2 cursor-pointer transition border-black/20';
+            });
+        }
+
+        function selectZodiacModalRecipient(rec) {
+            pendingZodiacRecipient = rec;
+            document.querySelectorAll('.z-rec-btn').forEach(btn => {
+                const on = btn.dataset.zrec === rec;
+                btn.className = on ? 'z-rec-btn py-2 rounded-xl text-xs font-extrabold transition cursor-pointer bg-zinc-950 dark:bg-white text-white dark:text-zinc-950' : 'z-rec-btn py-2 rounded-xl text-xs font-extrabold transition cursor-pointer glass';
+            });
+        }
+
+        function confirmZodiacModalAdd() {
+            if (pendingZodiacIdx === null) return;
+            if (!pendingZodiacSize) {
+                $('zodiacPickerError')?.classList.remove('hidden');
+                showToast('Please select a size first.');
+                return;
+            }
+            const sign = ZODIAC_SIGNS[pendingZodiacIdx];
+            const garmentMeta = ZODIAC_GARMENT_LABELS[activeZodiacGarmentId] || ZODIAC_GARMENT_LABELS[16];
+            const garment = products.find(p => p.id === activeZodiacGarmentId);
+            const price = garment?.price ?? garmentMeta.price;
+            const colObj = ZODIAC_PLAIN_COLORS.find(c => c.hex.toLowerCase() === pendingZodiacColor.toLowerCase()) || ZODIAC_PLAIN_COLORS[0];
+            zodiacPickedColors[pendingZodiacIdx] = pendingZodiacColor;
+            cart.push({
+                id: activeZodiacGarmentId,
+                name: `${sign.name} ${garmentMeta.short} (${colObj.name})`,
+                price,
+                img: sign.backImg || garment?.img || '',
+                size: pendingZodiacSize,
+                color: pendingZodiacColor,
+                zodiacSign: sign.name,
+                recipient: pendingZodiacRecipient,
+                qty: 1
+            });
+            pendingZodiacIdx = null;
+            closeSizePickerModal();
+            updateCartUI();
+            initZodiacSection();
+            toggleCartDrawer(true);
+            showToast(`${sign.symbol} ${sign.name} ${garmentMeta.short} added for ${pendingZodiacRecipient}!`);
         }
 
         // Custom Studio with Preset Badges, Flip & Drag-to-Move
@@ -3011,7 +3012,56 @@
             startCountdown();
             initializeSupabaseAuth();
             if ($('adminModal')) renderAdminPanel();
+            init3DTiltEffects();
         }
+
+        // Lightweight desktop-only mouse-tracking 3D tilt for product cards & hero card
+        function init3DTiltEffects() {
+            if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+            const bindTilt = (el, maxDeg = 5) => {
+                if (!el || el.dataset.tiltBound) return;
+                el.dataset.tiltBound = '1';
+                el.addEventListener('pointermove', (e) => {
+                    const rect = el.getBoundingClientRect();
+                    if (!rect.width || !rect.height) return;
+                    const px = (e.clientX - rect.left) / rect.width - 0.5;
+                    const py = (e.clientY - rect.top) / rect.height - 0.5;
+                    const rx = (-py * maxDeg).toFixed(2);
+                    const ry = (px * maxDeg).toFixed(2);
+                    el.style.transform = `perspective(1000px) translateY(-6px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+                });
+                el.addEventListener('pointerleave', () => {
+                    el.style.transform = '';
+                });
+            };
+            const heroCard = document.querySelector('.hero-bg .glass-strong');
+            if (heroCard) bindTilt(heroCard, 4);
+            document.querySelectorAll('#productGrid > div').forEach(card => bindTilt(card, 5));
+        }
+
+        // Explicitly expose navbar handlers on window
+        window.toggleMobileMenu = toggleMobileMenu;
+        window.toggleDarkMode = toggleDarkMode;
+        window.toggleSearchOverlay = toggleSearchOverlay;
+        window.toggleWishlistDrawer = toggleWishlistDrawer;
+        window.handleUserBtnClick = handleUserBtnClick;
+        window.toggleCartDrawer = toggleCartDrawer;
+        window.applyQuickFilter = applyQuickFilter;
+        window.resetFilters = resetFilters;
+
+        // Clean event delegation fallback for [data-nav-action] buttons
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest?.('[data-nav-action]');
+            if (!btn || btn.hasAttribute('onclick')) return;
+            const action = btn.dataset.navAction;
+            if (action === 'menu') toggleMobileMenu(true);
+            else if (action === 'theme') toggleDarkMode();
+            else if (action === 'search') toggleSearchOverlay(true);
+            else if (action === 'wishlist') toggleWishlistDrawer(true);
+            else if (action === 'account') handleUserBtnClick(e);
+            else if (action === 'cart') toggleCartDrawer(true);
+        });
+
         window.addEventListener('DOMContentLoaded', initApp);
         if (document.readyState !== 'loading') initApp();
     </script>
