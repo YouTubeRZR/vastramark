@@ -601,6 +601,11 @@
         </section>
 
         <!-- 6. Full Clothing + Footwear + Zodiac Product Catalog (#shop) -->
+        <section id="customShoes" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <p class="text-[10px] font-extrabold tracking-[0.2em] text-amber-600 dark:text-amber-400">MADE FOR YOU</p>
+            <h2 class="text-2xl font-black mb-4">Custom Shoes</h2>
+            <div id="customShoesRow" class="flex gap-4 overflow-x-auto snap-x pb-3"></div>
+        </section>
         <section id="newArrivals" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
             <p class="text-[10px] font-extrabold tracking-[0.2em] text-amber-600 dark:text-amber-400">JUST LANDED</p>
             <h2 class="text-2xl font-black mb-4">New Arrivals</h2>
@@ -629,6 +634,7 @@
                     <button type="button" data-cat="Women" onclick="applyQuickFilter('Women')" class="cat-tab shrink-0 px-4 py-2 rounded-full text-xs font-bold glass transition cursor-pointer">Women</button>
                     <button type="button" data-cat="Kids" onclick="applyQuickFilter('Kids')" class="cat-tab shrink-0 px-4 py-2 rounded-full text-xs font-bold glass transition cursor-pointer">Kids</button>
                     <button type="button" data-cat="Footwear" onclick="applyQuickFilter('Footwear')" class="cat-tab shrink-0 px-4 py-2 rounded-full text-xs font-bold glass transition cursor-pointer">Footwear</button>
+                    <button type="button" data-cat="Custom Shoes" onclick="applyQuickFilter('Custom Shoes')" class="cat-tab shrink-0 px-4 py-2 rounded-full text-xs font-bold glass transition cursor-pointer">Custom Shoes</button>
                     <button type="button" data-cat="Zodiac Signs" onclick="applyQuickFilter('Zodiac Signs')" class="cat-tab shrink-0 px-4 py-2 rounded-full text-xs font-bold glass transition cursor-pointer">Zodiac Signs</button>
                 </div>
                 <button type="button" onclick="resetFilters()" class="shrink-0 glass text-[11px] font-bold px-3.5 py-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition cursor-pointer">
@@ -1546,6 +1552,7 @@
                                 <option value="Women">Women</option>
                                 <option value="Kids">Kids</option>
                                 <option value="Footwear">Footwear</option>
+                                <option value="Custom Shoes">Custom Shoes</option>
                                 <option value="Zodiac Signs">Zodiac Signs</option>
                             </select>
                             <input id="admProdPrice" type="number" required min="99" placeholder="Price (₹)" class="glass px-3 py-2 rounded-xl text-xs focus:outline-none">
@@ -1555,6 +1562,7 @@
                                 <div id="admImgPreview" class="flex flex-wrap gap-2"></div>
                                 <input id="admProdImg" type="file" multiple accept="image/jpeg,image/png,image/webp" onchange="adminPickImage(this)" class="sr-only">
                             </label>
+                            <input id="admProdVideo" type="text" placeholder="Video link (optional): YouTube ya assets/shoes/video.mp4" class="sm:col-span-2 glass px-3 py-2 rounded-xl text-xs focus:outline-none">
                             <div class="sm:col-span-2 glass rounded-2xl p-3 space-y-2">
                                 <p class="text-xs font-bold">Colours</p>
                                 <div id="admColorChips" class="flex flex-wrap gap-2"></div>
@@ -1664,6 +1672,7 @@
             { id: 13, name: 'M.A.R.K Court Low', category: 'Footwear', tier: 'Mid', price: 1799, mrp: 2399, stock: 'In Stock', colors: ['#f4f4f5', '#18181b'], img: 'https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=600&q=80', rating: '4.8' },
             { id: 14, name: 'M.A.R.K Phantom High', category: 'Footwear', tier: 'Premium', price: 2599, mrp: 3499, stock: 'Limited', colors: ['#18181b', '#d97706'], img: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80', rating: '5.0' },
             { id: 15, name: 'M.A.R.K Cloud Slide', category: 'Footwear', tier: 'Entry', price: 899, mrp: 1299, stock: 'New Drop', colors: ['#0ea5e9', '#18181b'], img: 'https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=600&q=80', rating: '4.7' },
+            { id: 101, name: 'Sample Custom Sneaker', category: 'Custom Shoes', tier: 'Premium', price: 2999, mrp: 3999, stock: 'Sample', colors: ['#f4f4f5', '#18181b'], img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80', images: ['https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80'], video: '', rating: '4.9' },
             { id: 16, name: 'Plain Zodiac Essential T-Shirt', category: 'Zodiac Signs', tier: 'Entry', price: 799, mrp: 1199, stock: 'Plain 240 GSM', colors: ['#18181b', '#f4f4f5', '#1e3a8a', '#3f6212', '#7f1d1d'], img: ZODIAC_BASE + 'Front.png', rating: '4.9' },
             { id: 17, name: 'Plain Zodiac Classic Shirt', category: 'Zodiac Signs', tier: 'Mid', price: 1399, mrp: 1899, stock: 'Plain Oxford', colors: ['#f4f4f5', '#1e3a8a', '#18181b', '#d6c7b2', '#52525b'], img: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80', rating: '4.8' },
             { id: 18, name: 'Plain Zodiac Fleece Hoodie', category: 'Zodiac Signs', tier: 'Mid', price: 1699, mrp: 2299, stock: 'Plain 420 GSM', colors: ['#18181b', '#f4f4f5', '#3f6212', '#7f1d1d', '#d97706'], img: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80', rating: '4.9' }
@@ -2066,7 +2075,7 @@
             $('shop')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
         function resetFilters() { activeCategory = 'All'; activeTier = 'All'; if ($('searchInput')) $('searchInput').value = ''; applyQuickFilter('All'); }
-        const getSizesForProduct = (p) => (p?.category === 'Footwear' ? ['UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'] : ['S', 'M', 'L', 'XL', 'XXL']);
+        const getSizesForProduct = (p) => (['Footwear', 'Custom Shoes'].includes(p?.category) ? ['UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'] : ['S', 'M', 'L', 'XL', 'XXL']);
 
         const ADM_SWATCHES = ['#18181b', '#f4f4f5', '#dc2626', '#2563eb', '#16a34a', '#f59e0b', '#ec4899', '#78350f'];
         let admColors = ['#18181b'];
@@ -2118,11 +2127,64 @@
             try { localStorage.setItem('vastra_products', JSON.stringify(products)); } catch { Object.assign(p, old); return showToast('Storage is full. Delete some products first.'); }
             renderProducts(); renderAdminPanel(); showToast('Images updated');
         }
+        function photoManager(p) {
+            const list = getImages(p), file = (i, label, cls) => `<label class="${cls} cursor-pointer">${label}<input type="file" accept="image/jpeg,image/png,image/webp" onchange="adminSetImage(${p.id}, ${i}, this)" class="sr-only"></label>`;
+            return `<div class="space-y-1"><p class="text-[9px] font-bold text-zinc-500">Photos ${list.length}/5 • photo dabao, replace hogi</p><div class="grid grid-cols-3 gap-1">${list.map((src, i) => `<div class="relative">${file(i, `<img src="${esc(src)}" onerror="this.style.opacity=.3" alt="Replace photo ${i + 1}" class="w-full aspect-square object-cover rounded-lg">`, 'block')}${list.length > MIN_IMAGES ? `<button type="button" aria-label="Remove photo ${i + 1}" onclick="adminRemoveImage(${p.id}, ${i})" class="absolute top-0 right-0 w-4 h-4 rounded-full bg-rose-600 text-white text-[9px]">✕</button>` : ''}</div>`).join('')}${list.length < MAX_IMAGES ? file(list.length, '+', 'aspect-square rounded-lg glass flex items-center justify-center text-base font-black') : ''}</div></div>`;
+        }
+        function saveImages(p, images) {
+            const old = { img: p.img, images: p.images };
+            p.images = images; p.img = images[0];
+            try { localStorage.setItem('vastra_products', JSON.stringify(products)); } catch { Object.assign(p, old); showToast('Storage is full. Delete some products first.'); return false; }
+            renderProducts(); initCustomStudio(); renderAdminPanel(); return true;
+        }
+        async function adminSetImage(id, i, input) {
+            const file = input.files?.[0]; input.value = ''; if (!file) return;
+            let data; try { data = await compressImage(file); } catch { return showToast('This image could not be read'); }
+            const p = products.find(x => x.id === id); if (!p) return;
+            const images = [...getImages(p)]; if (i >= MAX_IMAGES) return;
+            images[i] = data;
+            if (saveImages(p, images)) showToast(images.length < MIN_IMAGES ? 'Saved. Ek aur photo add karo (min 2)' : 'Photo saved');
+        }
+        function adminRemoveImage(id, i) {
+            const p = products.find(x => x.id === id); if (!p || getImages(p).length <= MIN_IMAGES) return;
+            if (saveImages(p, getImages(p).filter((_, n) => n !== i))) showToast('Photo removed');
+        }
         let qvIndex = 0;
+        function videoSlide(url) {
+            const yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);
+            const box = 'w-full shrink-0 snap-center aspect-[4/5] bg-black';
+            return yt ? `<iframe src="https://www.youtube.com/embed/${yt[1]}?playsinline=1" title="Product video" loading="lazy" allow="encrypted-media; fullscreen" allowfullscreen class="${box}"></iframe>`
+                : `<video src="${esc(url)}" controls muted playsinline preload="metadata" class="${box} object-contain"></video>`;
+        }
+        function mediaSlides(p, open) {
+            const click = open ? ` onclick="openQuickView(${p.id})"` : '';
+            return getImages(p).map((src, i) => `<img src="${esc(src)}" onerror="handleImgError(this,'Product')" alt="${esc(p.name)} ${i + 1}" loading="lazy"${click} class="w-full shrink-0 snap-center aspect-[4/5] object-cover cursor-pointer">`).join('') + (p.video ? videoSlide(p.video) : '');
+        }
+        const slideCount = p => getImages(p).length + (p.video ? 1 : 0);
+        function cardSlider(p) {
+            const n = slideCount(p);
+            return `<div onscroll="cardSync(this)" class="flex w-full h-full overflow-x-auto snap-x snap-mandatory" style="scrollbar-width:none">${mediaSlides(p, true)}</div>${n > 1 ? `<span class="card-count absolute bottom-2 right-2 bg-black/60 text-white text-[10px] font-bold px-2 py-0.5 rounded-full pointer-events-none">1/${n}${p.video ? ' ▶' : ''}</span>` : ''}`;
+        }
+        function cardSync(t) {
+            const c = t.parentElement.querySelector('.card-count');
+            if (c && t.clientWidth) c.textContent = c.textContent.replace(/^\d+/, Math.round(t.scrollLeft / t.clientWidth) + 1);
+        }
+        function renderCustomShoes() {
+            const sec = $('customShoes'), row = $('customShoesRow'); if (!sec || !row) return;
+            const list = products.filter(p => p.category === 'Custom Shoes');
+            sec.classList.toggle('hidden', !list.length);
+            row.innerHTML = list.map(p => `<div class="shrink-0 w-64 snap-start glass rounded-3xl p-3"><div class="relative rounded-2xl overflow-hidden aspect-[4/5] bg-zinc-900">${cardSlider(p)}</div><button type="button" onclick="openQuickView(${p.id})" class="w-full text-left mt-2 cursor-pointer"><span class="block text-sm font-black">${esc(p.name)}</span><span class="block text-xs font-bold">₹${p.price}</span></button></div>`).join('');
+        }
+        function adminSetVideo(id) {
+            const p = products.find(x => x.id === id); if (!p) return;
+            const url = prompt('Video link (YouTube, ya .mp4 file ka path). Hatane ke liye khali chhodo.', p.video || '');
+            if (url === null) return;
+            p.video = url.trim(); lsSet('vastra_products', products); renderProducts(); renderAdminPanel(); showToast(p.video ? 'Video saved' : 'Video removed');
+        }
         function sliderHtml(p) {
-            const list = getImages(p), many = list.length > 1;
+            const n = slideCount(p), many = n > 1;
             const arrow = (d, side, sym) => `<button type="button" aria-label="${d < 0 ? 'Previous' : 'Next'} image" onclick="qvGo(qvIndex + (${d}))" class="absolute ${side} top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 text-zinc-900 font-black">${sym}</button>`;
-            return `<div class="relative min-w-0"><div id="qvTrack" onscroll="qvSync()" class="flex overflow-x-auto snap-x snap-mandatory rounded-2xl" style="scrollbar-width:none">${list.map((src, i) => `<img src="${esc(src)}" onerror="handleImgError(this,'Product')" alt="${esc(p.name)} ${i + 1}" class="w-full shrink-0 snap-center aspect-[4/5] object-cover">`).join('')}</div>${many ? arrow(-1, 'left-2', '‹') + arrow(1, 'right-2', '›') + `<div class="flex justify-center gap-1.5 mt-2">${list.map((_, i) => `<button type="button" aria-label="Image ${i + 1}" onclick="qvGo(${i})" class="qv-dot w-2 h-2 rounded-full bg-amber-500" style="opacity:${i === qvIndex ? 1 : .3}"></button>`).join('')}</div>` : ''}</div>`;
+            return `<div class="relative min-w-0"><div id="qvTrack" onscroll="qvSync()" class="flex overflow-x-auto snap-x snap-mandatory rounded-2xl" style="scrollbar-width:none">${mediaSlides(p)}</div>${many ? arrow(-1, 'left-2', '‹') + arrow(1, 'right-2', '›') + `<div class="flex justify-center gap-1.5 mt-2">${Array.from({ length: n }, (_, i) => `<button type="button" aria-label="Slide ${i + 1}" onclick="qvGo(${i})" class="qv-dot w-2 h-2 rounded-full bg-amber-500" style="opacity:${i === qvIndex ? 1 : .3}"></button>`).join('')}</div>` : ''}</div>`;
         }
         function qvGo(i, smooth = true) {
             const t = $('qvTrack'); if (!t) return;
@@ -2132,6 +2194,7 @@
         function qvSync() {
             const t = $('qvTrack'); if (!t || !t.clientWidth) return;
             qvIndex = Math.round(t.scrollLeft / t.clientWidth);
+            [...t.children].forEach((el, i) => { if (i !== qvIndex && el.pause) el.pause(); });
             document.querySelectorAll('.qv-dot').forEach((d, i) => d.style.opacity = i === qvIndex ? 1 : .3);
         }
         function renderNewArrivals() {
@@ -2141,7 +2204,7 @@
             row.innerHTML = list.map(p => `<button type="button" onclick="openQuickView(${p.id})" class="relative shrink-0 w-64 h-80 snap-start rounded-3xl overflow-hidden text-left text-white cursor-pointer"><img src="${esc(p.img)}" onerror="handleImgError(this,'Product')" alt="${esc(p.name)}" class="absolute inset-0 w-full h-full object-cover"><span class="absolute top-3 left-3 bg-amber-500 text-zinc-950 text-[10px] font-extrabold px-2 py-1 rounded-full">${esc(p.stock)}</span><span class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/90 to-transparent"><span class="flex gap-1 mb-2">${(p.colors || []).map(c => `<span style="background:${esc(c)}" class="w-3.5 h-3.5 rounded-full border border-white/70"></span>`).join('')}</span><span class="block text-sm font-black">${esc(p.name)}</span><span class="block text-xs">₹${p.price} • ${esc(p.category)}</span></span></button>`).join('');
         }
         function renderProducts() {
-            renderNewArrivals(); renderAdmColorChips();
+            renderNewArrivals(); renderCustomShoes(); renderAdmColorChips();
             const grid = $('productGrid'); if (!grid) return;
             const q = ($('searchInput')?.value || '').trim().toLowerCase();
             const list = products.filter(p => {
@@ -2154,8 +2217,8 @@
                 const wished = wishlist.includes(p.id);
                 const chosenColor = picked[p.id]?.color || (p.colors && p.colors[0]) || '#18181b';
                 const chosenSize = picked[p.id]?.size || '';
-                const sizeHint = chosenSize ? `Size: ${esc(chosenSize)}` : (p.category === 'Footwear' ? 'UK 6–11' : 'S–XXL');
-                return `<div class="glass rounded-3xl p-3 flex flex-col justify-between shadow-sm hover:shadow-xl transition"><div><div class="relative rounded-2xl overflow-hidden aspect-[4/5] bg-zinc-900 mb-3"><img src="${p.img}" onerror="handleImgError(this,'${esc(p.name)}')" alt="${esc(p.name)}" onclick="openQuickView(${p.id})" class="w-full h-full object-cover cursor-pointer hover:scale-105 transition-transform duration-500"><span class="absolute top-2.5 left-2.5 glass-strong text-[9px] font-extrabold uppercase px-2.5 py-1 rounded-full">${esc(p.stock || p.category)}</span><button type="button" onclick="toggleWishlist(${p.id})" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full glass-strong flex items-center justify-center text-xs cursor-pointer ${wished ? 'text-rose-500' : ''}">${wished ? '♥' : '♡'}</button></div><p class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">${esc(p.category)} • ★ ${esc(p.rating || '4.8')}</p><h3 onclick="openQuickView(${p.id})" class="text-xs sm:text-sm font-black leading-snug mt-0.5 cursor-pointer hover:underline">${esc(p.name)}</h3><div class="flex items-center justify-between gap-2 mt-2"><div class="flex items-center gap-1.5">${(p.colors || ['#18181b']).map(hex => `<button type="button" onclick="pickColor(${p.id},'${esc(hex)}')" class="w-4 h-4 rounded-full border cursor-pointer ${chosenColor.toLowerCase() === hex.toLowerCase() ? 'border-amber-500 scale-110' : 'border-black/20'}" style="background:${esc(hex)}"></button>`).join('')}</div><span class="text-[10px] font-bold text-zinc-500 dark:text-zinc-400">${sizeHint}</span></div></div><div class="mt-3 pt-2 border-t border-zinc-200/60 dark:border-white/10 flex items-center justify-between gap-2"><div><p class="text-sm font-black">₹${p.price}</p><p class="text-[10px] text-zinc-400 line-through">₹${p.mrp || Math.round(p.price * 1.3)}</p></div><button type="button" onclick="openSizePickerModal(${p.id})" class="bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-[10px] font-extrabold uppercase tracking-wider px-3.5 py-2 rounded-xl cursor-pointer">Add</button></div></div>`;
+                const sizeHint = chosenSize ? `Size: ${esc(chosenSize)}` : (['Footwear', 'Custom Shoes'].includes(p.category) ? 'UK 6–11' : 'S–XXL');
+                return `<div class="glass rounded-3xl p-3 flex flex-col justify-between shadow-sm hover:shadow-xl transition"><div><div class="relative rounded-2xl overflow-hidden aspect-[4/5] bg-zinc-900 mb-3">${cardSlider(p)}<span class="absolute top-2.5 left-2.5 glass-strong text-[9px] font-extrabold uppercase px-2.5 py-1 rounded-full">${esc(p.stock || p.category)}</span><button type="button" onclick="toggleWishlist(${p.id})" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full glass-strong flex items-center justify-center text-xs cursor-pointer ${wished ? 'text-rose-500' : ''}">${wished ? '♥' : '♡'}</button></div><p class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">${esc(p.category)} • ★ ${esc(p.rating || '4.8')}</p><h3 onclick="openQuickView(${p.id})" class="text-xs sm:text-sm font-black leading-snug mt-0.5 cursor-pointer hover:underline">${esc(p.name)}</h3><div class="flex items-center justify-between gap-2 mt-2"><div class="flex items-center gap-1.5">${(p.colors || ['#18181b']).map(hex => `<button type="button" onclick="pickColor(${p.id},'${esc(hex)}')" class="w-4 h-4 rounded-full border cursor-pointer ${chosenColor.toLowerCase() === hex.toLowerCase() ? 'border-amber-500 scale-110' : 'border-black/20'}" style="background:${esc(hex)}"></button>`).join('')}</div><span class="text-[10px] font-bold text-zinc-500 dark:text-zinc-400">${sizeHint}</span></div></div><div class="mt-3 pt-2 border-t border-zinc-200/60 dark:border-white/10 flex items-center justify-between gap-2"><div><p class="text-sm font-black">₹${p.price}</p><p class="text-[10px] text-zinc-400 line-through">₹${p.mrp || Math.round(p.price * 1.3)}</p></div><button type="button" onclick="openSizePickerModal(${p.id})" class="bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-[10px] font-extrabold uppercase tracking-wider px-3.5 py-2 rounded-xl cursor-pointer">Add</button></div></div>`;
             }).join('');
         }
 
@@ -2482,7 +2545,7 @@
             if (!sz) { const err = $('qvSizeError'); if (err) err.classList.remove('hidden'); return showToast('Please select a size first.'); }
             addToCart(id, sz); closeQuickView(); renderProducts(); toggleCartDrawer(true);
         }
-        function closeQuickView() { setOverlayVisible('quickViewModal', false); }
+        function closeQuickView() { setOverlayVisible('quickViewModal', false); const c = $('quickViewContent'); if (c) c.innerHTML = ''; }
         function openLookPopup(id) { openQuickView(id); }
         function closeLookPopup() { setOverlayVisible('lookPopup', false); }
         function openSizeChartModal() { switchSizeChartTab('apparel'); setOverlayVisible('sizeChartModal', true); }
@@ -2727,7 +2790,7 @@
         function renderAdminProducts() {
             const box = $('adminProductsList'); if (!box) return;
             const filtered = products.filter(p => prodFilter === 'all' ? true : p.category === prodFilter);
-            box.innerHTML = '<div class="col-span-full">' + adminFilterBar('prodFilterBar', [['all', 'All'], ['Men', 'Men'], ['Women', 'Women'], ['Kids', 'Kids'], ['Footwear', 'Footwear'], ['Zodiac Signs', 'Zodiac Signs']], prodFilter, 'setProdFilter') + '</div>' + filtered.map(p => `<div class="glass rounded-3xl p-2.5 text-xs space-y-2 min-w-0"><div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-900"><img src="${esc(p.img)}" onerror="handleImgError(this,'Product')" alt="${esc(p.name)}" class="w-full h-full object-cover"><span class="absolute top-2 left-2 bg-white/90 text-zinc-900 text-[9px] font-extrabold uppercase px-2 py-1 rounded-full">${esc(p.stock)}</span></div><p class="text-[9px] font-bold uppercase tracking-wider text-zinc-500">${esc(p.category)}</p><p class="font-black truncate">${esc(p.name)}</p><div class="flex flex-wrap gap-1">${(p.colors || []).map(c => `<span style="background:${esc(c)}" class="w-4 h-4 rounded-full border border-zinc-400"></span>`).join('')}</div><div class="border-t border-zinc-300/60 dark:border-white/10 pt-2 flex items-baseline gap-2"><span class="font-black text-sm">₹${p.price}</span>${p.mrp ? `<span class="text-[10px] text-zinc-400 line-through">₹${p.mrp}</span>` : ''}</div><label class="block w-full py-2 rounded-xl font-bold text-center glass cursor-pointer">Photos ${getImages(p).length}/5 • Change<input type="file" multiple accept="image/jpeg,image/png,image/webp" onchange="adminReplaceImages(${p.id}, this)" class="sr-only"></label><button type="button" onclick="adminDeleteProduct(${p.id})" class="w-full py-2 rounded-xl font-bold bg-rose-500/15 text-rose-600 cursor-pointer">Delete</button></div>`).join('');
+            box.innerHTML = '<div class="col-span-full">' + adminFilterBar('prodFilterBar', [['all', 'All'], ['Men', 'Men'], ['Women', 'Women'], ['Kids', 'Kids'], ['Footwear', 'Footwear'], ['Custom Shoes', 'Custom Shoes'], ['Zodiac Signs', 'Zodiac Signs']], prodFilter, 'setProdFilter') + '</div>' + filtered.map(p => `<div class="glass rounded-3xl p-2.5 text-xs space-y-2 min-w-0"><div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-900"><img src="${esc(p.img)}" onerror="handleImgError(this,'Product')" alt="${esc(p.name)}" class="w-full h-full object-cover"><span class="absolute top-2 left-2 bg-white/90 text-zinc-900 text-[9px] font-extrabold uppercase px-2 py-1 rounded-full">${esc(p.stock)}</span></div><p class="text-[9px] font-bold uppercase tracking-wider text-zinc-500">${esc(p.category)}</p><p class="font-black truncate">${esc(p.name)}</p><div class="flex flex-wrap gap-1">${(p.colors || []).map(c => `<span style="background:${esc(c)}" class="w-4 h-4 rounded-full border border-zinc-400"></span>`).join('')}</div><div class="border-t border-zinc-300/60 dark:border-white/10 pt-2 flex items-baseline gap-2"><span class="font-black text-sm">₹${p.price}</span>${p.mrp ? `<span class="text-[10px] text-zinc-400 line-through">₹${p.mrp}</span>` : ''}</div><label class="block w-full py-2 rounded-xl font-bold text-center glass cursor-pointer">Photos ${getImages(p).length}/5 • Change<input type="file" multiple accept="image/jpeg,image/png,image/webp" onchange="adminReplaceImages(${p.id}, this)" class="sr-only"></label><button type="button" onclick="adminSetVideo(${p.id})" class="w-full py-2 rounded-xl font-bold glass cursor-pointer">${p.video ? 'Video ✓ • Change' : 'Add video'}</button><button type="button" onclick="adminDeleteProduct(${p.id})" class="w-full py-2 rounded-xl font-bold bg-rose-500/15 text-rose-600 cursor-pointer">Delete</button></div>`).join('');
         }
         function adminAddProduct(e) {
             e.preventDefault();
@@ -2735,7 +2798,7 @@
             if (!name || price < 99) return;
             if (admImages.length < MIN_IMAGES || admImages.length > MAX_IMAGES) return showToast('Please upload 2 to 5 product images');
             const id = Date.now(), tier = price < 1000 ? 'Entry' : price < 2000 ? 'Mid' : 'Premium';
-            products.unshift({ id, name, category, tier, price, mrp: Math.round(price * 1.3), stock: badge, colors: [...admColors], img: admImages[0], images: [...admImages], rating: '4.9', isNew: true });
+            products.unshift({ id, name, category, tier, price, mrp: Math.round(price * 1.3), stock: badge, colors: [...admColors], img: admImages[0], images: [...admImages], video: ($('admProdVideo')?.value || '').trim(), rating: '4.9', isNew: true });
             try { localStorage.setItem('vastra_products', JSON.stringify(products)); } catch { products.shift(); return showToast('Storage is full. Delete some products first.'); }
             inv[id] = { qty: 10, reorder: 5 }; lsSet('vastra_inv', inv); lsSet('vastra_products', products);
             e.target.reset(); admImages = []; renderAdmImages(); admColors = ['#18181b']; renderProducts(); initCustomStudio(); renderAdminPanel(); showToast(`${name} added to catalog!`);
@@ -2762,7 +2825,7 @@
                 const q = inv[p.id]?.qty ?? 0, r = inv[p.id]?.reorder ?? 5;
                 const badge = q === 0 ? `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-500">OUT</span>` : q <= r ? `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500">LOW</span>` : `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500">OK</span>`;
                 const btn = (label, d, cls) => `<button type="button" onclick="adjInv(${p.id},${d})" class="py-2 rounded-xl font-bold cursor-pointer ${cls}">${label}</button>`;
-                return `<div class="glass rounded-3xl p-2.5 text-xs space-y-2 min-w-0"><div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-900"><img src="${esc(p.img)}" onerror="handleImgError(this,'Product')" alt="${esc(p.name)}" class="w-full h-full object-cover"><span class="absolute top-2 left-2 bg-white/90 rounded-full">${badge}</span></div><p class="text-[9px] font-bold uppercase tracking-wider text-zinc-500">${esc(p.category)} • Reorder ${r}</p><p class="font-black truncate">${esc(p.name)}</p><div class="flex flex-wrap gap-1">${(p.colors || []).map(c => `<span style="background:${esc(c)}" class="w-4 h-4 rounded-full border border-zinc-400"></span>`).join('')}</div><div class="border-t border-zinc-300/60 dark:border-white/10 pt-2 flex justify-between items-baseline"><span class="font-black text-sm">₹${p.price}</span><span class="text-[10px] font-bold">Stock: ${q}</span></div><div class="grid grid-cols-3 gap-1">${btn('−', -1, 'glass')}${btn('+', 1, 'glass')}${btn('+10', 10, 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950')}</div></div>`;
+                return `<div class="glass rounded-3xl p-2.5 text-xs space-y-2 min-w-0"><div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-900"><img src="${esc(p.img)}" onerror="handleImgError(this,'Product')" alt="${esc(p.name)}" class="w-full h-full object-cover"><span class="absolute top-2 left-2 bg-white/90 rounded-full">${badge}</span></div><p class="text-[9px] font-bold uppercase tracking-wider text-zinc-500">${esc(p.category)} • Reorder ${r}</p><p class="font-black truncate">${esc(p.name)}</p><div class="flex flex-wrap gap-1">${(p.colors || []).map(c => `<span style="background:${esc(c)}" class="w-4 h-4 rounded-full border border-zinc-400"></span>`).join('')}</div><div class="border-t border-zinc-300/60 dark:border-white/10 pt-2 flex justify-between items-baseline"><span class="font-black text-sm">₹${p.price}</span><span class="text-[10px] font-bold">Stock: ${q}</span></div>${photoManager(p)}<div class="grid grid-cols-3 gap-1">${btn('−', -1, 'glass')}${btn('+', 1, 'glass')}${btn('+10', 10, 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950')}</div></div>`;
             }).join('');
         }
         function renderAdminColorsTab() {
