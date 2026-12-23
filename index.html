@@ -1269,4 +1269,1736 @@
                 <input id="coName" type="text" placeholder="Full Name" class="w-full glass px-3.5 py-2.5 rounded-xl text-xs focus:outline-none">
                 <input id="coContact" type="text" oninput="updateCheckoutTotal()" placeholder="Email or Mobile Number" class="w-full glass px-3.5 py-2.5 rounded-xl text-xs focus:outline-none">
                 <textarea id="coAddress" rows="2" placeholder="Delivery Address &amp; Pincode" class="w-full glass px-3.5 py-2.5 rounded-xl text-xs focus:outline-none"></textarea>
-                <div class="grid grid-cols-3 
+                <div class="grid grid-cols-3 gap-2 pt-1">
+                    <label class="glass rounded-xl p-2.5 text-center text-[11px] font-bold cursor-pointer flex flex-col items-center gap-0.5"><span class="flex items-center"><input type="radio" name="pay" value="UPI" checked onchange="updateCheckoutTotal()" class="mr-1"> UPI</span><span class="text-[9px] text-emerald-600">-₹50 Off</span></label>
+                    <label class="glass rounded-xl p-2.5 text-center text-[11px] font-bold cursor-pointer flex flex-col items-center gap-0.5"><span class="flex items-center"><input type="radio" name="pay" value="Card" onchange="updateCheckoutTotal()" class="mr-1"> Card</span><span class="text-[9px] text-zinc-500">No fee</span></label>
+                    <label class="glass rounded-xl p-2.5 text-center text-[11px] font-bold cursor-pointer flex flex-col items-center gap-0.5"><span class="flex items-center"><input type="radio" name="pay" value="COD" onchange="updateCheckoutTotal()" class="mr-1"> COD</span><span class="text-[9px] text-rose-500">+₹49 Fee</span></label>
+                </div>
+                <div id="codAdvanceNotice" class="hidden glass rounded-2xl p-3 space-y-2 border border-amber-500/40 bg-amber-500/10">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-black text-amber-700 dark:text-amber-300">COD Limit Exhausted (0/3)</span>
+                        <div class="flex items-center gap-1">
+                            <button type="button" data-cod-pct="25" onclick="setCodAdvancePct(25)" class="cod-pct-btn px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 cursor-pointer">25%</button>
+                            <button type="button" data-cod-pct="30" onclick="setCodAdvancePct(30)" class="cod-pct-btn px-2 py-0.5 rounded-lg text-[10px] font-extrabold glass cursor-pointer">30%</button>
+                        </div>
+                    </div>
+                    <p class="text-[10px] text-zinc-700 dark:text-zinc-300 leading-snug">
+                        3 COD cancellations used. Pay <b id="codAdvanceAmt">₹0</b> advance now; remaining <b id="codBalanceAmt">₹0</b> on delivery.
+                    </p>
+                    <label class="flex items-center gap-2 text-[10px] font-bold cursor-pointer">
+                        <input id="codAdvanceConfirm" type="checkbox" class="rounded">
+                        <span>I confirm paying the advance deposit for this COD order.</span>
+                    </label>
+                </div>
+                <div class="glass rounded-2xl p-3 space-y-1.5 text-xs">
+                    <div class="flex justify-between font-black text-sm"><span>Payable Total</span><span id="coFinalTotal">₹0</span></div>
+                </div>
+                <button type="button" onclick="confirmOrder()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-widest py-3.5 rounded-2xl transition cursor-pointer">Place Order</button>
+            </div>
+            <div id="orderSuccess" class="hidden text-center py-4 space-y-3">
+                <div class="w-14 h-14 mx-auto rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div>
+                <h4 class="text-lg font-black">Order Confirmed!</h4>
+                <p id="orderSuccessId" class="text-xs font-bold text-amber-600 dark:text-amber-400"></p>
+                <p class="text-xs text-zinc-600 dark:text-zinc-400">Thank you for shopping with Vastra | M.A.R.K Fashion.</p>
+                <button type="button" onclick="closeCheckoutModal()" class="bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-xs font-bold px-6 py-2.5 rounded-xl cursor-pointer">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lookbook Popup -->
+    <div id="lookPopup" class="fixed inset-0 z-[9998] hidden flex items-center justify-center p-4">
+        <div onclick="closeLookPopup()" class="absolute inset-0 bg-black/55 backdrop-blur-sm"></div>
+        <div id="lookPopupContent" class="glass-strong relative z-10 w-full max-w-xs rounded-3xl p-5 shadow-2xl"></div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div id="quickViewModal" class="fixed inset-0 z-[9998] hidden flex items-center justify-center p-4">
+        <div onclick="closeQuickView()" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+        <div id="quickViewContent" class="glass-strong relative z-10 w-full max-w-2xl rounded-3xl p-5 sm:p-6 shadow-2xl"></div>
+    </div>
+
+    <!-- Size Chart Modal -->
+    <div id="sizeChartModal" class="fixed inset-0 z-[9998] hidden flex items-center justify-center p-4">
+        <div onclick="closeSizeChartModal()" class="absolute inset-0 bg-black/55 backdrop-blur-sm"></div>
+        <div class="glass-strong relative z-10 w-full max-w-md rounded-3xl p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-black">Size Chart</h3>
+                <button type="button" onclick="closeSizeChartModal()" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer">✕</button>
+            </div>
+            <div class="grid grid-cols-2 gap-1 glass rounded-2xl p-1 mb-4">
+                <button type="button" id="scTabApparel" aria-pressed="true" onclick="switchSizeChartTab('apparel')" class="py-2 rounded-xl text-xs font-bold bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 transition cursor-pointer">Apparel (S–XXL)</button>
+                <button type="button" id="scTabFootwear" aria-pressed="false" onclick="switchSizeChartTab('footwear')" class="py-2 rounded-xl text-xs font-bold text-zinc-700 dark:text-zinc-300 transition cursor-pointer">Footwear (UK 6–11)</button>
+            </div>
+            <div id="scApparelView" class="text-xs">
+                <table class="w-full text-left border-collapse">
+                    <thead><tr class="border-b border-zinc-300/60 dark:border-white/10"><th class="py-2">Size</th><th>Chest (in)</th><th>Length (in)</th></tr></thead>
+                    <tbody>
+                        <tr class="border-b border-zinc-200/50 dark:border-white/5"><td class="py-2 font-bold">S</td><td>38–40</td><td>26.5</td></tr>
+                        <tr class="border-b border-zinc-200/50 dark:border-white/5"><td class="py-2 font-bold">M</td><td>40–42</td><td>27.5</td></tr>
+                        <tr class="border-b border-zinc-200/50 dark:border-white/5"><td class="py-2 font-bold">L</td><td>42–44</td><td>28.5</td></tr>
+                        <tr class="border-b border-zinc-200/50 dark:border-white/5"><td class="py-2 font-bold">XL</td><td>44–46</td><td>29.5</td></tr>
+                        <tr><td class="py-2 font-bold">XXL</td><td>46–48</td><td>30.5</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="scFootwearView" class="hidden text-xs">
+                <table class="w-full text-left border-collapse">
+                    <thead><tr class="border-b border-zinc-300/60 dark:border-white/10"><th class="py-2">UK</th><th>EU</th><th>Foot (cm)</th></tr></thead>
+                    <tbody>
+                        <tr class="border-b border-zinc-200/50 dark:border-white/5"><td class="py-2 font-bold">UK 6</td><td>40</td><td>25.0</td></tr>
+                        <tr class="border-b border-zinc-200/50 dark:border-white/5"><td class="py-2 font-bold">UK 7</td><td>41</td><td>25.8</td></tr>
+                        <tr class="border-b border-zinc-200/50 dark:border-white/5"><td class="py-2 font-bold">UK 8</td><td>42</td><td>26.6</td></tr>
+                        <tr class="border-b border-zinc-200/50 dark:border-white/5"><td class="py-2 font-bold">UK 9</td><td>43</td><td>27.4</td></tr>
+                        <tr class="border-b border-zinc-200/50 dark:border-white/5"><td class="py-2 font-bold">UK 10</td><td>44</td><td>28.2</td></tr>
+                        <tr><td class="py-2 font-bold">UK 11</td><td>45</td><td>29.0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Size Selection Modal -->
+    <div id="sizePickerModal" class="fixed inset-0 z-[9999] hidden flex items-center justify-center p-4">
+        <div onclick="closeSizePickerModal()" class="absolute inset-0 bg-black/55 backdrop-blur-sm"></div>
+        <div id="sizePickerContent" class="glass-strong relative z-10 w-full max-w-md rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4"></div>
+    </div>
+
+    <!-- Policy Modal -->
+    <div id="policyModal" class="fixed inset-0 z-[9999] hidden flex items-center justify-center p-4">
+        <div onclick="closePolicyModal()" class="absolute inset-0 bg-black/55 backdrop-blur-sm"></div>
+        <div class="glass-strong relative z-10 w-full max-w-lg rounded-3xl p-6 shadow-2xl">
+            <div class="flex items-center justify-between pb-3 border-b border-zinc-300/60 dark:border-white/10 mb-3">
+                <h3 id="policyTitle" class="text-lg font-black">Policy</h3>
+                <button type="button" onclick="closePolicyModal()" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer">✕</button>
+            </div>
+            <div id="policyBody" class="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed space-y-3"></div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="fixed inset-0 z-[9999] hidden flex items-center justify-center p-4">
+        <div onclick="closeAuthModal()" class="absolute inset-0 bg-black/55 backdrop-blur-sm"></div>
+        <div class="glass-strong relative z-10 w-full max-w-md rounded-3xl p-6 sm:p-7 shadow-2xl">
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <p class="text-[10px] font-extrabold tracking-[0.22em] uppercase text-amber-600 dark:text-amber-400">Vastra | M.A.R.K Fashion</p>
+                    <h3 id="authModalTitle" class="text-xl font-black tracking-tight">Welcome Back</h3>
+                </div>
+                <button type="button" onclick="closeAuthModal()" class="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition cursor-pointer">✕</button>
+            </div>
+
+            <div id="authTabsWrap" class="glass rounded-2xl p-1 grid grid-cols-2 gap-1 mb-5">
+                <button type="button" id="tabLogin" onclick="switchAuthTab('login')" class="py-2 rounded-xl text-xs font-bold bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 transition cursor-pointer">Login</button>
+                <button type="button" id="tabSignup" onclick="switchAuthTab('signup')" class="py-2 rounded-xl text-xs font-bold transition cursor-pointer">Sign Up</button>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-3">
+                <input id="loginContact" type="email" required autocomplete="email" placeholder="Email Address" class="w-full glass px-3.5 py-2.5 rounded-xl text-xs focus:outline-none">
+                <div class="relative">
+                    <input id="loginPassword" type="password" required placeholder="Password" class="w-full glass px-3.5 py-2.5 pr-10 rounded-xl text-xs focus:outline-none">
+                    <button type="button" onclick="togglePasswordVisibility('loginPassword', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-900 dark:hover:text-white cursor-pointer" aria-label="Show password">👁</button>
+                </div>
+                <div class="flex justify-end">
+                    <button type="button" onclick="switchAuthTab('forgot')" class="text-[11px] font-bold text-amber-600 dark:text-amber-400 hover:underline cursor-pointer">Forgot password?</button>
+                </div>
+                <p id="loginError" class="hidden text-[11px] font-semibold text-rose-500"></p>
+                <button type="submit" class="w-full bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 font-bold text-xs uppercase tracking-widest py-3.5 rounded-2xl shadow-lg cursor-pointer">Sign In</button>
+                <button type="button" onclick="openGooglePicker()" class="google-gsi-btn w-full py-3 px-4 rounded-2xl text-xs font-semibold flex items-center justify-center gap-3 cursor-pointer">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.1C3.26 21.3 7.31 24 12 24z"/>
+                        <path fill="#FBBC05" d="M5.27 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.61H1.29A11.97 11.97 0 000 12c0 1.94.46 3.77 1.29 5.39l3.98-3.1z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.61l3.98 3.1c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                    </svg>
+                    <span>Continue with Google</span>
+                </button>
+            </form>
+
+            <form id="signupForm" onsubmit="handleSignup(event)" class="space-y-3 hidden">
+                <input id="signupName" type="text" required placeholder="Full Name" class="w-full glass px-3.5 py-2.5 rounded-xl text-xs focus:outline-none">
+                <input id="signupContact" type="email" required autocomplete="email" placeholder="Email Address" class="w-full glass px-3.5 py-2.5 rounded-xl text-xs focus:outline-none">
+                <div class="relative">
+                    <input id="signupPassword" type="password" required minlength="6" placeholder="Password (min 6 chars)" class="w-full glass px-3.5 py-2.5 pr-10 rounded-xl text-xs focus:outline-none">
+                    <button type="button" onclick="togglePasswordVisibility('signupPassword', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-900 dark:hover:text-white cursor-pointer" aria-label="Show password">👁</button>
+                </div>
+                <p id="signupError" class="hidden text-[11px] font-semibold text-rose-500"></p>
+                <button type="submit" class="w-full bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 font-bold text-xs uppercase tracking-widest py-3.5 rounded-2xl shadow-lg cursor-pointer">Create Account</button>
+                <button type="button" onclick="openGooglePicker()" class="google-gsi-btn w-full py-3 px-4 rounded-2xl text-xs font-semibold flex items-center justify-center gap-3 cursor-pointer">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.1C3.26 21.3 7.31 24 12 24z"/>
+                        <path fill="#FBBC05" d="M5.27 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.61H1.29A11.97 11.97 0 000 12c0 1.94.46 3.77 1.29 5.39l3.98-3.1z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.61l3.98 3.1c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                    </svg>
+                    <span>Continue with Google</span>
+                </button>
+            </form>
+
+            <!-- FIX 2 & FIX 6: Merged duplicate class attributes & wrapped fpNewPassword + eye icon inside hidden #fpNewPasswordWrap -->
+            <form id="forgotPasswordForm" onsubmit="handleForgotPassword(event)" class="space-y-3 hidden">
+                <input id="fpContact" type="email" required autocomplete="email" placeholder="Registered Email Address" class="w-full glass px-3.5 py-2.5 rounded-xl text-xs focus:outline-none">
+                <input id="fpName" type="text" placeholder="Full Name on Account" class="hidden w-full glass px-3.5 py-2.5 rounded-xl text-xs focus:outline-none">
+                <div id="fpNewPasswordWrap" class="hidden relative">
+                    <input id="fpNewPassword" type="password" minlength="6" placeholder="New Password (min 6 chars)" class="w-full glass px-3.5 py-2.5 pr-10 rounded-xl text-xs focus:outline-none">
+                    <button type="button" onclick="togglePasswordVisibility('fpNewPassword', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-900 dark:hover:text-white cursor-pointer" aria-label="Show password">👁</button>
+                </div>
+                <p id="fpError" class="hidden text-[11px] font-semibold text-rose-500"></p>
+                <button type="submit" class="w-full bg-amber-500 text-zinc-950 font-black text-xs uppercase tracking-widest py-3.5 rounded-2xl shadow-lg cursor-pointer">Send Reset Link</button>
+                <button type="button" onclick="switchAuthTab('login')" class="w-full glass py-2.5 rounded-2xl text-xs font-bold cursor-pointer">Back to Login</button>
+            </form>
+
+            <div id="googleDemoPicker" class="hidden space-y-2.5">
+                <p class="text-xs font-bold text-center text-zinc-500 mb-2">Choose a demo Google account</p>
+                <button type="button" onclick="loginWithGoogleAccount('Aarav Sharma','aarav.sharma@gmail.com')" class="w-full glass rounded-2xl p-3 flex items-center gap-3 text-left hover:scale-[1.01] transition cursor-pointer">
+                    <span class="w-9 h-9 rounded-full bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 font-black text-xs flex items-center justify-center">AS</span>
+                    <div><p class="text-xs font-black">Aarav Sharma</p><p class="text-[10px] text-zinc-500">aarav.sharma@gmail.com</p></div>
+                </button>
+                <button type="button" onclick="loginWithGoogleAccount('Legend Hydra','Legendhydra786@gmail.com')" class="w-full glass rounded-2xl p-3 flex items-center gap-3 text-left hover:scale-[1.01] transition cursor-pointer">
+                    <span class="w-9 h-9 rounded-full bg-amber-500 text-zinc-950 font-black text-xs flex items-center justify-center">LH</span>
+                    <div><p class="text-xs font-black">Legend Hydra</p><p class="text-[10px] text-zinc-500">Legendhydra786@gmail.com</p></div>
+                </button>
+                <button type="button" onclick="switchAuthTab('login')" class="w-full glass py-2.5 rounded-2xl text-xs font-bold cursor-pointer">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Account & Order History Modal -->
+    <div id="accountModal" class="fixed inset-0 z-[10060] hidden flex items-center justify-center p-4">
+        <div onclick="closeAccountModal()" class="absolute inset-0 bg-black/55 backdrop-blur-sm"></div>
+        <div class="glass-strong relative z-10 w-full max-w-lg rounded-3xl p-6 shadow-2xl max-h-[85vh] flex flex-col">
+            <div class="flex items-center justify-between pb-4 border-b border-zinc-300/60 dark:border-white/10">
+                <h3 class="text-lg font-black">My Account</h3>
+                <button type="button" onclick="closeAccountModal()" class="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer">✕</button>
+            </div>
+            <div class="glass rounded-2xl p-1 grid grid-cols-2 gap-1 my-4">
+                <button type="button" id="accTabProfile" onclick="switchAccountTab('profile')" class="py-2 rounded-xl text-xs font-bold bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 transition cursor-pointer">Profile &amp; Address</button>
+                <button type="button" id="accTabOrders" onclick="switchAccountTab('orders')" class="py-2 rounded-xl text-xs font-bold transition cursor-pointer">Order History</button>
+            </div>
+            <div class="flex-1 overflow-y-auto space-y-3">
+                <div id="accProfileView" class="space-y-3"></div>
+                <div id="accOrdersView" class="space-y-3 hidden"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Store Admin Panel Modal -->
+    <div id="adminModal" class="fixed inset-0 z-[9999] hidden flex items-center justify-center p-4">
+        <div onclick="closeAdminModal()" class="absolute inset-0 bg-black/55 backdrop-blur-sm"></div>
+        <div class="glass-strong relative z-10 w-full max-w-4xl rounded-3xl p-5 sm:p-6 shadow-2xl max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between pb-4 border-b border-zinc-300/60 dark:border-white/10">
+                <div>
+                    <p class="text-[10px] font-extrabold tracking-[0.2em] uppercase text-amber-600 dark:text-amber-400">Vastra Operations</p>
+                    <h3 class="text-lg font-black">Store Admin Panel</h3>
+                </div>
+                <button type="button" onclick="closeAdminModal()" class="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer">✕</button>
+            </div>
+
+            <div id="adminScroll" class="flex-1 min-h-0 overflow-y-auto pr-1">
+            <div class="grid grid-cols-3 lg:grid-cols-6 gap-2 my-3">
+                <button type="button" id="atabRevenue" onclick="switchAdminTab('revenue')" class="atab glass rounded-2xl p-2.5 text-center">
+                    <p id="adminRevenue" class="text-sm sm:text-base font-black text-emerald-600 dark:text-emerald-400">₹0</p>
+                    <p class="text-[9px] font-bold uppercase tracking-wider text-zinc-500">Revenue</p>
+                </button>
+                <button type="button" id="atabOrders" onclick="switchAdminTab('orders')" class="atab on glass rounded-2xl p-2.5 text-center">
+                    <p id="adminActiveOrders" class="text-sm sm:text-base font-black">0</p>
+                    <p class="text-[9px] font-bold uppercase tracking-wider text-zinc-500">Active Orders</p>
+                </button>
+                <button type="button" id="atabProducts" onclick="switchAdminTab('products')" class="atab glass rounded-2xl p-2.5 text-center">
+                    <!-- FIX 5: Updated static fallback to 19 -->
+                    <p id="adminProductCount" class="text-sm sm:text-base font-black text-amber-600 dark:text-amber-400">19</p>
+                    <p class="text-[9px] font-bold uppercase tracking-wider text-zinc-500">Live Products</p>
+                </button>
+                <button type="button" id="atabInventory" onclick="switchAdminTab('inventory')" class="atab glass rounded-2xl p-2.5 text-center">
+                    <p id="adminInvTotalUnits" class="text-sm sm:text-base font-black text-sky-600 dark:text-sky-400">0</p>
+                    <p class="text-[9px] font-bold uppercase tracking-wider text-zinc-500">Inventory</p>
+                    <p id="adminInvLowBadge" class="text-[8px] font-extrabold text-rose-500 mt-0.5">0 low</p>
+                </button>
+                <button type="button" id="atabColors" onclick="switchAdminTab('colors')" class="atab glass rounded-2xl p-2.5 text-center">
+                    <p id="adminColorCount" class="text-sm sm:text-base font-black text-fuchsia-600 dark:text-fuchsia-400">6</p>
+                    <p class="text-[9px] font-bold uppercase tracking-wider text-zinc-500">Colors</p>
+                    <p class="text-[8px] font-bold text-zinc-400 mt-0.5">Swatches</p>
+                </button>
+                <button type="button" id="atabFeedback" onclick="switchAdminTab('feedback')" class="atab glass rounded-2xl p-2.5 text-center">
+                    <p id="adminFeedbackUnreadCount" class="text-sm sm:text-base font-black text-rose-500">0</p>
+                    <p class="text-[9px] font-bold uppercase tracking-wider text-zinc-500">Feedbacks</p>
+                </button>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 mb-3">
+                <button type="button" onclick="exportCSV('orders')" class="abtn">CSV Orders</button>
+                <button type="button" onclick="exportCSV('feedback')" class="abtn">CSV Feedback</button>
+                <button type="button" onclick="exportCSV('inventory')" class="abtn">CSV Stock</button>
+            </div>
+
+            <div class="space-y-4">
+                <div id="adminSecRevenue" class="hidden space-y-2.5">
+                    <h4 class="text-xs font-black uppercase tracking-wider">Revenue Breakdown</h4>
+                    <div id="adminRevenueList" class="space-y-2.5"></div>
+                </div>
+
+                <div id="adminSecOrders" class="space-y-2.5">
+                    <h4 class="text-xs font-black uppercase tracking-wider">Manage Customer Orders</h4>
+                    <div id="adminOrdersList" class="space-y-2.5"></div>
+                </div>
+
+                <div id="adminSecProducts" class="hidden space-y-4">
+                    <div>
+                        <h4 class="text-xs font-black uppercase tracking-wider mb-2.5">Live Products &amp; Quick Add</h4>
+                        <button type="button" onclick="document.getElementById('admAddBox').scrollIntoView({behavior:'smooth'})" class="w-full mb-2.5 bg-amber-500 text-zinc-950 text-xs font-bold py-2.5 rounded-xl cursor-pointer">+ Add New Product</button>
+                        <div id="adminProductsList" class="grid grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+                    </div>
+                    <div id="admAddBox" class="border-t border-zinc-300/60 dark:border-white/10 pt-4">
+                        <h4 class="text-xs font-black uppercase tracking-wider mb-2.5">Quick Add New Product</h4>
+                        <form onsubmit="adminAddProduct(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <input id="admProdName" type="text" required placeholder="Product Name" class="glass px-3 py-2 rounded-xl text-xs focus:outline-none">
+                            <select id="admProdCat" class="glass px-3 py-2 rounded-xl text-xs font-semibold focus:outline-none">
+                                <option value="Men">Men</option>
+                                <option value="Women">Women</option>
+                                <option value="Kids">Kids</option>
+                                <option value="Footwear">Footwear</option>
+                                <option value="Custom Shoes">Custom Shoes</option>
+                                <option value="Zodiac Signs">Zodiac Signs</option>
+                            </select>
+                            <input id="admProdPrice" type="number" required min="99" placeholder="Price (₹)" class="glass px-3 py-2 rounded-xl text-xs focus:outline-none">
+                            <input id="admProdBadge" type="text" placeholder="Badge (e.g. New Drop)" class="glass px-3 py-2 rounded-xl text-xs focus:outline-none">
+                            <label class="sm:col-span-2 glass rounded-2xl p-3 flex flex-col gap-2 cursor-pointer border-2 border-dashed border-amber-500/40">
+                                <span class="text-xs font-bold">Upload product images (min 2, max 5)<span class="block text-[10px] font-normal text-zinc-500">JPG, PNG or WEBP. Pehli image cover banegi.</span></span>
+                                <div id="admImgPreview" class="flex flex-wrap gap-2"></div>
+                                <input id="admProdImg" type="file" multiple accept="image/jpeg,image/png,image/webp" onchange="adminPickImage(this)" class="sr-only">
+                            </label>
+                            <input id="admProdVideo" type="text" placeholder="Video link (optional): YouTube ya assets/shoes/video.mp4" class="sm:col-span-2 glass px-3 py-2 rounded-xl text-xs focus:outline-none">
+                            <div class="sm:col-span-2 glass rounded-2xl p-3 space-y-2">
+                                <p class="text-xs font-bold">Colours</p>
+                                <div id="admColorChips" class="flex flex-wrap gap-2"></div>
+                                <div class="flex items-center gap-2"><input id="admColorInput" type="color" value="#2563eb" aria-label="Custom colour" class="w-10 h-8 rounded cursor-pointer"><button type="button" onclick="adminToggleColor($('admColorInput').value, true)" class="glass px-3 py-1.5 rounded-lg text-[10px] font-bold cursor-pointer">Add custom colour</button></div>
+                            </div>
+                            <button type="submit" class="sm:col-span-2 bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 font-bold text-xs uppercase tracking-wider py-2.5 rounded-xl cursor-pointer">+ Add to Storefront Catalog</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="adminSecInventory" class="hidden space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="text-xs font-black uppercase tracking-wider">Inventory Management</h4>
+                        <button type="button" onclick="restockAllLow()" class="abtn" style="background:#059669">Restock All Low (+5)</button>
+                    </div>
+                    <div id="adminInvKPIs" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+                    <div id="adminInvList" class="grid grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+                </div>
+
+                <div id="adminSecColors" class="hidden space-y-4">
+                    <div class="glass rounded-2xl p-4 space-y-3">
+                        <h4 class="text-xs font-black uppercase tracking-wider">Global &amp; Custom Studio Fabric Colors</h4>
+                        <form onsubmit="adminAddCustomColor(event)" class="flex flex-wrap items-center gap-2">
+                            <input id="admColorPicker" type="color" value="#0ea5e9" oninput="$('admColorHex').value = this.value" class="w-10 h-9 rounded-xl border-0 bg-transparent cursor-pointer shrink-0">
+                            <input id="admColorHex" type="text" required value="#0ea5e9" pattern="^#[0-9A-Fa-f]{6}$" oninput="if(/^#[0-9A-Fa-f]{6}$/.test(this.value)) $('admColorPicker').value = this.value" placeholder="#0ea5e9" class="glass px-3 py-2 rounded-xl text-xs font-mono w-24 focus:outline-none">
+                            <input id="admColorName" type="text" required placeholder="Color Name (e.g. Sky Blue)" class="flex-1 min-w-[140px] glass px-3 py-2 rounded-xl text-xs focus:outline-none">
+                            <button type="submit" class="bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-[10px] font-bold uppercase tracking-wider px-4 py-2.5 rounded-xl cursor-pointer">+ Add Color</button>
+                        </form>
+                        <div id="adminCustomColorsGrid" class="flex flex-wrap gap-2 pt-1"></div>
+                    </div>
+
+                    <div class="glass rounded-2xl p-4 space-y-3">
+                        <h4 class="text-xs font-black uppercase tracking-wider">Product Color Variants Manager</h4>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="admColorProdSelect" onchange="renderAdminProductColors()" class="flex-1 min-w-[200px] glass px-3 py-2 rounded-xl text-xs font-semibold focus:outline-none cursor-pointer"></select>
+                            <input id="admProdColorPicker" type="color" value="#f59e0b" class="w-10 h-9 rounded-xl border-0 bg-transparent cursor-pointer shrink-0">
+                            <button type="button" onclick="adminAddProductColor($('admProdColorPicker').value)" class="bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-[10px] font-bold uppercase tracking-wider px-3.5 py-2.5 rounded-xl cursor-pointer">+ Add Variant</button>
+                        </div>
+                        <div id="adminProductColorsList" class="flex flex-wrap gap-2 pt-1"></div>
+                    </div>
+                </div>
+
+                <div id="adminSecFeedback" class="hidden space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-black uppercase tracking-wider">Customer Feedback &amp; Notifications</h4>
+                        <span id="adminFeedbackHeaderBadge" class="hidden text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-500">0 New</span>
+                    </div>
+                    <div id="adminFeedbackList" class="space-y-3"></div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Banner -->
+    <div id="toastBanner" class="fixed top-24 left-1/2 -translate-x-1/2 z-[10090] glass-strong px-5 py-2.5 rounded-full shadow-xl text-xs font-bold opacity-0 pointer-events-none transition-all duration-300"></div>
+
+    <!-- ================= MAIN APPLICATION JAVASCRIPT ================= -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // VASTRA Supabase browser client. Publishable keys are intended for browser use;
+        // never put a Supabase secret/service_role key in this file.
+        const VASTRA_SUPABASE_URL = 'https://ejmngpvmefvccclmodma.supabase.co';
+        const VASTRA_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ASLFPLLU1Cxuz4nIZNIyAQ_9JHu5Glq';
+        const vastraSupabaseClient = window.supabase?.createClient
+            ? window.supabase.createClient(VASTRA_SUPABASE_URL, VASTRA_SUPABASE_PUBLISHABLE_KEY, {
+                auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
+              })
+            : null;
+
+        function vastraAuthError(message) {
+            const target = $('loginError') && !$('loginForm')?.classList.contains('hidden')
+                ? $('loginError') : $('signupError');
+            if (target) { target.textContent = message; target.classList.remove('hidden'); }
+            else showToast(message);
+        }
+        function vastraSetSignedInUser(user) {
+            if (!user) {
+                currentUser = null;
+                lsSet('vastra_user', null);
+            } else {
+                const name = user.user_metadata?.full_name || user.user_metadata?.name || user.email || user.phone || 'Vastra Customer';
+                const contact = user.email || user.phone || '';
+                currentUser = { id: user.id, name, contact, email: user.email || '', provider: 'supabase' };
+                lsSet('vastra_user', currentUser);
+            }
+            updateAuthUI();
+        }
+        // FIX 4: Combined both onAuthStateChange listeners into one clean listener
+        async function initializeSupabaseAuth() {
+            if (!vastraSupabaseClient) {
+                showToast('Supabase library could not load. Check your internet connection.');
+                return;
+            }
+            const { data, error } = await vastraSupabaseClient.auth.getSession();
+            if (error) console.error('Supabase session error:', error.message);
+            vastraSetSignedInUser(data?.session?.user || null);
+            vastraSupabaseClient.auth.onAuthStateChange((event, session) => {
+                vastraSetSignedInUser(session?.user || null);
+                if (event === 'PASSWORD_RECOVERY') {
+                    window.vastraPasswordRecoveryMode = true;
+                    $('fpNewPasswordWrap')?.classList.remove('hidden');
+                    const resetButton = $('forgotPasswordForm')?.querySelector('button[type="submit"]');
+                    if (resetButton) resetButton.textContent = 'Update Password';
+                    switchAuthTab('forgot');
+                    setOverlayVisible('authModal', true);
+                    showToast('Enter your new password.');
+                }
+            });
+        }
+        function handleImgError(imgEl, label) {
+            if (!imgEl) return;
+            imgEl.onerror = null;
+            imgEl.src = 'https://placehold.co/600x750/18181b/f4f4f5?text=' + encodeURIComponent(label || 'VASTRA');
+        }
+
+        const $ = id => document.getElementById(id);
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+        const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+        const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+        const setOverlayVisible = (id, show) => {
+            const el = $(id);
+            if (!el) return;
+            el.classList.toggle('hidden', !show);
+            if (id === 'accountDropdown') return;
+            el.style.display = show ? (id === 'mobileMenu' || id === 'cartDrawer' || id === 'wishlistDrawer' ? 'block' : 'flex') : '';
+        };
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = $('toastBanner');
+            if (!el) return;
+            el.textContent = String(msg || '');
+            el.classList.remove('opacity-0', 'pointer-events-none');
+            el.classList.add('opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.remove('opacity-100');
+                el.classList.add('opacity-0', 'pointer-events-none');
+            }, 2400);
+        }
+
+        const ZODIAC_BASE = 'assets/zodiac/';
+
+        const defaultProducts = [
+            { id: 1, name: 'Heavyweight Oversized Tee', category: 'Men', tier: 'Entry', price: 699, mrp: 999, stock: '240 GSM', colors: ['#18181b', '#f4f4f5', '#78716c'], img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80', rating: '4.9' },
+            { id: 2, name: 'Utility Cargo Joggers', category: 'Men', tier: 'Mid', price: 1299, mrp: 1799, stock: 'Bestseller', colors: ['#3f3f46', '#18181b', '#57534e'], img: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80', rating: '4.8' },
+            { id: 3, name: 'Varsity Bomber Jacket', category: 'Men', tier: 'Premium', price: 2499, mrp: 3499, stock: 'Limited', colors: ['#18181b', '#991b1b'], img: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80', rating: '4.9' },
+            { id: 4, name: 'Boxy Fleece Hoodie', category: 'Men', tier: 'Mid', price: 1499, mrp: 2099, stock: 'Low Stock', colors: ['#27272a', '#d97706'], img: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80', rating: '4.7' },
+            { id: 5, name: 'Monochrome Co-ord Set', category: 'Women', tier: 'Mid', price: 1699, mrp: 2299, stock: 'Trending', colors: ['#18181b', '#f4f4f5'], img: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80', rating: '4.9' },
+            { id: 6, name: 'Sculpted Ribbed Crop Top', category: 'Women', tier: 'Entry', price: 799, mrp: 1199, stock: 'New Drop', colors: ['#e11d48', '#18181b'], img: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=600&q=80', rating: '4.8' },
+            { id: 7, name: 'Relaxed Wide Denim', category: 'Women', tier: 'Mid', price: 1599, mrp: 2199, stock: 'In Stock', colors: ['#1e3a8a', '#52525b'], img: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=80', rating: '4.7' },
+            { id: 8, name: 'Atelier Satin Trench', category: 'Women', tier: 'Premium', price: 2799, mrp: 3899, stock: 'Signature', colors: ['#78350f', '#18181b'], img: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=600&q=80', rating: '5.0' },
+            { id: 9, name: 'Junior Graphic Tee', category: 'Kids', tier: 'Entry', price: 599, mrp: 899, stock: 'Soft Cotton', colors: ['#f59e0b', '#0ea5e9'], img: 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=80', rating: '4.8' },
+            { id: 10, name: 'Mini Tracksuit Set', category: 'Kids', tier: 'Mid', price: 1199, mrp: 1599, stock: 'In Stock', colors: ['#10b981', '#18181b'], img: 'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=600&q=80', rating: '4.9' },
+            { id: 11, name: 'Kids Denim Dungaree', category: 'Kids', tier: 'Mid', price: 1299, mrp: 1799, stock: 'Low Stock', colors: ['#2563eb', '#f4f4f5'], img: 'https://images.unsplash.com/photo-1519457431-44ccd64a579b?auto=format&fit=crop&w=600&q=80', rating: '4.7' },
+            { id: 12, name: 'M.A.R.K Apex Runner', category: 'Footwear', tier: 'Mid', price: 1999, mrp: 2699, stock: 'Bestseller', colors: ['#dc2626', '#18181b'], img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80', rating: '4.9' },
+            { id: 13, name: 'M.A.R.K Court Low', category: 'Footwear', tier: 'Mid', price: 1799, mrp: 2399, stock: 'In Stock', colors: ['#f4f4f5', '#18181b'], img: 'https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=600&q=80', rating: '4.8' },
+            { id: 14, name: 'M.A.R.K Phantom High', category: 'Footwear', tier: 'Premium', price: 2599, mrp: 3499, stock: 'Limited', colors: ['#18181b', '#d97706'], img: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80', rating: '5.0' },
+            { id: 15, name: 'M.A.R.K Cloud Slide', category: 'Footwear', tier: 'Entry', price: 899, mrp: 1299, stock: 'New Drop', colors: ['#0ea5e9', '#18181b'], img: 'https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=600&q=80', rating: '4.7' },
+            { id: 101, name: 'Sample Custom Sneaker', category: 'Custom Shoes', tier: 'Premium', price: 2999, mrp: 3999, stock: 'Sample', colors: ['#f4f4f5', '#18181b'], img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80', images: ['https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80'], video: '', rating: '4.9' },
+            { id: 16, name: 'Plain Zodiac Essential T-Shirt', category: 'Zodiac Signs', tier: 'Entry', price: 799, mrp: 1199, stock: 'Plain 240 GSM', colors: ['#18181b', '#f4f4f5', '#1e3a8a', '#3f6212', '#7f1d1d'], img: ZODIAC_BASE + 'Front.png', rating: '4.9' },
+            { id: 17, name: 'Plain Zodiac Classic Shirt', category: 'Zodiac Signs', tier: 'Mid', price: 1399, mrp: 1899, stock: 'Plain Oxford', colors: ['#f4f4f5', '#1e3a8a', '#18181b', '#d6c7b2', '#52525b'], img: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80', rating: '4.8' },
+            { id: 18, name: 'Plain Zodiac Fleece Hoodie', category: 'Zodiac Signs', tier: 'Mid', price: 1699, mrp: 2299, stock: 'Plain 420 GSM', colors: ['#18181b', '#f4f4f5', '#3f6212', '#7f1d1d', '#d97706'], img: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80', rating: '4.9' }
+        ];
+
+        // FIX 1: Removed the zero-width space (\u200B) override on ZODIAC_SIGNS backImg paths
+        const ZODIAC_SIGNS = [
+            { name: 'Aries',       symbol: '♈', dates: 'Mar 21 – Apr 19', element: 'Fire',  frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/aries-back.png' },
+            { name: 'Taurus',      symbol: '♉', dates: 'Apr 20 – May 20', element: 'Earth', frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/taurus-back.png' },
+            { name: 'Gemini',      symbol: '♊', dates: 'May 21 – Jun 20', element: 'Air',   frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/gemini-back.png' },
+            { name: 'Cancer',      symbol: '♋', dates: 'Jun 21 – Jul 22', element: 'Water', frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/cancer-back.png' },
+            { name: 'Leo',         symbol: '♌', dates: 'Jul 23 – Aug 22', element: 'Fire',  frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/leo-back.png' },
+            { name: 'Virgo',       symbol: '♍', dates: 'Aug 23 – Sep 22', element: 'Earth', frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/virgo-back.png' },
+            { name: 'Libra',       symbol: '♎', dates: 'Sep 23 – Oct 22', element: 'Air',   frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/libra-back.png' },
+            { name: 'Scorpio',     symbol: '♏', dates: 'Oct 23 – Nov 21', element: 'Water', frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/scorpio-back.png' },
+            { name: 'Sagittarius', symbol: '♐', dates: 'Nov 22 – Dec 21', element: 'Fire',  frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/sagittarius-back.png' },
+            { name: 'Capricorn',   symbol: '♑', dates: 'Dec 22 – Jan 19', element: 'Earth', frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/capricorn-back.png' },
+            { name: 'Aquarius',    symbol: '♒', dates: 'Jan 20 – Feb 18', element: 'Air',   frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/aquarius-back.png' },
+            { name: 'Pisces',      symbol: '♓', dates: 'Feb 19 – Mar 20', element: 'Water', frontImg: 'assets/zodiac/Front.png', backImg: 'assets/zodiac/pisces-back.png' }
+        ];
+
+        const ZODIAC_PLAIN_COLORS = [
+            { name: 'Black', hex: '#18181b' },
+            { name: 'Off White', hex: '#f4f4f5' },
+            { name: 'Navy', hex: '#1e3a8a' },
+            { name: 'Olive', hex: '#3f6212' },
+            { name: 'Maroon', hex: '#7f1d1d' },
+            { name: 'Beige', hex: '#d6c7b2' },
+            { name: 'Grey', hex: '#71717a' },
+            { name: 'Mustard', hex: '#d97706' },
+            { name: 'Royal Blue', hex: '#2563eb' },
+            { name: 'Forest Green', hex: '#14532d' }
+        ];
+
+        const defaultColors = [
+            { name: 'Jet Black', hex: '#18181b' },
+            { name: 'Off White', hex: '#f4f4f5' },
+            { name: 'Amber Gold', hex: '#d97706' },
+            { name: 'Crimson', hex: '#e11d48' },
+            { name: 'Ocean Blue', hex: '#0284c7' },
+            { name: 'Sage Green', hex: '#059669' }
+        ];
+
+        const sampleOrders = [
+            { id: '615335', userContact: 'Legendhydra786@gmail.com', date: '21/12/2026', itemsCount: 1, total: 1047, method: 'COD', statusIndex: 3, accepted: true, cancelled: false, exchangeRequested: false, limitRestored: true, items: [{ name: 'Heavyweight Oversized Tee', qty: 1, size: 'L', color: '#18181b' }] },
+            { id: '597606', userContact: 'aarav.sharma@gmail.com', date: '20/12/2026', itemsCount: 3, total: 3897, method: 'UPI', statusIndex: 3, accepted: true, cancelled: false, exchangeRequested: true, items: [{ name: 'Varsity Bomber Jacket', qty: 1, size: 'M', color: '#18181b' }] },
+            { id: '804112', userContact: 'Legendhydra786@gmail.com', date: '22/12/2026', itemsCount: 1, total: 1348, method: 'COD', statusIndex: 1, accepted: false, cancelled: false, exchangeRequested: false, items: [{ name: 'Utility Cargo Joggers', qty: 1, size: 'L', color: '#3f3f46' }] }
+        ];
+
+        const sampleFeedbacks = [
+            { id: 101, name: 'Aarav Sharma', contact: 'aarav.sharma@gmail.com', topic: 'Product Quality', rating: 5, message: '240 GSM tee fabric feels super premium.', date: '20/12/2026', reply: '' },
+            { id: 102, name: 'Diya Verma', contact: 'diya@example.com', topic: 'Delivery', rating: 4, message: 'Fast delivery in Delhi NCR.', date: '21/12/2026', reply: '' }
+        ];
+
+        let products = lsGet('vastra_products', defaultProducts);
+        defaultProducts.forEach(dp => {
+            const existing = products.find(p => p.id === dp.id);
+            if (!existing) products.push(dp);
+            else if (dp.id === 16 && (!existing.img || existing.img === '35337.png')) existing.img = dp.img;
+        });
+        let customColors = lsGet('vastra_colors', defaultColors);
+        let activeCategory = 'All';
+        let activeTier = 'All';
+        let cart = lsGet('vastra_cart', []);
+        let wishlist = lsGet('vastra_wishlist', []);
+        let recentlyViewed = lsGet('vastra_recent', []);
+        let promoApplied = false;
+        let bundleDiscount = 0;
+        let currentUser = lsGet('vastra_user', null);
+        let usersDB = lsGet('vastra_users', []);
+        let ordersDB = lsGet('vastra_orders', sampleOrders);
+        let feedbacksDB = lsGet('vastra_feedbacks', sampleFeedbacks);
+        let savedAddress = lsGet('vastra_address', '');
+        let inv = lsGet('vastra_inv', {});
+        let selectedFeedbackRating = 0;
+        let codLimitsDB = lsGet('vastra_cod_limits', {});
+        let codAdvancePct = 28;
+        let activeAdminTab = 'orders';
+        let revFilter = 'all';
+        let orderFilter = 'all';
+        let prodFilter = 'all';
+        let invFilter = 'all';
+        let fbFilter = 'all';
+        const CUSTOM_FEE = 299;
+        const customizableClothIds = [1, 2, 3, 4, 5, 7, 8, 9, 10];
+        let customState = { baseId: 1, color: '#18181b', size: 'L', designDataUrl: '', designName: '', offsetX: 0, offsetY: 0, flipped: false };
+        let zodiacState = { signIndex: 0, garmentId: 16, colorHex: '#f4f4f5', size: 'L', recipient: 'For Me', side: 'front' };
+        let picked = {};
+
+        const normalizeContactKey = (c) => String(c || '').trim().toLowerCase() || 'guest';
+        function getCodLimitRecord(contact) {
+            const key = normalizeContactKey(contact);
+            if (!codLimitsDB[key]) codLimitsDB[key] = { remainingCancels: 3, maxLimit: 3 };
+            return codLimitsDB[key];
+        }
+        function saveCodLimits() { lsSet('vastra_cod_limits', codLimitsDB); }
+        function applyCodCancelPenalty(order) {
+            if (!order || order.method !== 'COD' || order.codQuotaDeducted) return;
+            const rec = getCodLimitRecord(order.userContact);
+            rec.remainingCancels = Math.max(0, (rec.remainingCancels ?? 3) - 1);
+            order.codQuotaDeducted = true;
+            saveCodLimits();
+            showToast(`COD cancelled. Remaining COD cancel limit: ${rec.remainingCancels}/${rec.maxLimit ?? 3}`);
+        }
+        function awardCodDeliveryQuota(order) {
+            if (!order || order.method !== 'COD' || order.cancelled || order.limitRestored || order.codQuotaAwarded) return;
+            const rec = getCodLimitRecord(order.userContact);
+            const maxL = rec.maxLimit ?? 3;
+            const before = rec.remainingCancels ?? maxL;
+            rec.remainingCancels = Math.min(maxL, before + 1);
+            order.limitRestored = true;
+            order.codQuotaAwarded = true;
+            saveCodLimits();
+            if (rec.remainingCancels > before) showToast(`Order delivered! COD cancel limit restored (+1, now ${rec.remainingCancels}/${maxL})`);
+        }
+        function setCodAdvancePct(pct) {
+            codAdvancePct = pct === 25 || pct === 30 ? pct : 28;
+            document.querySelectorAll('.cod-pct-btn').forEach(b => {
+                const on = Number(b.dataset.codPct) === codAdvancePct;
+                b.className = on
+                    ? 'cod-pct-btn px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 cursor-pointer'
+                    : 'cod-pct-btn px-2 py-0.5 rounded-lg text-[10px] font-extrabold glass cursor-pointer';
+            });
+            updateCheckoutTotal();
+        }
+        function closePolicyModal() { setOverlayVisible('policyModal', false); }
+        function openPolicyModal(type) {
+            const titleEl = $('policyTitle'), bodyEl = $('policyBody');
+            if (!titleEl || !bodyEl) return;
+            if (type === 'privacy') {
+                titleEl.textContent = 'Privacy Policy';
+                bodyEl.innerHTML = '<p>Vastra | M.A.R.K Fashion stores your profile, wishlist, bag, and order history locally in your browser for this storefront preview.</p>';
+            } else if (type === 'terms') {
+                titleEl.textContent = 'Terms & Conditions';
+                bodyEl.innerHTML = '<p>COD orders include a 3-cancellation limit; once exhausted, a 25%–30% advance deposit applies on future COD bookings.</p>';
+            } else {
+                titleEl.textContent = 'Shipping & Refund Policy';
+                bodyEl.innerHTML = '<p>Free shipping on orders above ₹999. 7-day easy size exchanges are available on unworn items with original tags.</p>';
+            }
+            setOverlayVisible('policyModal', true);
+        }
+        function copyPromoCode() {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = 'MARK10';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            } catch (e) {}
+            showToast('Promo code MARK10 copied!');
+        }
+        function syncThemeIcons() {
+            const isDark = document.documentElement.classList.contains('dark') || document.body.classList.contains('dark');
+            $('iconMoon')?.classList.toggle('hidden', isDark);
+            $('iconSun')?.classList.toggle('hidden', !isDark);
+        }
+        function applyThemeState(isDark, persist = true) {
+            const next = Boolean(isDark);
+            document.documentElement.classList.toggle('dark', next);
+            document.body?.classList.toggle('dark', next);
+            if (persist) { lsSet('vastra_theme', next ? 'dark' : 'light'); lsSet('vastra_dark', next); }
+            syncThemeIcons();
+        }
+        let lastThemeToggleAt = 0;
+        function toggleDarkMode() {
+            const now = Date.now();
+            if (now - lastThemeToggleAt < 120) return;
+            lastThemeToggleAt = now;
+            const nextDark = !(document.documentElement.classList.contains('dark') || document.body.classList.contains('dark'));
+            applyThemeState(nextDark, true);
+            renderProducts();
+            initZodiacSection();
+            initCustomStudio();
+            showToast(nextDark ? 'Dark mode enabled' : 'Light mode enabled');
+        }
+        function toggleMobileMenu(show) {
+            const isOpen = Boolean(show);
+            setOverlayVisible('mobileMenu', isOpen);
+            const menu = $('mobileMenu');
+            if (!menu) return;
+            menu.classList.toggle('is-open', isOpen);
+            menu.style.display = isOpen ? 'block' : 'none';
+            const aside = menu.querySelector('aside');
+            if (aside) { aside.style.transform = isOpen ? 'translateX(0)' : 'translateX(-100%)'; aside.style.opacity = '1'; }
+        }
+        function toggleSearchOverlay(show) {
+            setOverlayVisible('searchOverlay', Boolean(show));
+            if (show) setTimeout(() => $('searchInput')?.focus(), 40);
+        }
+        function toggleWishlistDrawer(show) { updateWishlistUI(); setOverlayVisible('wishlistDrawer', Boolean(show)); }
+        function toggleCartDrawer(show) { updateCartUI(); setOverlayVisible('cartDrawer', Boolean(show)); }
+
+        function handleUserBtnClick(e) {
+            e?.stopPropagation();
+            if (!currentUser) { openAuthModal('login'); return; }
+            const dd = $('accountDropdown');
+            if (!dd) return;
+            const willShow = dd.classList.contains('hidden');
+            dd.classList.toggle('hidden', !willShow);
+            if (willShow) updateAuthUI();
+        }
+        function closeAccountDropdown() { $('accountDropdown')?.classList.add('hidden'); }
+        function openAuthModal(tab = 'login') { closeAccountDropdown(); switchAuthTab(tab); setOverlayVisible('authModal', true); }
+        function closeAuthModal() { setOverlayVisible('authModal', false); }
+        function switchAuthTab(tab) {
+            const isLogin = tab === 'login', isSignup = tab === 'signup', isForgot = tab === 'forgot', isGoogle = tab === 'google';
+            $('authTabsWrap')?.classList.toggle('hidden', isForgot || isGoogle);
+            $('loginForm')?.classList.toggle('hidden', !isLogin);
+            $('signupForm')?.classList.toggle('hidden', !isSignup);
+            $('forgotPasswordForm')?.classList.toggle('hidden', !isForgot);
+            $('googleDemoPicker')?.classList.toggle('hidden', !isGoogle);
+            $('tabLogin')?.classList.toggle('bg-zinc-950', isLogin);
+            $('tabLogin')?.classList.toggle('text-white', isLogin);
+            $('tabSignup')?.classList.toggle('bg-zinc-950', isSignup);
+            $('tabSignup')?.classList.toggle('text-white', isSignup);
+            if ($('authModalTitle')) $('authModalTitle').textContent = isSignup ? 'Create Account' : isForgot ? 'Reset Password' : isGoogle ? 'Google Account' : 'Welcome Back';
+        }
+        function togglePasswordVisibility(id, btn) {
+            const inp = $(id);
+            if (!inp) return;
+            const next = inp.type === 'password' ? 'text' : 'password';
+            inp.type = next;
+            if (btn) btn.textContent = next === 'text' ? '🙈' : '👁';
+        }
+        // FIX 3: Kept a single clean openGooglePicker() declaration (removed duplicate)
+        function openGooglePicker() {
+            showToast('Google sign-in will be added after Google provider setup. Please use email and password.');
+        }
+        function loginWithGoogleAccount() {
+            showToast('Google sign-in is not configured yet. Please use email and password.');
+        }
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = ($('loginContact')?.value || '').trim().toLowerCase();
+            const password = $('loginPassword')?.value || '';
+            $('loginError')?.classList.add('hidden');
+            if (!vastraSupabaseClient) return vastraAuthError('Supabase is not available. Refresh and try again.');
+            if (!email.includes('@')) return vastraAuthError('Please enter your email address. Phone login is not enabled yet.');
+            const { data, error } = await vastraSupabaseClient.auth.signInWithPassword({ email, password });
+            if (error) return vastraAuthError(error.message);
+            vastraSetSignedInUser(data.user);
+            closeAuthModal();
+            showToast(`Welcome back, ${data.user.user_metadata?.full_name || data.user.email}!`);
+        }
+        async function handleSignup(e) {
+            e.preventDefault();
+            const name = ($('signupName')?.value || '').trim();
+            const email = ($('signupContact')?.value || '').trim().toLowerCase();
+            const password = $('signupPassword')?.value || '';
+            $('signupError')?.classList.add('hidden');
+            if (!name || !email || password.length < 6) return;
+            if (!email.includes('@')) return vastraAuthError('Please enter a valid email address. Phone signup is not enabled yet.');
+            if (!vastraSupabaseClient) return vastraAuthError('Supabase is not available. Refresh and try again.');
+            const { data, error } = await vastraSupabaseClient.auth.signUp({
+                email, password, options: { data: { full_name: name } }
+            });
+            if (error) return vastraAuthError(error.message);
+            if (data.session && data.user) {
+                vastraSetSignedInUser(data.user);
+                closeAuthModal();
+                showToast(`Account created for ${name}`);
+            } else {
+                showToast('Account created. Please verify your email, then log in.');
+                switchAuthTab('login');
+            }
+        }
+        window.vastraPasswordRecoveryMode = false;
+        async function handleForgotPassword(e) {
+            e.preventDefault();
+            const email = ($('fpContact')?.value || '').trim().toLowerCase();
+            const err = $('fpError');
+            if (err) err.classList.add('hidden');
+            if (!vastraSupabaseClient) return showToast('Supabase is not available. Refresh and try again.');
+            if (window.vastraPasswordRecoveryMode) {
+                const password = $('fpNewPassword')?.value || '';
+                if (password.length < 6) {
+                    if (err) { err.textContent = 'Password must be at least 6 characters.'; err.classList.remove('hidden'); }
+                    return;
+                }
+                const { error } = await vastraSupabaseClient.auth.updateUser({ password });
+                if (error) {
+                    if (err) { err.textContent = error.message; err.classList.remove('hidden'); }
+                    return;
+                }
+                window.vastraPasswordRecoveryMode = false;
+                $('fpNewPasswordWrap')?.classList.add('hidden');
+                showToast('Password updated. Please log in.');
+                switchAuthTab('login');
+                return;
+            }
+            if (!email.includes('@')) {
+                if (err) { err.textContent = 'Please enter your registered email address.'; err.classList.remove('hidden'); }
+                return;
+            }
+            const { error } = await vastraSupabaseClient.auth.resetPasswordForEmail(email, {
+                redirectTo: window.location.origin + window.location.pathname
+            });
+            if (error) {
+                if (err) { err.textContent = error.message; err.classList.remove('hidden'); }
+                return;
+            }
+            showToast('Password reset link sent. Check your email.');
+            switchAuthTab('login');
+        }
+        async function logoutUser() {
+            if (vastraSupabaseClient) {
+                const { error } = await vastraSupabaseClient.auth.signOut();
+                if (error) return showToast(error.message);
+            }
+            vastraSetSignedInUser(null);
+            closeAccountDropdown(); closeAccountModal(); updateAuthUI();
+            showToast('Logged out');
+        }
+        function updateAuthUI() {
+            const loggedIn = Boolean(currentUser);
+            $('navUserIcon')?.classList.toggle('hidden', loggedIn);
+            const av = $('navUserAvatar');
+            if (av) { av.classList.toggle('hidden', !loggedIn); if (loggedIn) av.textContent = (currentUser.name || 'U').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase(); }
+            if (loggedIn) {
+                if ($('ddUserName')) $('ddUserName').textContent = currentUser.name;
+                if ($('ddUserContact')) $('ddUserContact').textContent = currentUser.contact;
+                const myOrders = ordersDB.filter(o => normalizeContactKey(o.userContact) === normalizeContactKey(currentUser.contact));
+                if ($('ddOrdersCount')) $('ddOrdersCount').textContent = myOrders.length;
+                if ($('ddWishlistCount')) $('ddWishlistCount').textContent = wishlist.length;
+            }
+            updateFeedbackNotificationBadges();
+        }
+        function saveAuthState() { lsSet('vastra_orders', ordersDB); lsSet('vastra_users', usersDB); lsSet('vastra_address', savedAddress); saveCodLimits(); }
+        function openAccountModal(tab = 'profile') { closeAccountDropdown(); if (!currentUser) { openAuthModal('login'); return; } switchAccountTab(tab); setOverlayVisible('accountModal', true); }
+        function closeAccountModal() { setOverlayVisible('accountModal', false); }
+        function switchAccountTab(tab) {
+            openOrderId = null;
+            const isOrders = tab === 'orders';
+            $('accTabProfile')?.classList.toggle('bg-zinc-950', !isOrders); $('accTabProfile')?.classList.toggle('text-white', !isOrders);
+            $('accTabOrders')?.classList.toggle('bg-zinc-950', isOrders); $('accTabOrders')?.classList.toggle('text-white', isOrders);
+            $('accProfileView')?.classList.toggle('hidden', isOrders); $('accOrdersView')?.classList.toggle('hidden', !isOrders);
+            ordersDB = lsGet('vastra_orders', ordersDB); renderAccountViews();
+        }
+        function getOrderStatusMeta(order) {
+            const steps = ['Placed', 'Packed', 'Shipped', 'Delivered'];
+            const idx = Math.max(0, Math.min(3, Number(order?.statusIndex ?? 1)));
+            if (order?.cancelled) return { label: order.cancelledBy ? `Cancelled by ${order.cancelledBy}` : 'Cancelled', idx, badgeCls: 'bg-rose-500/15 text-rose-600 dark:text-rose-400', steps };
+            if (idx === 3) return { label: 'Delivered', idx, badgeCls: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400', steps };
+            if (idx === 2) return { label: 'Shipped', idx, badgeCls: 'bg-sky-500/15 text-sky-600 dark:text-sky-400', steps };
+            if (idx === 1) return { label: order?.accepted ? 'Accepted • Packed' : 'Packed', idx, badgeCls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300', steps };
+            return { label: order?.accepted ? 'Accepted • Placed' : 'Placed', idx, badgeCls: 'bg-zinc-900/10 dark:bg-white/10 text-zinc-800 dark:text-zinc-200', steps };
+        }
+        function syncOpenAccountOrdersIfVisible() {
+            const modal = $('accountModal');
+            if (modal && !modal.classList.contains('hidden') && currentUser) { renderAccountViews(); updateAuthUI(); }
+        }
+        function findOrderProduct(it) {
+            const n = String(it.name || '').replace(/^Custom /, '');
+            return products.find(p => p.name === n);
+        }
+        function orderItemsHtml(o) {
+            if (!o.items?.length) return '<p class="text-[10px] text-zinc-500">Product details are not available.</p>';
+            return o.items.map(it => `<div class="flex items-center gap-3"><img src="${esc(it.img || findOrderProduct(it)?.img || '')}" onerror="handleImgError(this,'Product')" alt="${esc(it.name)}" class="w-14 h-16 rounded-xl object-cover shrink-0"><div class="min-w-0"><p class="text-[11px] font-bold">${esc(it.name)}</p><p class="text-[10px] text-zinc-600 dark:text-zinc-300">Qty: ${Number(it.qty) || 1} • Size: ${esc(it.size || 'L')}${it.zodiacSign ? ` • ♈ ${esc(it.zodiacSign)} (${esc(it.recipient || 'For Me')})` : ''}</p></div></div>`).join('');
+        }
+        function canExchange(o) {
+            if (o.cancelled || (o.statusIndex ?? 0) < 3 || o.exchangeRequested) return false;
+            return !o.deliveredAt || Date.now() - o.deliveredAt <= 7 * 86400000;
+        }
+        function exchangeHtml(o) {
+            if (o.exchangeRequested) {
+                const status = exchangeStatus(o), idx = EX_STEPS.indexOf(status);
+                if (status === 'Rejected') return '<p class="text-[11px] font-bold text-rose-500">Exchange request rejected.</p>';
+                return `<div class="rounded-2xl border-2 border-dashed border-amber-500/40 p-3 space-y-2"><p class="text-[11px] font-black">Exchange: ${idx < 0 ? 'Waiting for approval' : status}</p><div class="grid grid-cols-4 gap-1">${EX_STEPS.map((st, i) => `<div class="text-center"><span class="block h-1.5 rounded-full ${i <= idx ? 'bg-amber-500' : 'bg-zinc-400/30'}"></span><span class="block text-[9px] font-bold mt-1 ${i <= idx ? '' : 'text-zinc-400'}">${i <= idx ? '✓ ' : ''}${st}</span></div>`).join('')}</div></div>`;
+            }
+            const items = (o.items || []).map((it, i) => ({ it, i })).filter(x => !String(x.it.name).startsWith('Custom '));
+            if (!canExchange(o) || !items.length) return '';
+            const cls = 'w-full glass px-3 py-2 rounded-xl text-xs';
+            return `<button type="button" onclick="document.getElementById('exBox_${esc(o.id)}').classList.toggle('hidden')" class="w-full bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-xs font-bold py-2.5 rounded-xl cursor-pointer">Exchange</button><div id="exBox_${esc(o.id)}" class="hidden space-y-2"><select id="exItem_${esc(o.id)}" class="${cls}">${items.map(x => `<option value="${x.i}">${esc(x.it.name)} (Size ${esc(x.it.size || 'L')})</option>`).join('')}</select><select id="exSize_${esc(o.id)}" class="${cls}"><option value="">Choose new size</option>${(items.every(x => findOrderProduct(x.it)?.category === 'Footwear') ? ['UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'] : items.some(x => findOrderProduct(x.it)?.category === 'Footwear') ? ['S', 'M', 'L', 'XL', 'XXL', 'UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'] : ['S', 'M', 'L', 'XL', 'XXL']).map(z => `<option>${z}</option>`).join('')}</select><input id="exReason_${esc(o.id)}" type="text" maxlength="120" placeholder="Reason (optional)" class="${cls}"><button type="button" onclick="submitExchange('${esc(o.id)}')" class="w-full bg-amber-500 text-zinc-950 text-xs font-bold py-2.5 rounded-xl cursor-pointer">Submit Request</button></div>`;
+        }
+        function submitExchange(id) {
+            const o = ordersDB.find(x => String(x.id) === String(id));
+            if (!o || !canExchange(o)) return;
+            const it = o.items?.[Number($('exItem_' + id)?.value)], size = $('exSize_' + id)?.value;
+            if (!it || !size) return showToast('Choose an item and a new size');
+            if (size === (it.size || 'L')) return showToast('Choose a different size');
+            o.exchangeRequested = true;
+            o.exchange = { name: it.name, from: it.size || 'L', to: size, reason: ($('exReason_' + id)?.value || '').trim() };
+            saveAuthState(); renderAccountViews(); renderAdminPanel(); showToast('Exchange request submitted!');
+        }
+        let openOrderId = null;
+        function openOrderDetail(id) { openOrderId = id === null ? null : String(id); renderAccountViews(); const sc = $('accOrdersView')?.parentElement; if (sc) sc.scrollTop = 0; }
+        function copyOrderId(id) { navigator.clipboard?.writeText(id).then(() => showToast('Order ID copied!')).catch(() => showToast('Could not copy')); }
+        function rateOrder(r) { closeAccountModal(); setFeedbackRating(r); $('feedback')?.scrollIntoView({ behavior: 'smooth' }); }
+        function customerCancelHtml(o) {
+            if (o.cancelled || (o.statusIndex ?? 0) >= 3) return '';
+            if ((o.statusIndex ?? 0) >= 2) return '<p class="text-[11px] text-center text-zinc-500">Your order has shipped and can no longer be cancelled.</p>';
+            return `<button type="button" onclick="customerCancelOrder('${esc(o.id)}', this)" class="w-full bg-rose-600 text-white text-xs font-bold py-2.5 rounded-xl cursor-pointer">Cancel Order</button>`;
+        }
+        function customerCancelOrder(id, btn) {
+            const o = ordersDB.find(x => String(x.id) === String(id));
+            if (!o || !currentUser || normalizeContactKey(o.userContact) !== normalizeContactKey(currentUser.contact)) return;
+            if (o.cancelled || (o.statusIndex ?? 0) >= 2) return renderAccountViews();
+            if (btn.dataset.sure !== '1') { btn.dataset.sure = '1'; btn.textContent = 'Tap again to confirm cancellation'; return; }
+            o.cancelledBy = 'Customer'; o.cancelled = true; o.accepted = false; applyCodCancelPenalty(o); saveAuthState(); renderAccountViews(); renderAdminPanel(); showToast(`Order #${id} cancelled`);
+        }
+        function orderDetailHtml(o) {
+            const meta = getOrderStatusMeta(o), items = o.items || [], first = items[0];
+            const stitch = 'border-2 border-dashed border-amber-500/40 rounded-3xl';
+            const fold = (title, sub, body) => `<details class="glass rounded-2xl p-3.5"><summary class="cursor-pointer"><span class="text-sm font-black">${title}</span><span class="block text-[10px] text-zinc-500 mt-0.5">${sub}</span></summary><div class="pt-3 space-y-2">${body}</div></details>`;
+            const track = o.cancelled ? '<p class="text-center text-xs font-black text-rose-500">✕ ' + (o.cancelledBy === 'Customer' ? 'You cancelled this order' : o.cancelledBy === 'Admin' ? 'This order was cancelled by the store' : 'This order has been cancelled') + '</p>' : `<div class="grid grid-cols-4">${meta.steps.map((st, i) => `<div class="text-center"><div class="flex items-center"><span class="flex-1 border-t-2 border-dashed ${i === 0 ? 'border-transparent' : i <= meta.idx ? 'border-amber-500' : 'border-zinc-400/40'}"></span><span class="w-6 h-6 rotate-45 rounded-md flex items-center justify-center text-[10px] font-black ${i <= meta.idx ? 'bg-amber-500 text-zinc-950' : 'bg-zinc-400/30'}"><span class="-rotate-45">${i <= meta.idx ? '✓' : i + 1}</span></span><span class="flex-1 border-t-2 border-dashed ${i === 3 ? 'border-transparent' : i < meta.idx ? 'border-amber-500' : 'border-zinc-400/40'}"></span></div><p class="text-[9px] font-bold mt-2">${st}</p></div>`).join('')}</div>`;
+            return `<div class="flex items-center justify-between gap-2"><button type="button" onclick="openOrderDetail(null)" class="glass px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">← Orders</button><a href="https://wa.me/917827390048?text=${encodeURIComponent('I need help with Order #' + o.id)}" target="_blank" rel="noopener noreferrer" class="glass px-3 py-2 rounded-xl text-xs font-bold">Help</a></div>
+            <div class="${stitch} glass p-4 text-center space-y-3"><span class="block w-4 h-4 mx-auto rounded-full border-2 border-amber-500"></span>${first ? `<img src="${esc(first.img || findOrderProduct(first)?.img || '')}" onerror="handleImgError(this,'Product')" alt="${esc(first.name)}" class="w-32 h-40 mx-auto rounded-2xl object-cover -rotate-2 shadow-xl"><p class="text-sm font-black">${esc(first.name)}</p><p class="text-[11px] text-zinc-500">Size ${esc(first.size || 'L')} • Qty ${Number(first.qty) || 1}</p>` : '<p class="text-xs">Product details are not available.</p>'}<button type="button" onclick="copyOrderId('${esc(o.id)}')" class="font-mono text-[11px] font-bold tracking-[0.2em] border-y border-zinc-400/40 w-full py-2 cursor-pointer">ORDER #${esc(o.id)} ⧉</button></div>
+            <div class="glass rounded-2xl p-4">${track}</div>
+            ${exchangeHtml(o)}
+            ${customerCancelHtml(o)}
+            ${o.exchange ? `<div class="glass rounded-2xl p-3.5"><p class="text-sm font-black">Recent request</p><p class="text-[11px] mt-1">Exchange: ${esc(o.exchange.name)} • ${esc(o.exchange.from)} → ${esc(o.exchange.to)}</p></div>` : ''}
+            <button type="button" onclick="closeAccountModal(); document.getElementById('customize').scrollIntoView({behavior:'smooth'})" class="w-full text-left rounded-2xl p-4 bg-zinc-950 text-white cursor-pointer"><span class="block text-[10px] font-extrabold tracking-[0.2em] text-amber-400">M.A.R.K CUSTOM STUDIO</span><span class="block text-sm font-black mt-1">Your design, your drop →</span></button>
+            ${fold('Delivery details', o.address ? esc(o.shipName || 'Customer') : 'Not saved', `<p class="text-xs">${esc(o.address || 'No address was saved for this older order.')}</p>`)}
+            ${fold('Price details', `₹${o.total} • ${esc(o.method)}`, `<p class="flex justify-between text-xs border-b border-dashed border-zinc-400/50 pb-2"><span>Order total</span><b>₹${o.total}</b></p>${o.advanceRequired ? `<p class="flex justify-between text-xs"><span>Advance / Balance</span><b>₹${o.advancePaid} / ₹${o.balanceDue}</b></p>` : ''}<p class="text-[10px] text-zinc-500">${esc(o.date)}</p>`)}
+            ${items.length > 1 ? fold('Other items in this order', `+${items.length - 1} more`, orderItemsHtml({ items: items.slice(1) })) : ''}
+            <div class="${stitch} p-4 text-center"><p class="text-sm font-black">Rate your experience</p><div class="flex justify-center gap-2 mt-2">${[1, 2, 3, 4, 5].map(r => `<button type="button" onclick="rateOrder(${r})" aria-label="${r} star" class="text-2xl text-amber-500 cursor-pointer">☆</button>`).join('')}</div></div>`;
+        }
+        function renderAccountViews() {
+            if (!currentUser) return;
+            const codRec = getCodLimitRecord(currentUser.contact);
+            if ($('accProfileView')) {
+                $('accProfileView').innerHTML = `<div class="glass rounded-2xl p-4 space-y-2 text-xs"><p class="font-black text-sm">${esc(currentUser.name)}</p><p class="text-zinc-500">${esc(currentUser.contact)}</p><p class="font-bold text-amber-600 dark:text-amber-400">COD Cancel Limit: ${codRec.remainingCancels ?? 3}/${codRec.maxLimit ?? 3}</p><textarea id="accAddressInput" rows="2" placeholder="Saved delivery address..." class="w-full glass px-3 py-2 rounded-xl text-xs mt-2">${esc(savedAddress)}</textarea><button type="button" onclick="saveAccountAddress()" class="bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-xs font-bold px-4 py-2 rounded-xl cursor-pointer">Save Address</button></div>`;
+            }
+            if ($('accOrdersView')) {
+                const mine = ordersDB.filter(o => normalizeContactKey(o.userContact) === normalizeContactKey(currentUser.contact));
+                const open = mine.find(o => String(o.id) === openOrderId);
+                $('accOrdersView').innerHTML = open ? orderDetailHtml(open) : mine.length ? mine.map(o => {
+                    const meta = getOrderStatusMeta(o);
+                    return `<div role="button" tabindex="0" onclick="openOrderDetail('${esc(o.id)}')" onkeydown="if(event.key==='Enter')this.click()" class="glass rounded-2xl p-3.5 text-xs space-y-2 cursor-pointer"><div class="flex items-center justify-between gap-2"><span class="font-black">Order #${esc(o.id)}</span><div class="flex items-center gap-2"><span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${meta.badgeCls}">${esc(meta.label)}</span><span class="font-black">₹${o.total}</span></div></div><p class="text-[10px] text-zinc-500">${esc(o.date)} • ${esc(o.method)} • ${o.itemsCount || (o.items?.length || 1)} item(s)</p>${orderItemsHtml(o)}<p class="text-[10px] font-extrabold text-amber-600 dark:text-amber-400 text-right">View details →</p></div>`;
+                }).join('') : '<p class="text-xs text-zinc-500 glass rounded-2xl p-4 text-center">No orders yet.</p>';
+            }
+        }
+        function saveAccountAddress() { savedAddress = ($('accAddressInput')?.value || '').trim(); lsSet('vastra_address', savedAddress); showToast('Address saved!'); }
+
+        // Catalog, Filters, Size Picker, Bag & Checkout
+        function applyQuickFilter(cat) {
+            activeCategory = cat || 'All';
+            document.querySelectorAll('.cat-tab').forEach(btn => {
+                const on = btn.dataset.cat === activeCategory;
+                btn.className = on ? 'cat-tab shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 transition cursor-pointer' : 'cat-tab shrink-0 px-4 py-2 rounded-full text-xs font-bold glass transition cursor-pointer';
+            });
+            renderProducts();
+            $('shop')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        function applyTierFilter(tier) {
+            activeTier = tier || 'All';
+            document.querySelectorAll('.tier-pill').forEach(btn => {
+                const on = btn.dataset.tier === activeTier;
+                btn.className = on ? 'tier-pill shrink-0 px-3.5 py-2 rounded-full text-[11px] font-bold bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 transition cursor-pointer' : 'tier-pill shrink-0 px-3.5 py-2 rounded-full text-[11px] font-bold glass transition cursor-pointer';
+            });
+            renderProducts();
+            $('shop')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        function resetFilters() { activeCategory = 'All'; activeTier = 'All'; if ($('searchInput')) $('searchInput').value = ''; applyQuickFilter('All'); }
+        const getSizesForProduct = (p) => (['Footwear', 'Custom Shoes'].includes(p?.category) ? ['UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'] : ['S', 'M', 'L', 'XL', 'XXL']);
+
+        const ADM_SWATCHES = ['#18181b', '#f4f4f5', '#dc2626', '#2563eb', '#16a34a', '#f59e0b', '#ec4899', '#78350f'];
+        let admColors = ['#18181b'];
+        function renderAdmColorChips() {
+            const box = $('admColorChips'); if (!box) return;
+            box.innerHTML = [...new Set([...ADM_SWATCHES, ...admColors])].map(c => `<button type="button" onclick="adminToggleColor('${c}')" aria-label="Colour ${c}" aria-pressed="${admColors.includes(c)}" style="background:${c}" class="w-8 h-8 rounded-full border border-zinc-400 cursor-pointer ${admColors.includes(c) ? 'ring-2 ring-offset-2 ring-amber-500' : ''}"></button>`).join('');
+        }
+        function adminToggleColor(hex, addOnly) {
+            const c = String(hex).toLowerCase();
+            if (!admColors.includes(c)) admColors.push(c); else if (!addOnly && admColors.length > 1) admColors = admColors.filter(x => x !== c);
+            renderAdmColorChips();
+        }
+        const MIN_IMAGES = 2, MAX_IMAGES = 5;
+        let admImages = [];
+        const getImages = p => (p.images && p.images.length ? p.images : [p.img]).filter(Boolean);
+        function compressImage(file) {
+            return new Promise((resolve, reject) => {
+                const url = URL.createObjectURL(file), img = new Image();
+                img.onload = () => {
+                    const k = Math.min(1, 600 / Math.max(img.width, img.height)), cv = document.createElement('canvas');
+                    cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+                    const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(img, 0, 0, cv.width, cv.height);
+                    URL.revokeObjectURL(url); resolve(cv.toDataURL('image/jpeg', 0.75));
+                };
+                img.onerror = () => { URL.revokeObjectURL(url); reject(); };
+                img.src = url;
+            });
+        }
+        function renderAdmImages() {
+            const box = $('admImgPreview'); if (!box) return;
+            box.innerHTML = admImages.map((src, i) => `<span class="relative"><img src="${src}" alt="Image ${i + 1}" class="w-16 h-20 rounded-xl object-cover"><button type="button" onclick="event.preventDefault(); admImages.splice(${i},1); renderAdmImages()" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px]">✕</button></span>`).join('');
+        }
+        async function adminPickImage(input) {
+            const files = [...(input.files || [])]; input.value = '';
+            for (const file of files) {
+                if (admImages.length >= MAX_IMAGES) { showToast('Maximum 5 images allowed'); break; }
+                try { const data = await compressImage(file); if (admImages.length < MAX_IMAGES) admImages.push(data); }
+                catch { showToast('This image could not be read'); }
+            }
+            renderAdmImages();
+        }
+        async function adminReplaceImages(id, input) {
+            const files = [...(input.files || [])]; input.value = '';
+            if (files.length < MIN_IMAGES || files.length > MAX_IMAGES) return showToast('Select 2 to 5 images together');
+            const p = products.find(x => x.id === id); if (!p) return;
+            let images; try { images = await Promise.all(files.map(compressImage)); } catch { return showToast('An image could not be read'); }
+            const old = { img: p.img, images: p.images };
+            p.images = images; p.img = images[0];
+            try { localStorage.setItem('vastra_products', JSON.stringify(products)); } catch { Object.assign(p, old); return showToast('Storage is full. Delete some products first.'); }
+            renderProducts(); renderAdminPanel(); showToast('Images updated');
+        }
+        function photoManager(p) {
+            const list = getImages(p), file = (i, label, cls) => `<label class="${cls} cursor-pointer">${label}<input type="file" accept="image/jpeg,image/png,image/webp" onchange="adminSetImage(${p.id}, ${i}, this)" class="sr-only"></label>`;
+            return `<div class="space-y-1"><p class="text-[9px] font-bold text-zinc-500">Photos ${list.length}/5 • photo dabao, replace hogi</p><div class="grid grid-cols-3 gap-1">${list.map((src, i) => `<div class="relative">${file(i, `<img src="${esc(src)}" onerror="this.style.opacity=.3" alt="Replace photo ${i + 1}" class="w-full aspect-square object-cover rounded-lg">`, 'block')}${list.length > MIN_IMAGES ? `<button type="button" aria-label="Remove photo ${i + 1}" onclick="adminRemoveImage(${p.id}, ${i})" class="absolute top-0 right-0 w-4 h-4 rounded-full bg-rose-600 text-white text-[9px]">✕</button>` : ''}</div>`).join('')}${list.length < MAX_IMAGES ? file(list.length, '+', 'aspect-square rounded-lg glass flex items-center justify-center text-base font-black') : ''}</div></div>`;
+        }
+        function saveImages(p, images) {
+            const old = { img: p.img, images: p.images };
+            p.images = images; p.img = images[0];
+            try { localStorage.setItem('vastra_products', JSON.stringify(products)); } catch { Object.assign(p, old); showToast('Storage is full. Delete some products first.'); return false; }
+            renderProducts(); initCustomStudio(); renderAdminPanel(); return true;
+        }
+        async function adminSetImage(id, i, input) {
+            const file = input.files?.[0]; input.value = ''; if (!file) return;
+            let data; try { data = await compressImage(file); } catch { return showToast('This image could not be read'); }
+            const p = products.find(x => x.id === id); if (!p) return;
+            const images = [...getImages(p)]; if (i >= MAX_IMAGES) return;
+            images[i] = data;
+            if (saveImages(p, images)) showToast(images.length < MIN_IMAGES ? 'Saved. Ek aur photo add karo (min 2)' : 'Photo saved');
+        }
+        function adminRemoveImage(id, i) {
+            const p = products.find(x => x.id === id); if (!p || getImages(p).length <= MIN_IMAGES) return;
+            if (saveImages(p, getImages(p).filter((_, n) => n !== i))) showToast('Photo removed');
+        }
+        let qvIndex = 0;
+        function videoSlide(url) {
+            const yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);
+            const box = 'w-full shrink-0 snap-center aspect-[4/5] bg-black';
+            return yt ? `<iframe src="https://www.youtube.com/embed/${yt[1]}?playsinline=1" title="Product video" loading="lazy" allow="encrypted-media; fullscreen" allowfullscreen class="${box}"></iframe>`
+                : `<video src="${esc(url)}" controls muted playsinline preload="metadata" class="${box} object-contain"></video>`;
+        }
+        function mediaSlides(p, open) {
+            const click = open ? ` onclick="openQuickView(${p.id})"` : '';
+            return getImages(p).map((src, i) => `<img src="${esc(src)}" onerror="handleImgError(this,'Product')" alt="${esc(p.name)} ${i + 1}" loading="lazy"${click} class="w-full shrink-0 snap-center aspect-[4/5] object-cover cursor-pointer">`).join('') + (p.video ? videoSlide(p.video) : '');
+        }
+        const slideCount = p => getImages(p).length + (p.video ? 1 : 0);
+        function cardSlider(p) {
+            const n = slideCount(p);
+            return `<div onscroll="cardSync(this)" class="flex w-full h-full overflow-x-auto snap-x snap-mandatory" style="scrollbar-width:none">${mediaSlides(p, true)}</div>${n > 1 ? `<span class="card-count absolute bottom-2 right-2 bg-black/60 text-white text-[10px] font-bold px-2 py-0.5 rounded-full pointer-events-none">1/${n}${p.video ? ' ▶' : ''}</span>` : ''}`;
+        }
+        function cardSync(t) {
+            const c = t.parentElement.querySelector('.card-count');
+            if (c && t.clientWidth) c.textContent = c.textContent.replace(/^\d+/, Math.round(t.scrollLeft / t.clientWidth) + 1);
+        }
+        function renderCustomShoes() {
+            const sec = $('customShoes'), row = $('customShoesRow'); if (!sec || !row) return;
+            const list = products.filter(p => p.category === 'Custom Shoes');
+            sec.classList.toggle('hidden', !list.length);
+            row.innerHTML = list.map(p => `<div class="shrink-0 w-64 snap-start glass rounded-3xl p-3"><div class="relative rounded-2xl overflow-hidden aspect-[4/5] bg-zinc-900">${cardSlider(p)}</div><button type="button" onclick="openQuickView(${p.id})" class="w-full text-left mt-2 cursor-pointer"><span class="block text-sm font-black">${esc(p.name)}</span><span class="block text-xs font-bold">₹${p.price}</span></button></div>`).join('');
+        }
+        function adminSetVideo(id) {
+            const p = products.find(x => x.id === id); if (!p) return;
+            const url = prompt('Video link (YouTube, ya .mp4 file ka path). Hatane ke liye khali chhodo.', p.video || '');
+            if (url === null) return;
+            p.video = url.trim(); lsSet('vastra_products', products); renderProducts(); renderAdminPanel(); showToast(p.video ? 'Video saved' : 'Video removed');
+        }
+        function sliderHtml(p) {
+            const n = slideCount(p), many = n > 1;
+            const arrow = (d, side, sym) => `<button type="button" aria-label="${d < 0 ? 'Previous' : 'Next'} image" onclick="qvGo(qvIndex + (${d}))" class="absolute ${side} top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 text-zinc-900 font-black">${sym}</button>`;
+            return `<div class="relative min-w-0"><div id="qvTrack" onscroll="qvSync()" class="flex overflow-x-auto snap-x snap-mandatory rounded-2xl" style="scrollbar-width:none">${mediaSlides(p)}</div>${many ? arrow(-1, 'left-2', '‹') + arrow(1, 'right-2', '›') + `<div class="flex justify-center gap-1.5 mt-2">${Array.from({ length: n }, (_, i) => `<button type="button" aria-label="Slide ${i + 1}" onclick="qvGo(${i})" class="qv-dot w-2 h-2 rounded-full bg-amber-500" style="opacity:${i === qvIndex ? 1 : .3}"></button>`).join('')}</div>` : ''}</div>`;
+        }
+        function qvGo(i, smooth = true) {
+            const t = $('qvTrack'); if (!t) return;
+            const n = t.children.length; qvIndex = (i + n) % n;
+            t.scrollTo({ left: qvIndex * t.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+        }
+        function qvSync() {
+            const t = $('qvTrack'); if (!t || !t.clientWidth) return;
+            qvIndex = Math.round(t.scrollLeft / t.clientWidth);
+            [...t.children].forEach((el, i) => { if (i !== qvIndex && el.pause) el.pause(); });
+            document.querySelectorAll('.qv-dot').forEach((d, i) => d.style.opacity = i === qvIndex ? 1 : .3);
+        }
+        function renderNewArrivals() {
+            const sec = $('newArrivals'), row = $('newArrivalsRow'); if (!sec || !row) return;
+            const list = products.filter(p => p.isNew).slice(0, 10);
+            sec.classList.toggle('hidden', !list.length);
+            row.innerHTML = list.map(p => `<button type="button" onclick="openQuickView(${p.id})" class="relative shrink-0 w-64 h-80 snap-start rounded-3xl overflow-hidden text-left text-white cursor-pointer"><img src="${esc(p.img)}" onerror="handleImgError(this,'Product')" alt="${esc(p.name)}" class="absolute inset-0 w-full h-full object-cover"><span class="absolute top-3 left-3 bg-amber-500 text-zinc-950 text-[10px] font-extrabold px-2 py-1 rounded-full">${esc(p.stock)}</span><span class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/90 to-transparent"><span class="flex gap-1 mb-2">${(p.colors || []).map(c => `<span style="background:${esc(c)}" class="w-3.5 h-3.5 rounded-full border border-white/70"></span>`).join('')}</span><span class="block text-sm font-black">${esc(p.name)}</span><span class="block text-xs">₹${p.price} • ${esc(p.category)}</span></span></button>`).join('');
+        }
+        function renderProducts() {
+            renderNewArrivals(); renderCustomShoes(); renderAdmColorChips();
+            // FIX 5: Dynamically keep catalog header count in sync with products.length
+            if ($('catalogCountLabel')) $('catalogCountLabel').textContent = `Full Collection • ${products.length} Drops`;
+            if ($('adminProductCount')) $('adminProductCount').textContent = products.length;
+            const grid = $('productGrid'); if (!grid) return;
+            const q = ($('searchInput')?.value || '').trim().toLowerCase();
+            const list = products.filter(p => {
+                if (activeCategory !== 'All' && p.category !== activeCategory) return false;
+                if (activeTier !== 'All' && p.tier !== activeTier) return false;
+                if (q && !(`${p.name} ${p.category} ${p.stock}`.toLowerCase().includes(q))) return false;
+                return true;
+            });
+            grid.innerHTML = list.map(p => {
+                const wished = wishlist.includes(p.id);
+                const chosenColor = picked[p.id]?.color || (p.colors && p.colors[0]) || '#18181b';
+                const chosenSize = picked[p.id]?.size || '';
+                const sizeHint = chosenSize ? `Size: ${esc(chosenSize)}` : (['Footwear', 'Custom Shoes'].includes(p.category) ? 'UK 6–11' : 'S–XXL');
+                return `<div class="glass rounded-3xl p-3 flex flex-col justify-between shadow-sm hover:shadow-xl transition"><div><div class="relative rounded-2xl overflow-hidden aspect-[4/5] bg-zinc-900 mb-3">${cardSlider(p)}<span class="absolute top-2.5 left-2.5 glass-strong text-[9px] font-extrabold uppercase px-2.5 py-1 rounded-full">${esc(p.stock || p.category)}</span><button type="button" onclick="toggleWishlist(${p.id})" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full glass-strong flex items-center justify-center text-xs cursor-pointer ${wished ? 'text-rose-500' : ''}">${wished ? '♥' : '♡'}</button></div><p class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">${esc(p.category)} • ★ ${esc(p.rating || '4.8')}</p><h3 onclick="openQuickView(${p.id})" class="text-xs sm:text-sm font-black leading-snug mt-0.5 cursor-pointer hover:underline">${esc(p.name)}</h3><div class="flex items-center justify-between gap-2 mt-2"><div class="flex items-center gap-1.5">${(p.colors || ['#18181b']).map(hex => `<button type="button" onclick="pickColor(${p.id},'${esc(hex)}')" class="w-4 h-4 rounded-full border cursor-pointer ${chosenColor.toLowerCase() === hex.toLowerCase() ? 'border-amber-500 scale-110' : 'border-black/20'}" style="background:${esc(hex)}"></button>`).join('')}</div><span class="text-[10px] font-bold text-zinc-500 dark:text-zinc-400">${sizeHint}</span></div></div><div class="mt-3 pt-2 border-t border-zinc-200/60 dark:border-white/10 flex items-center justify-between gap-2"><div><p class="text-sm font-black">₹${p.price}</p><p class="text-[10px] text-zinc-400 line-through">₹${p.mrp || Math.round(p.price * 1.3)}</p></div><button type="button" onclick="openSizePickerModal(${p.id})" class="bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-[10px] font-extrabold uppercase tracking-wider px-3.5 py-2 rounded-xl cursor-pointer">Add</button></div></div>`;
+            }).join('');
+        }
+
+        let pendingPickerProductId = null, pendingPickerSize = '', pendingPickerColor = '';
+        function openSizePickerModal(id, preselectedSize = '') {
+            const p = products.find(x => x.id === id), box = $('sizePickerContent');
+            if (!p || !box) return;
+            pendingPickerProductId = id;
+            const sizes = getSizesForProduct(p), colors = (p.colors && p.colors.length) ? p.colors : ['#18181b'];
+            pendingPickerSize = preselectedSize || picked[id]?.size || '';
+            pendingPickerColor = picked[id]?.color || colors[0];
+            const qtyStock = inv[id]?.qty ?? 10;
+            box.innerHTML = `<div class="flex items-start justify-between gap-3 pb-3 border-b border-zinc-300/60 dark:border-white/10"><div class="flex items-center gap-3 min-w-0"><img src="${p.img}" onerror="handleImgError(this,'${esc(p.name)}')" class="w-14 h-16 rounded-2xl object-cover shrink-0"><div class="min-w-0"><p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">${esc(p.category)} • ${qtyStock > 0 ? qtyStock + ' in stock' : 'Out of stock'}</p><h3 class="text-sm font-black truncate">${esc(p.name)}</h3><p class="text-sm font-black mt-0.5">₹${p.price}</p></div></div><button type="button" onclick="closeSizePickerModal()" class="p-1.5 rounded-xl glass text-xs font-bold cursor-pointer">✕</button></div><div class="space-y-2"><div class="flex items-center justify-between"><p class="text-[11px] font-black uppercase tracking-wider">Select Size <span class="text-rose-500">*</span></p><button type="button" onclick="closeSizePickerModal(); openSizeChartModal();" class="text-[10px] font-bold underline text-amber-600 dark:text-amber-400 cursor-pointer">Size Chart</button></div><div id="pickerSizeButtons" class="grid grid-cols-3 gap-2">${sizes.map(sz => `<button type="button" data-picker-size="${esc(sz)}" onclick="selectPickerSize('${esc(sz)}')" class="picker-sz-btn py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${pendingPickerSize === sz ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 shadow' : 'glass hover:bg-black/5 dark:hover:bg-white/10'}">${esc(sz)}</button>`).join('')}</div></div><div class="space-y-2"><p class="text-[11px] font-black uppercase tracking-wider">Color Swatch</p><div class="flex flex-wrap items-center gap-2">${colors.map(hex => `<button type="button" data-picker-color="${esc(hex)}" onclick="selectPickerColor('${esc(hex)}')" class="picker-col-btn w-7 h-7 rounded-full border-2 cursor-pointer transition ${pendingPickerColor.toLowerCase() === hex.toLowerCase() ? 'border-amber-500 scale-110' : 'border-black/20'}" style="background:${esc(hex)}"></button>`).join('')}</div></div><p id="sizePickerError" class="hidden text-[11px] font-bold text-rose-500">Please select a size before adding to bag.</p><button type="button" onclick="confirmSizePickerAdd()" class="w-full bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 font-bold text-xs uppercase tracking-widest py-3.5 rounded-2xl shadow-lg hover:scale-[1.01] transition cursor-pointer">Add to Bag</button>`;
+            setOverlayVisible('sizePickerModal', true);
+        }
+        function closeSizePickerModal() { pendingPickerProductId = null; setOverlayVisible('sizePickerModal', false); }
+        function selectPickerSize(sz) {
+            pendingPickerSize = sz; $('sizePickerError')?.classList.add('hidden');
+            document.querySelectorAll('#pickerSizeButtons .picker-sz-btn').forEach(btn => {
+                const active = btn.dataset.pickerSize === sz;
+                btn.className = active ? 'picker-sz-btn py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 shadow' : 'picker-sz-btn py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer glass hover:bg-black/5 dark:hover:bg-white/10';
+            });
+        }
+        function selectPickerColor(hex) {
+            pendingPickerColor = hex;
+            document.querySelectorAll('.picker-col-btn').forEach(btn => {
+                const active = (btn.dataset.pickerColor || '').toLowerCase() === String(hex).toLowerCase();
+                btn.className = active ? 'picker-col-btn w-7 h-7 rounded-full border-2 cursor-pointer transition border-amber-500 scale-110' : 'picker-col-btn w-7 h-7 rounded-full border-2 cursor-pointer transition border-black/20';
+            });
+        }
+        function confirmSizePickerAdd() {
+            if (!pendingPickerProductId) return;
+            if (!pendingPickerSize) { const err = $('sizePickerError'); if (err) { err.textContent = 'Please select a size before adding to bag.'; err.classList.remove('hidden'); } showToast('Please select a size first.'); return; }
+            const id = pendingPickerProductId;
+            picked[id] = { ...(picked[id] || {}), size: pendingPickerSize, color: pendingPickerColor };
+            addToCart(id, pendingPickerSize); closeSizePickerModal(); renderProducts(); toggleCartDrawer(true);
+        }
+        function pickColor(id, hex) { picked[id] = { ...(picked[id] || {}), color: hex }; renderProducts(); }
+        function pickSize(id, size) { picked[id] = { ...(picked[id] || {}), size }; renderProducts(); }
+        function toggleWishlist(id) {
+            const p = products.find(x => x.id === id); if (!p) return;
+            const idx = wishlist.indexOf(id); if (idx >= 0) wishlist.splice(idx, 1); else wishlist.push(id);
+            lsSet('vastra_wishlist', wishlist); updateWishlistUI(); renderProducts(); updateAuthUI();
+            showToast(idx >= 0 ? `${p.name} removed from wishlist` : `${p.name} saved to wishlist`);
+        }
+        function updateWishlistUI() {
+            const badge = $('navWishlistCount');
+            if (badge) { badge.textContent = wishlist.length; badge.classList.toggle('hidden', wishlist.length === 0); }
+            const box = $('wishlistItems'); if (!box) return;
+            const items = wishlist.map(id => products.find(p => p.id === id)).filter(Boolean);
+            box.innerHTML = items.length ? items.map(p => `<div class="glass rounded-2xl p-3 flex items-center gap-3 text-xs"><img src="${p.img}" class="w-12 h-14 rounded-xl object-cover"><div class="flex-1 min-w-0"><p class="font-bold truncate">${esc(p.name)}</p><p class="text-zinc-500">₹${p.price}</p></div><button type="button" onclick="openSizePickerModal(${p.id}); toggleWishlistDrawer(false);" class="bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 px-3 py-1.5 rounded-xl text-[10px] font-bold cursor-pointer">Add</button></div>`).join('') : '<p class="text-xs text-zinc-500 text-center py-8">Your wishlist is empty.</p>';
+        }
+        function addToCart(id, size = 'L') {
+            const p = products.find(x => x.id === id); if (!p) return;
+            const qtyStock = inv[id]?.qty ?? 10;
+            const inCartQty = cart.filter(c => !c.custom && c.id === id).reduce((s, c) => s + (c.qty || 1), 0);
+            if (qtyStock <= 0 || inCartQty + 1 > qtyStock) return showToast(qtyStock <= 0 ? 'Out of stock!' : `Only ${qtyStock} in stock!`);
+            const color = picked[id]?.color || (p.colors && p.colors[0]) || '#18181b';
+            const existing = cart.find(c => !c.custom && c.id === id && c.size === size && c.color === color);
+            if (existing) existing.qty += 1; else cart.push({ id, name: p.name, price: p.price, img: p.img, size, color, qty: 1 });
+            updateCartUI(); showToast(`${p.name} added to bag`);
+        }
+        function addBundleToCart(id1, id2) {
+            const p1 = products.find(x => x.id === id1), p2 = products.find(x => x.id === id2);
+            if (!p1 || !p2) return;
+            if ((inv[id1]?.qty ?? 10) <= 0 || (inv[id2]?.qty ?? 10) <= 0) return showToast('Bundle item out of stock!');
+            addToCart(id1, 'L'); addToCart(id2, 'UK 9');
+            bundleDiscount += 300; updateCartUI(); toggleCartDrawer(true); showToast('Bundle added! ₹300 savings applied.');
+        }
+        function changeCartQty(idx, delta) {
+            const it = cart[idx]; if (!it) return;
+            if (delta > 0 && !it.custom) {
+                const qtyStock = inv[it.id]?.qty ?? 10;
+                const inCartQty = cart.filter(c => !c.custom && c.id === it.id).reduce((s, c) => s + (c.qty || 1), 0);
+                if (inCartQty + delta > qtyStock) return showToast(`Only ${qtyStock} in stock!`);
+            }
+            it.qty += delta; if (it.qty <= 0) cart.splice(idx, 1);
+            if (!cart.length) bundleDiscount = 0;
+            updateCartUI();
+        }
+        function getCartTotals() {
+            const subtotal = cart.reduce((s, it) => s + (it.custom ? it.custom.price * it.qty : it.price * it.qty), 0);
+            const bDisc = Math.min(bundleDiscount, subtotal);
+            const autoOffer = subtotal >= 1999 ? 150 : 0;
+            const promoDisc = promoApplied ? Math.round(Math.max(0, subtotal - bDisc - autoOffer) * 0.1) : 0;
+            const total = Math.max(0, subtotal - bDisc - autoOffer - promoDisc);
+            return { subtotal, bDisc, autoOffer, promoDisc, total };
+        }
+        function updateCartUI() {
+            lsSet('vastra_cart', cart);
+            const count = cart.reduce((s, it) => s + (it.qty || 1), 0);
+            if ($('navCartCount')) $('navCartCount').textContent = count;
+            const box = $('cartItems');
+            if (box) {
+                box.innerHTML = cart.length ? cart.map((it, idx) => {
+                    const name = it.custom ? it.custom.name : it.name;
+                    const price = it.custom ? it.custom.price : it.price;
+                    const img = it.custom ? it.custom.baseImg : it.img;
+                    const size = it.custom ? it.custom.size : it.size;
+                    const zMeta = it.zodiacSign ? ` • ♈ ${esc(it.zodiacSign)} (${esc(it.recipient || 'For Me')})` : '';
+                    return `<div class="glass rounded-2xl p-3 flex items-center gap-3 text-xs"><img src="${img}" onerror="handleImgError(this,'${esc(name)}')" class="w-12 h-14 rounded-xl object-cover"><div class="flex-1 min-w-0"><p class="font-bold truncate">${esc(name)}</p><p class="text-[10px] text-zinc-500 truncate">Size: ${esc(size || 'L')} • ₹${price}${zMeta}</p></div><div class="flex items-center gap-1.5"><button type="button" onclick="changeCartQty(${idx},-1)" class="w-6 h-6 rounded-lg glass font-bold cursor-pointer">-</button><span class="font-bold w-4 text-center">${it.qty}</span><button type="button" onclick="changeCartQty(${idx},1)" class="w-6 h-6 rounded-lg glass font-bold cursor-pointer">+</button></div></div>`;
+                }).join('') : '<p class="text-xs text-zinc-500 text-center py-8">Your bag is empty.</p>';
+            }
+            const { subtotal, bDisc, autoOffer, promoDisc, total } = getCartTotals();
+            const pct = Math.min(100, Math.round((subtotal / 999) * 100));
+            if ($('shippingBar')) $('shippingBar').style.width = pct + '%';
+            if ($('shippingPct')) $('shippingPct').textContent = pct + '%';
+            if ($('shippingText')) $('shippingText').textContent = subtotal >= 999 ? 'Unlocked FREE Shipping!' : `Add ₹${999 - subtotal} more for FREE Shipping!`;
+            if ($('cartSubtotal')) $('cartSubtotal').textContent = '₹' + subtotal;
+            $('bundleDiscountRow')?.classList.toggle('hidden', bDisc <= 0);
+            if ($('cartBundleDiscount')) $('cartBundleDiscount').textContent = '-₹' + bDisc;
+            $('autoOfferRow')?.classList.toggle('hidden', autoOffer <= 0);
+            $('discountRow')?.classList.toggle('hidden', promoDisc <= 0);
+            if ($('cartDiscount')) $('cartDiscount').textContent = '-₹' + promoDisc;
+            if ($('cartTotal')) $('cartTotal').textContent = '₹' + total;
+        }
+        function applyPromo() {
+            const code = ($('promoInput')?.value || '').trim().toUpperCase(), msg = $('promoMsg');
+            if (code === 'MARK10') { promoApplied = true; if (msg) { msg.textContent = 'MARK10 applied (10% off)!'; msg.className = 'text-[11px] font-semibold text-emerald-600'; msg.classList.remove('hidden'); } }
+            else { promoApplied = false; if (msg) { msg.textContent = 'Try MARK10 for 10% off.'; msg.className = 'text-[11px] font-semibold text-rose-500'; msg.classList.remove('hidden'); } }
+            updateCartUI();
+        }
+        function openCheckoutModal() {
+            if (!cart.length) return showToast('Your bag is empty.');
+            toggleCartDrawer(false); $('checkoutForm')?.classList.remove('hidden'); $('orderSuccess')?.classList.add('hidden');
+            if (currentUser && $('coName') && !$('coName').value) $('coName').value = currentUser.name;
+            if (currentUser && $('coContact') && !$('coContact').value) $('coContact').value = currentUser.contact;
+            if (savedAddress && $('coAddress') && !$('coAddress').value) $('coAddress').value = savedAddress;
+            updateCheckoutTotal(); setOverlayVisible('checkoutModal', true);
+        }
+        function closeCheckoutModal() { setOverlayVisible('checkoutModal', false); }
+        function getPayMethod() { return document.querySelector('input[name="pay"]:checked')?.value || 'UPI'; }
+        function updateCheckoutTotal() {
+            const { total } = getCartTotals(), method = getPayMethod();
+            const finalTotal = Math.max(0, total + (method === 'UPI' ? -50 : method === 'COD' ? 49 : 0));
+            if ($('coFinalTotal')) $('coFinalTotal').textContent = '₹' + finalTotal;
+            const contact = ($('coContact')?.value || currentUser?.contact || 'guest');
+            const codRec = getCodLimitRecord(contact);
+            const needsAdvance = method === 'COD' && (codRec.remainingCancels ?? 3) <= 0;
+            $('codAdvanceNotice')?.classList.toggle('hidden', !needsAdvance);
+            if (needsAdvance) {
+                const adv = Math.round(finalTotal * (codAdvancePct / 100));
+                if ($('codAdvanceAmt')) $('codAdvanceAmt').textContent = '₹' + adv;
+                if ($('codBalanceAmt')) $('codBalanceAmt').textContent = '₹' + Math.max(0, finalTotal - adv);
+            }
+        }
+        function confirmOrder() {
+            const name = ($('coName')?.value || '').trim(), contact = ($('coContact')?.value || '').trim(), address = ($('coAddress')?.value || '').trim();
+            if (!name || !contact || !address) return showToast('Please fill name, contact, and address.');
+            const method = getPayMethod(), { total } = getCartTotals();
+            const finalTotal = Math.max(0, total + (method === 'UPI' ? -50 : method === 'COD' ? 49 : 0));
+            const codRec = getCodLimitRecord(contact);
+            const needsAdvance = method === 'COD' && (codRec.remainingCancels ?? 3) <= 0;
+            if (needsAdvance && !$('codAdvanceConfirm')?.checked) return showToast('Please confirm the advance deposit for COD.');
+            const adv = needsAdvance ? Math.round(finalTotal * (codAdvancePct / 100)) : 0;
+            const orderId = String(Math.floor(100000 + Math.random() * 900000));
+            ordersDB.unshift({
+                id: orderId, userContact: contact, date: new Date().toLocaleDateString('en-IN'),
+                itemsCount: cart.reduce((s, it) => s + (it.qty || 1), 0), total: finalTotal, method,
+                statusIndex: 0, accepted: false, cancelled: false, exchangeRequested: false, shipName: name, address,
+                advanceRequired: needsAdvance, advancePct: needsAdvance ? codAdvancePct : 0, advancePaid: adv, balanceDue: Math.max(0, finalTotal - adv),
+                items: cart.map(it => ({ img: it.custom ? it.custom.baseImg : it.img, name: it.custom ? it.custom.name : it.name, qty: it.qty, size: it.custom ? it.custom.size : it.size, color: it.color, zodiacSign: it.zodiacSign || '', recipient: it.recipient || '', recipientNote: it.recipientNote || '' }))
+            });
+            cart.forEach(it => { if (!it.custom && inv[it.id]) inv[it.id].qty = Math.max(0, (inv[it.id].qty ?? 0) - (it.qty || 1)); });
+            lsSet('vastra_inv', inv);
+            cart = []; bundleDiscount = 0; promoApplied = false;
+            $('promoMsg')?.classList.add('hidden'); if ($('promoInput')) $('promoInput').value = '';
+            updateCartUI(); saveAuthState(); renderProducts();
+            if ($('orderSuccessId')) $('orderSuccessId').textContent = `Order #${orderId} • ₹${finalTotal} (${method})`;
+            $('checkoutForm')?.classList.add('hidden'); $('orderSuccess')?.classList.remove('hidden');
+            updateAuthUI(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${orderId} placed!`);
+        }
+
+        // Quick View, Lookbook, Size Chart & Recently Viewed
+        function openLookPopup(id) {
+            const p = products.find(x => x.id === id), box = $('lookPopupContent'); if (!p || !box) return;
+            box.innerHTML = `<div class="space-y-3 text-center"><img src="${p.img}" class="w-full aspect-[4/5] object-cover rounded-2xl"><p class="text-sm font-black">${esc(p.name)}</p><p class="text-xs font-bold">₹${p.price}</p><div class="flex gap-2"><button type="button" onclick="openSizePickerModal(${p.id}); closeLookPopup();" class="flex-1 bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-xs font-bold py-2.5 rounded-xl cursor-pointer">Add to Bag</button><button type="button" onclick="closeLookPopup()" class="glass text-xs font-bold px-4 py-2.5 rounded-xl cursor-pointer">Close</button></div></div>`;
+            setOverlayVisible('lookPopup', true);
+        }
+        function closeLookPopup() { setOverlayVisible('lookPopup', false); }
+        function openQuickView(id) {
+            const p = products.find(x => x.id === id), box = $('quickViewContent'); if (!p || !box) return;
+            addRecentlyViewed(id);
+            const sizes = getSizesForProduct(p);
+            qvIndex = 0;
+            box.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-center">${sliderHtml(p)}<div class="space-y-3 min-w-0"><p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600">${esc(p.category)} • ★ ${esc(p.rating || '4.8')}</p><h3 class="text-xl font-black">${esc(p.name)}</h3><p class="text-lg font-black">₹${p.price} <span class="text-xs text-zinc-400 line-through font-semibold">₹${p.mrp || Math.round(p.price * 1.3)}</span></p><div class="flex flex-wrap gap-1.5">${sizes.map(sz => `<button type="button" onclick="openSizePickerModal(${p.id},'${esc(sz)}'); closeQuickView();" class="glass px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">${esc(sz)}</button>`).join('')}</div><div class="flex gap-2 pt-2"><button type="button" onclick="openSizePickerModal(${p.id}); closeQuickView();" class="flex-1 bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-xs font-bold py-3 rounded-2xl cursor-pointer">Add to Bag</button><button type="button" onclick="closeQuickView()" class="glass text-xs font-bold px-4 py-3 rounded-2xl cursor-pointer">Close</button></div></div></div>`;
+            setOverlayVisible('quickViewModal', true);
+        }
+        function closeQuickView() { setOverlayVisible('quickViewModal', false); }
+        function openSizeChartModal() { switchSizeChartTab('apparel'); setOverlayVisible('sizeChartModal', true); }
+        function closeSizeChartModal() { setOverlayVisible('sizeChartModal', false); }
+        function switchSizeChartTab(tab) {
+            const isFoot = tab === 'footwear';
+            $('scTabApparel')?.classList.toggle('bg-zinc-950', !isFoot); $('scTabApparel')?.classList.toggle('text-white', !isFoot);
+            $('scTabFootwear')?.classList.toggle('bg-zinc-950', isFoot); $('scTabFootwear')?.classList.toggle('text-white', isFoot);
+            $('scTabApparel')?.setAttribute('aria-pressed', String(!isFoot));
+            $('scTabFootwear')?.setAttribute('aria-pressed', String(isFoot));
+            $('scApparelView')?.classList.toggle('hidden', isFoot); $('scFootwearView')?.classList.toggle('hidden', !isFoot);
+        }
+        function addRecentlyViewed(id) {
+            recentlyViewed = [id, ...recentlyViewed.filter(x => x !== id)].slice(0, 6);
+            lsSet('vastra_recent', recentlyViewed); renderRecentlyViewed();
+        }
+        function clearRecentlyViewed() { recentlyViewed = []; lsSet('vastra_recent', []); renderRecentlyViewed(); }
+        function renderRecentlyViewed() {
+            const sec = $('recentlyViewedSection'), listEl = $('recentlyViewedList'); if (!sec || !listEl) return;
+            const items = recentlyViewed.map(id => products.find(p => p.id === id)).filter(Boolean);
+            sec.classList.toggle('hidden', !items.length);
+            listEl.innerHTML = items.map(p => `<button type="button" onclick="openQuickView(${p.id})" class="shrink-0 w-28 glass rounded-2xl p-2 text-left cursor-pointer"><img src="${p.img}" class="w-full h-24 object-cover rounded-xl mb-1.5"><p class="text-[10px] font-bold truncate">${esc(p.name)}</p><p class="text-[10px] font-black">₹${p.price}</p></button>`).join('');
+        }
+
+        // Zodiac Essentials
+        function scrollZodiacSlider(dir) {
+            const grid = $('zodiacSignGrid');
+            if (!grid) return;
+            grid.scrollBy({ left: dir * 260, behavior: 'smooth' });
+        }
+        // FIX 7: Graceful placehold.co fallback when local relative assets/zodiac/ PNGs are missing
+        function handleZodiacCardImgError(imgEl, label) {
+            if (!imgEl) return;
+            imgEl.onerror = null;
+            imgEl.src = 'https://placehold.co/320x400/18181b/f4f4f5?text=' + encodeURIComponent(label || 'ZODIAC');
+        }
+        function handleZodiacImgError(imgEl) {
+            if (!imgEl) return;
+            imgEl.onerror = null;
+            const sign = ZODIAC_SIGNS[zodiacState.signIndex] || ZODIAC_SIGNS[0];
+            const label = `${sign.symbol} ${sign.name} (${zodiacState.side.toUpperCase()})`;
+            imgEl.src = 'https://placehold.co/600x750/18181b/fbbf24?text=' + encodeURIComponent(label);
+        }
+        function setZodiacSide(side) {
+            zodiacState.side = side === 'back' ? 'back' : 'front';
+            const isFront = zodiacState.side === 'front';
+            $('zSideFrontBtn')?.classList.toggle('bg-zinc-950', isFront);
+            $('zSideFrontBtn')?.classList.toggle('dark:bg-white', isFront);
+            $('zSideFrontBtn')?.classList.toggle('text-white', isFront);
+            $('zSideFrontBtn')?.classList.toggle('dark:text-zinc-950', isFront);
+            $('zSideFrontBtn')?.classList.toggle('text-zinc-700', !isFront);
+            $('zSideFrontBtn')?.classList.toggle('dark:text-zinc-300', !isFront);
+            $('zSideBackBtn')?.classList.toggle('bg-zinc-950', !isFront);
+            $('zSideBackBtn')?.classList.toggle('dark:bg-white', !isFront);
+            $('zSideBackBtn')?.classList.toggle('text-white', !isFront);
+            $('zSideBackBtn')?.classList.toggle('dark:text-zinc-950', !isFront);
+            $('zSideBackBtn')?.classList.toggle('text-zinc-700', isFront);
+            $('zSideBackBtn')?.classList.toggle('dark:text-zinc-300', isFront);
+            updateZodiacPreview();
+        }
+        function initZodiacSection() {
+            const signGrid = $('zodiacSignGrid'), garmentPicker = $('zodiacGarmentPicker'), colorWrap = $('zodiacColorSwatches'), sizeWrap = $('zodiacSizePicker');
+            if (signGrid) {
+                signGrid.innerHTML = ZODIAC_SIGNS.map((z, i) => {
+                    const active = zodiacState.signIndex === i;
+                    const cardImg = zodiacState.side === 'back' ? z.backImg : z.frontImg;
+                    return `<button type="button" onclick="selectZodiacSign(${i})" class="shrink-0 w-32 sm:w-36 snap-start rounded-2xl p-2 text-left transition cursor-pointer ${active ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 ring-2 ring-purple-500 shadow-lg scale-[1.02]' : 'glass hover:bg-black/5 dark:hover:bg-white/10'}">
+                        <div class="relative aspect-[4/5] rounded-xl overflow-hidden bg-zinc-900 mb-2">
+                            <img src="${cardImg}" onerror="handleZodiacCardImgError(this, '${esc(z.symbol + ' ' + z.name)}')" alt="${esc(z.name)}" class="w-full h-full object-cover">
+                            <span class="absolute top-1.5 left-1.5 glass-strong text-zinc-950 dark:text-white text-[9px] font-black px-1.5 py-0.5 rounded-full">${esc(z.symbol)} ${esc(z.name)}</span>
+                        </div>
+                        <p class="text-[11px] font-black truncate">${esc(z.name)}</p>
+                        <p class="text-[9px] opacity-75 truncate">${esc(z.dates)}</p>
+                    </button>`;
+                }).join('');
+            }
+            const zGarments = [16, 17, 18].map(id => products.find(p => p.id === id)).filter(Boolean);
+            if (garmentPicker) {
+                garmentPicker.innerHTML = zGarments.map(p => {
+                    const active = zodiacState.garmentId === p.id;
+                    const shortLabel = p.id === 16 ? 'Plain T-Shirt' : p.id === 17 ? 'Plain Shirt' : 'Plain Hoodie';
+                    return `<button type="button" onclick="selectZodiacGarment(${p.id})" class="rounded-2xl p-3 text-left transition cursor-pointer flex items-center gap-3 ${active ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 shadow-md' : 'glass hover:bg-black/5 dark:hover:bg-white/10'}"><img src="${p.img}" onerror="handleImgError(this,'${esc(shortLabel)}')" class="w-11 h-12 rounded-xl object-cover shrink-0"><div class="min-w-0"><p class="text-xs font-black truncate">${shortLabel}</p><p class="text-[10px] opacity-80">₹${p.price} • ${esc(p.stock)}</p></div></button>`;
+                }).join('');
+            }
+            if (colorWrap) {
+                colorWrap.innerHTML = ZODIAC_PLAIN_COLORS.map(c => {
+                    const active = zodiacState.colorHex.toLowerCase() === c.hex.toLowerCase();
+                    return `<button type="button" title="${esc(c.name)}" onclick="selectZodiacColor('${c.hex}')" class="w-6 h-6 rounded-full border-2 cursor-pointer transition ${active ? 'border-purple-500 scale-115 shadow' : 'border-black/20'}" style="background:${c.hex}"></button>`;
+                }).join('');
+            }
+            if (sizeWrap) {
+                sizeWrap.innerHTML = ['S', 'M', 'L', 'XL', 'XXL'].map(sz => {
+                    const active = zodiacState.size === sz;
+                    return `<button type="button" onclick="selectZodiacSize('${sz}')" class="px-2.5 py-1.5 rounded-xl text-[10px] font-extrabold cursor-pointer transition ${active ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950' : 'glass'}">${sz}</button>`;
+                }).join('');
+            }
+            updateZodiacPreview();
+        }
+        function selectZodiacSign(i) { zodiacState.signIndex = i; initZodiacSection(); }
+        function selectZodiacGarment(id) { zodiacState.garmentId = id; initZodiacSection(); }
+        function selectZodiacColor(hex) { zodiacState.colorHex = hex; initZodiacSection(); }
+        function selectZodiacSize(sz) { zodiacState.size = sz; initZodiacSection(); }
+        function selectZodiacRecipient(rec) {
+            zodiacState.recipient = rec;
+            document.querySelectorAll('.zodiac-rec-btn').forEach(btn => {
+                const active = btn.dataset.recipient === rec;
+                btn.className = active ? 'zodiac-rec-btn py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer bg-zinc-950 dark:bg-white text-white dark:text-zinc-950' : 'zodiac-rec-btn py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer glass';
+            });
+            updateZodiacPreview();
+        }
+        function updateZodiacPreview() {
+            const sign = ZODIAC_SIGNS[zodiacState.signIndex] || ZODIAC_SIGNS[0];
+            const garment = products.find(p => p.id === zodiacState.garmentId) || products.find(p => p.id === 16);
+            const colObj = ZODIAC_PLAIN_COLORS.find(c => c.hex.toLowerCase() === zodiacState.colorHex.toLowerCase()) || ZODIAC_PLAIN_COLORS[1];
+            const note = ($('zodiacRecipientName')?.value || '').trim();
+            const metaText = `${sign.symbol} ${sign.name} • ${sign.dates} • ${sign.element}`;
+            if ($('zodiacSelectedSignMeta')) $('zodiacSelectedSignMeta').textContent = metaText;
+            if ($('zodiacSelectedSignMetaMobile')) $('zodiacSelectedSignMetaMobile').textContent = metaText;
+            if ($('zodiacSelectedColorName')) $('zodiacSelectedColorName').textContent = colObj.name;
+            if ($('zodiacPreviewBadge')) $('zodiacPreviewBadge').textContent = `${zodiacState.recipient} • ${zodiacState.size}`;
+            if ($('zodiacViewBadge')) $('zodiacViewBadge').textContent = zodiacState.side === 'back' ? `${sign.name.toUpperCase()} • BACK` : 'FRONT VIEW';
+            if ($('zodiacPreviewImg') && garment) {
+                const src = zodiacState.side === 'back' ? sign.backImg : sign.frontImg;
+                $('zodiacPreviewImg').onerror = function() { handleZodiacImgError(this); };
+                $('zodiacPreviewImg').src = src;
+            }
+            if ($('zodiacColorTint')) {
+                $('zodiacColorTint').style.backgroundColor = zodiacState.colorHex;
+                $('zodiacColorTint').style.opacity = '0';
+            }
+            if ($('zodiacPreviewTitle')) $('zodiacPreviewTitle').textContent = `${sign.symbol} ${sign.name} • ${garment ? garment.name : 'Plain Essential'}`;
+            if ($('zodiacPreviewSub')) $('zodiacPreviewSub').textContent = `${colObj.name} • ${zodiacState.recipient}${note ? ' (' + note + ')' : ''}`;
+            if ($('zodiacPreviewPrice') && garment) $('zodiacPreviewPrice').textContent = '₹' + garment.price;
+            if ($('zodiacOrderPrice') && garment) $('zodiacOrderPrice').textContent = '₹' + garment.price;
+        }
+        function addZodiacToCart() {
+            const sign = ZODIAC_SIGNS[zodiacState.signIndex] || ZODIAC_SIGNS[0];
+            const garment = products.find(p => p.id === zodiacState.garmentId) || products.find(p => p.id === 16);
+            if (!garment) return;
+            const colObj = ZODIAC_PLAIN_COLORS.find(c => c.hex.toLowerCase() === zodiacState.colorHex.toLowerCase()) || ZODIAC_PLAIN_COLORS[1];
+            const note = ($('zodiacRecipientName')?.value || '').trim();
+            cart.push({ id: garment.id, name: `${garment.name} — ${sign.name} (${colObj.name})`, price: garment.price, img: sign.backImg || garment.img, size: zodiacState.size, color: zodiacState.colorHex, zodiacSign: sign.name, recipient: zodiacState.recipient, recipientNote: note, qty: 1 });
+            updateCartUI(); toggleCartDrawer(true);
+            showToast(`${sign.symbol} ${sign.name} ${garment.name} added for ${zodiacState.recipient}!`);
+        }
+
+        // Custom Studio with Preset Badges, Flip & Drag-to-Move
+        function initCustomStudio() {
+            const picker = $('customClothPicker'), swatches = $('customColorSwatches'), sizes = $('customSizePicker');
+            const items = customizableClothIds.map(id => products.find(p => p.id === id)).filter(Boolean);
+            if (picker) {
+                picker.innerHTML = items.map(p => `<button type="button" onclick="selectCustomCloth(${p.id})" class="flex items-center gap-2.5 p-2 rounded-2xl text-left transition cursor-pointer ${customState.baseId === p.id ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 shadow-md' : 'glass'}"><img src="${p.img}" class="w-10 h-11 rounded-xl object-cover shrink-0"><div class="min-w-0"><p class="text-[11px] font-bold truncate">${esc(p.name)}</p><p class="text-[10px] opacity-75">₹${p.price}</p></div></button>`).join('');
+            }
+            if (swatches) {
+                swatches.innerHTML = customColors.map(c => `<button type="button" title="${esc(c.name)}" onclick="selectCustomColor('${c.hex}')" class="w-6 h-6 rounded-full border-2 cursor-pointer ${customState.color.toLowerCase() === c.hex.toLowerCase() ? 'border-amber-500 scale-110' : 'border-black/20'}" style="background:${c.hex}"></button>`).join('');
+            }
+            if (sizes) {
+                sizes.innerHTML = ['S', 'M', 'L', 'XL', 'XXL'].map(sz => `<button type="button" onclick="selectCustomSize('${sz}')" class="px-2.5 py-1 rounded-xl text-[10px] font-bold cursor-pointer ${customState.size === sz ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950' : 'glass'}">${sz}</button>`).join('');
+            }
+            handlePlacementChange($('customPlacement')?.value || 'chest');
+            updateCustomPreview();
+        }
+        function selectCustomCloth(id) { customState.baseId = id; initCustomStudio(); }
+        function selectCustomColor(hex) { customState.color = hex; initCustomStudio(); }
+        function selectCustomSize(sz) { customState.size = sz; initCustomStudio(); }
+        function handlePlacementChange(val) {
+            const safeVal = (val === 'back' || val === 'pocket') ? val : 'chest';
+            if ($('customPlacement')) $('customPlacement').value = safeVal;
+            document.querySelectorAll('#customPlacementToggle .placement-btn').forEach(btn => {
+                const active = btn.dataset.placement === safeVal;
+                btn.className = active ? 'placement-btn px-2 py-2 rounded-xl text-[10px] font-extrabold cursor-pointer bg-zinc-950 dark:bg-white text-white dark:text-zinc-950' : 'placement-btn px-2 py-2 rounded-xl text-[10px] font-extrabold cursor-pointer text-zinc-700 dark:text-zinc-300';
+            });
+            updateCustomPreview();
+        }
+        function applyPresetBadge(text) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="120" viewBox="0 0 320 120"><rect x="6" y="6" width="308" height="108" rx="20" fill="rgba(24,24,27,0.88)" stroke="#fbbf24" stroke-width="4"/><text x="160" y="70" text-anchor="middle" fill="#ffffff" font-family="Inter,Arial,sans-serif" font-size="34" font-weight="900" letter-spacing="4">${esc(text)}</text></svg>`;
+            customState.designDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+            customState.designName = text + ' Badge';
+            if ($('customFileLabel')) $('customFileLabel').textContent = 'Preset: ' + customState.designName;
+            updateCustomPreview();
+            showToast(`Applied "${text}" badge`);
+        }
+        function toggleCustomFlip() { customState.flipped = !customState.flipped; updateCustomPreview(); }
+        function resetCustomPosition() { customState.offsetX = 0; customState.offsetY = 0; customState.flipped = false; updateCustomPreview(); }
+        function clearCustomDesign() {
+            customState.designDataUrl = ''; customState.designName = '';
+            customState.offsetX = 0; customState.offsetY = 0; customState.flipped = false;
+            if ($('customFileLabel')) $('customFileLabel').textContent = 'Upload PNG, JPG, WEBP or SVG';
+            if ($('customTextInput')) $('customTextInput').value = '';
+            updateCustomPreview();
+        }
+        function handleCustomDesignUpload(e) {
+            const file = e.target.files?.[0]; if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                customState.designDataUrl = ev.target.result;
+                customState.designName = file.name;
+                if ($('customFileLabel')) $('customFileLabel').textContent = file.name;
+                updateCustomPreview();
+            };
+            reader.readAsDataURL(file);
+        }
+        function updateCustomPreview() {
+            const base = products.find(p => p.id === customState.baseId) || products[0];
+            if (!base) return;
+            const total = base.price + CUSTOM_FEE;
+            const placement = $('customPlacement')?.value || 'chest';
+            const scale = Number($('customDesignScale')?.value || 85);
+            const opacity = Number($('customDesignOpacity')?.value || 100);
+            const txt = ($('customTextInput')?.value || '').trim();
+            if ($('customBaseImg')) $('customBaseImg').src = base.img;
+            if ($('customColorTint')) $('customColorTint').style.backgroundColor = customState.color;
+            if ($('customPreviewName')) $('customPreviewName').textContent = base.name;
+            if ($('customPreviewTotal')) $('customPreviewTotal').textContent = '₹' + total;
+            if ($('customOrderPrice')) $('customOrderPrice').textContent = '₹' + total;
+            if ($('customBaseMeta')) $('customBaseMeta').textContent = `${base.category} • ₹${base.price}`;
+            if ($('customScaleValue')) $('customScaleValue').textContent = scale + '%';
+            if ($('customOpacityValue')) $('customOpacityValue').textContent = opacity + '%';
+            if ($('customPreviewBadge')) $('customPreviewBadge').textContent = `${placement.toUpperCase()} • ${customState.size}`;
+            if ($('customViewBadge')) $('customViewBadge').textContent = placement === 'back' ? 'BACK VIEW' : placement === 'pocket' ? 'POCKET VIEW' : 'FRONT VIEW';
+            const ovImg = $('customOverlayImg'), ovWrap = $('customOverlayWrap'), ovText = $('customOverlayText');
+            if (ovImg) {
+                if (customState.designDataUrl) {
+                    ovImg.src = customState.designDataUrl;
+                    ovImg.classList.remove('hidden');
+                    ovImg.style.width = (placement === 'pocket' ? Math.min(72, scale * 0.7) : scale * 1.4) + 'px';
+                    ovImg.style.opacity = opacity / 100;
+                    ovImg.style.transform = customState.flipped ? 'scaleX(-1)' : 'none';
+                } else { ovImg.classList.add('hidden'); }
+            }
+            if (ovText) ovText.textContent = txt;
+            if (ovWrap) {
+                const topPct = placement === 'pocket' ? 28 : placement === 'back' ? 20 : 24;
+                const leftPct = placement === 'pocket' ? 66 : 50;
+                ovWrap.style.top = topPct + '%';
+                ovWrap.style.left = leftPct + '%';
+                ovWrap.style.transform = `translate(-50%, 0%) translate3d(${customState.offsetX}px, ${customState.offsetY}px, 0px)`;
+            }
+            if ($('customPreviewStatus')) $('customPreviewStatus').textContent = customState.designName ? `Design: ${customState.designName}` : (txt ? `Tag: ${txt}` : 'No design uploaded yet');
+        }
+        function orderCustomPiece(buyNow) {
+            const base = products.find(p => p.id === customState.baseId) || products[0];
+            if (!base) return;
+            const total = base.price + CUSTOM_FEE;
+            cart.push({ custom: { name: `Custom ${base.name}`, baseImg: base.img, price: total, size: customState.size, color: customState.color, designName: customState.designName || 'Text Tag', placement: $('customPlacement')?.value || 'chest' }, qty: 1 });
+            updateCartUI(); if (buyNow) openCheckoutModal(); else toggleCartDrawer(true);
+            showToast('Custom piece added to bag!');
+        }
+        function shareCustomWhatsApp() {
+            const base = products.find(p => p.id === customState.baseId) || products[0];
+            const msg = `Hi Vastra | M.A.R.K Fashion, I created a custom ${base?.name || 'piece'} (${customState.size}, ${$('customPlacement')?.value || 'chest'}).`;
+            window.open('https://wa.me/917827390048?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+        }
+
+        // Pointer drag support for Custom Studio overlay
+        (function setupStudioDrag() {
+            let dragging = false, startX = 0, startY = 0, baseOX = 0, baseOY = 0;
+            document.addEventListener('pointerdown', (e) => {
+                const wrap = $('customOverlayWrap');
+                if (!wrap || !wrap.contains(e.target)) return;
+                dragging = true; startX = e.clientX; startY = e.clientY;
+                baseOX = customState.offsetX; baseOY = customState.offsetY;
+                wrap.setPointerCapture?.(e.pointerId);
+            });
+            document.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                customState.offsetX = Math.max(-110, Math.min(110, baseOX + (e.clientX - startX)));
+                customState.offsetY = Math.max(-80, Math.min(140, baseOY + (e.clientY - startY)));
+                updateCustomPreview();
+            });
+            document.addEventListener('pointerup', () => { dragging = false; });
+        })();
+
+        // Feedback & Newsletter
+        function setFeedbackRating(n) {
+            selectedFeedbackRating = n;
+            const labels = ['Tap a star to rate (1–5)', 'Poor', 'Fair', 'Good', 'Very Good', 'Loved it!'];
+            if ($('feedbackRatingLabel')) $('feedbackRatingLabel').textContent = labels[n] || labels[0];
+            document.querySelectorAll('#feedbackStars .fb-star').forEach(btn => {
+                const on = Number(btn.dataset.star) <= n;
+                btn.classList.toggle('text-amber-400', on);
+                btn.classList.toggle('text-zinc-300', !on);
+                btn.classList.toggle('dark:text-zinc-600', !on);
+            });
+        }
+        function handleFeedbackSubmit(e) {
+            e.preventDefault();
+            const contact = ($('fbContact')?.value || '').trim();
+            if (!contact) return;
+            feedbacksDB.unshift({
+                id: Date.now(), name: ($('fbName')?.value || '').trim() || 'Guest', contact,
+                topic: $('fbTopic')?.value || 'Product Quality', rating: selectedFeedbackRating || 5,
+                message: ($('fbMessage')?.value || '').trim() || 'Great store!', date: new Date().toLocaleDateString('en-IN'), reply: ''
+            });
+            lsSet('vastra_feedbacks', feedbacksDB);
+            $('feedbackForm')?.reset(); setFeedbackRating(0);
+            $('feedbackSuccess')?.classList.remove('hidden');
+            updateFeedbackNotificationBadges();
+            showToast('Thank you for your feedback!');
+        }
+        function handleSubscribeSubmit(e) {
+            e.preventDefault();
+            const email = ($('subEmail')?.value || '').trim();
+            const err = $('subscribeError'), ok = $('subscribeSuccess');
+            if (!email || !email.includes('@')) { if (err) { err.textContent = 'Please enter a valid email address.'; err.classList.remove('hidden'); } return; }
+            err?.classList.add('hidden'); ok?.classList.remove('hidden');
+            if ($('subEmail')) $('subEmail').value = '';
+            showToast('Subscribed! Use code MARK10.');
+        }
+
+        // Countdown Timer
+        let cdTotal = 8 * 3600 + 42 * 60 + 10;
+        function startCountdown() {
+            setInterval(() => {
+                if (cdTotal > 0) cdTotal--;
+                const h = Math.floor(cdTotal / 3600), m = Math.floor((cdTotal % 3600) / 60), s = cdTotal % 60;
+                if ($('cdHours')) $('cdHours').textContent = String(h).padStart(2, '0');
+                if ($('cdMins')) $('cdMins').textContent = String(m).padStart(2, '0');
+                if ($('cdSecs')) $('cdSecs').textContent = String(s).padStart(2, '0');
+            }, 1000);
+        }
+
+        // Store Admin Panel (Revenue, Orders, Products, Inventory, Colors, Feedback, CSV)
+        function updateFeedbackNotificationBadges() {
+            const unread = feedbacksDB.filter(f => !String(f.reply || '').trim()).length;
+            if ($('adminFeedbackUnreadCount')) $('adminFeedbackUnreadCount').textContent = unread;
+            const dot = $('navFeedbackDot'); if (dot) dot.classList.toggle('hidden', unread === 0);
+            const dd = $('ddAdminFeedbackBadge'); if (dd) { dd.textContent = unread; dd.classList.toggle('hidden', unread === 0); }
+            const hb = $('adminFeedbackHeaderBadge'); if (hb) { hb.textContent = unread + ' New'; hb.classList.toggle('hidden', unread === 0); }
+        }
+        function openAdminModal() {
+            closeAccountDropdown();
+            inv = lsGet('vastra_inv', inv); ordersDB = lsGet('vastra_orders', ordersDB); feedbacksDB = lsGet('vastra_feedbacks', feedbacksDB);
+            switchAdminTab(activeAdminTab || 'orders');
+            setOverlayVisible('adminModal', true);
+        }
+        function closeAdminModal() { setOverlayVisible('adminModal', false); }
+        function switchAdminTab(tab) {
+            activeAdminTab = tab || 'orders';
+            const tabs = { revenue: ['atabRevenue', 'adminSecRevenue'], orders: ['atabOrders', 'adminSecOrders'], products: ['atabProducts', 'adminSecProducts'], inventory: ['atabInventory', 'adminSecInventory'], colors: ['atabColors', 'adminSecColors'], feedback: ['atabFeedback', 'adminSecFeedback'] };
+            Object.entries(tabs).forEach(([k, [tId, sId]]) => { $(tId)?.classList.toggle('on', k === activeAdminTab); $(sId)?.classList.toggle('hidden', k !== activeAdminTab); });
+            renderAdminPanel();
+            const sc = $('adminScroll'); if (sc) sc.scrollTop = 0;
+        }
+        const fbtns = (arr, cur, fn) => '<div class="flex flex-wrap gap-1.5 mb-2.5">' + arr.map(([k, l]) => `<button type="button" onclick="${fn}('${k}')" class="px-2.5 py-1 rounded-full text-[10px] font-bold cursor-pointer transition ${cur === k ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950' : 'glass'}">${l}</button>`).join('') + '</div>';
+        function exportCSV(t) {
+            const q = s => `"${String(s ?? '').replace(/"/g, '""')}"`;
+            let rows = [];
+            if (t === 'orders') rows = [['ID', 'Customer', 'Date', 'Method', 'Total', 'Accepted', 'Cancelled', 'Status'], ...ordersDB.map(o => [o.id, o.userContact, o.date, o.method, o.total, o.accepted ? 'Yes' : 'No', o.cancelled ? 'Yes' : 'No', getOrderStatusMeta(o).label])];
+            else if (t === 'feedback') rows = [['ID', 'Name', 'Contact', 'Topic', 'Rating', 'Message', 'Reply'], ...feedbacksDB.map(f => [f.id, f.name, f.contact, f.topic, f.rating, f.message, f.reply || ''])];
+            else rows = [['ID', 'Name', 'Category', 'Price', 'Qty'], ...products.map(p => [p.id, p.name, p.category, p.price, inv[p.id]?.qty ?? 0])];
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([rows.map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv' }));
+            a.download = `vastra-${t}.csv`; a.click(); showToast('CSV exported!');
+        }
+        function adminAcceptOrder(id) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o) return; o.accepted = true; o.cancelled = false; o.statusIndex = Math.max(1, o.statusIndex ?? 0); saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} accepted!`); }
+        function adminCancelOrder(id) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o) return; o.cancelledBy = 'Admin'; o.cancelled = true; o.accepted = false; applyCodCancelPenalty(o); saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} cancelled.`); }
+        function adminAdvanceOrderStatus(id, s) {
+            const o = ordersDB.find(x => String(x.id) === String(id)); if (!o) return;
+            o.statusIndex = Number(s);
+            if (o.statusIndex === 3 && !o.deliveredAt) o.deliveredAt = Date.now();
+            if (o.statusIndex >= 1 && !o.cancelled) o.accepted = true;
+            if (o.statusIndex === 3 && !o.cancelled) awardCodDeliveryQuota(o);
+            saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible();
+        }
+        const EX_STEPS = ['Approved', 'Pickup', 'Received', 'Completed'];
+        const exchangeStatus = o => o.exchange?.status || 'Pending';
+        function adminSetExchange(id, st) {
+            const o = ordersDB.find(x => String(x.id) === String(id));
+            if (!o) return;
+            o.exchange = { ...o.exchange, status: st };
+            saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible();
+            showToast(`Exchange ${st.toLowerCase()}`);
+        }
+        function adminExchangeHtml(o) {
+            if (!o.exchangeRequested) return '';
+            const st = exchangeStatus(o), next = st === 'Pending' ? 'Approved' : EX_STEPS[EX_STEPS.indexOf(st) + 1];
+            const btn = (label, val, bg) => `<button type="button" onclick="adminSetExchange('${esc(o.id)}','${val}')" class="abtn" style="background:${bg}">${label}</button>`;
+            return `<div class="rounded-xl border border-amber-500/40 p-2 space-y-1.5 text-[10px]"><p class="font-black">Exchange: ${st}</p><p>${o.exchange ? `${esc(o.exchange.name)} • ${esc(o.exchange.from)} → ${esc(o.exchange.to)}${o.exchange.reason ? ` • ${esc(o.exchange.reason)}` : ''}` : 'Details not saved'}</p><div class="flex flex-wrap gap-1">${st !== 'Rejected' && next ? btn(st === 'Pending' ? 'Approve' : `Mark ${next}`, next, '#059669') : ''}${st === 'Pending' ? btn('Reject', 'Rejected', '#e11d48') : ''}</div></div>`;
+        }
+        function adminRestoreCodLimit(contact) { const rec = getCodLimitRecord(contact); rec.remainingCancels = rec.maxLimit ?? 3; saveCodLimits(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`COD limit restored for ${contact}`); }
+        function adminDeleteOrder(id) { ordersDB = ordersDB.filter(x => String(x.id) !== String(id)); saveAuthState(); renderAdminPanel(); showToast(`Order #${id} deleted.`); }
+        function adminSaveFeedbackReply(id) { const f = feedbacksDB.find(x => String(x.id) === String(id)); if (!f) return; f.reply = ($('fbReply_' + id)?.value || '').trim(); lsSet('vastra_feedbacks', feedbacksDB); renderAdminPanel(); updateFeedbackNotificationBadges(); showToast('Reply saved!'); }
+        function adminDeleteFeedback(id) { feedbacksDB = feedbacksDB.filter(x => String(x.id) !== String(id)); lsSet('vastra_feedbacks', feedbacksDB); renderAdminPanel(); updateFeedbackNotificationBadges(); showToast('Feedback deleted.'); }
+        function adminAddProduct(e) {
+            e.preventDefault();
+            if (admImages.length < MIN_IMAGES) return showToast('Please upload at least 2 product images');
+            const name = ($('admProdName')?.value || '').trim(), category = $('admProdCat')?.value || 'Men', price = Math.max(99, Number($('admProdPrice')?.value || 999)), badge = ($('admProdBadge')?.value || '').trim() || 'New Drop';
+            const newId = Date.now(), video = ($('admProdVideo')?.value || '').trim();
+            products.unshift({ id: newId, name, category, tier: price < 1000 ? 'Entry' : price < 2000 ? 'Mid' : 'Premium', price, mrp: Math.round(price * 1.35), stock: badge, colors: [...admColors], img: admImages[0], images: [...admImages], video, rating: '4.9', isNew: true });
+            try { localStorage.setItem('vastra_products', JSON.stringify(products)); } catch { products.shift(); return showToast('Storage is full. Delete some products first.'); }
+            admImages = []; renderAdmImages(); admColors = ['#18181b']; renderAdmColorChips();
+            inv[newId] = { qty: 12 }; lsSet('vastra_inv', inv); e.target.reset(); renderProducts(); initCustomStudio(); renderAdminPanel(); showToast(`${name} added!`);
+        }
+        function adminUpdateProductPrice(id) { const p = products.find(x => x.id === id); if (!p) return; p.price = Math.max(99, Number($('admPrice_' + id)?.value || p.price)); lsSet('vastra_products', products); renderProducts(); initCustomStudio(); renderAdminPanel(); showToast('Price updated!'); }
+        function adminDeleteProduct(id) { products = products.filter(p => p.id !== id); lsSet('vastra_products', products); renderProducts(); initCustomStudio(); renderAdminPanel(); showToast('Product removed.'); }
+        function adjustInv(id, d) { if (!inv[id]) inv[id] = { qty: 0 }; inv[id].qty = Math.max(0, (inv[id].qty || 0) + d); lsSet('vastra_inv', inv); renderAdminPanel(); renderProducts(); }
+        function restockAllLow() { products.forEach(p => { if ((inv[p.id]?.qty ?? 0) <= 5) inv[p.id] = { qty: (inv[p.id]?.qty ?? 0) + 5 }; }); lsSet('vastra_inv', inv); renderAdminPanel(); renderProducts(); showToast('Low stock items restocked (+5)!'); }
+        function adminAddCustomColor(e) { e.preventDefault(); const name = ($('admColorName')?.value || '').trim(), hex = ($('admColorHex')?.value || '#0ea5e9').trim(); if (!name || !/^#[0-9A-Fa-f]{6}$/.test(hex)) return; customColors.push({ name, hex }); lsSet('vastra_colors', customColors); e.target.reset(); initCustomStudio(); renderAdminPanel(); showToast(`Color ${name} added!`); }
+        function adminRemoveCustomColor(idx) { customColors.splice(idx, 1); lsSet('vastra_colors', customColors); initCustomStudio(); renderAdminPanel(); }
+        function renderAdminProductColors() {
+            const sel = $('admColorProdSelect'), box = $('adminProductColorsList'); if (!sel || !box) return;
+            const p = products.find(x => String(x.id) === String(sel.value));
+            box.innerHTML = p ? (p.colors || []).map((hex, i) => `<span class="glass rounded-full px-2.5 py-1 text-[10px] font-bold flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full border border-black/20" style="background:${esc(hex)}"></span>${esc(hex)} <button type="button" onclick="adminRemoveProductColor(${p.id},${i})" class="text-rose-500 font-black cursor-pointer">×</button></span>`).join('') : '';
+        }
+        function adminAddProductColor(hex) { const sel = $('admColorProdSelect'), p = products.find(x => String(x.id) === String(sel?.value)); if (!p) return; if (!p.colors) p.colors = []; if (!p.colors.includes(hex)) p.colors.push(hex); lsSet('vastra_products', products); renderProducts(); renderAdminProductColors(); showToast('Variant added!'); }
+        function adminRemoveProductColor(pid, idx) { const p = products.find(x => x.id === pid); if (!p || !p.colors) return; p.colors.splice(idx, 1); lsSet('vastra_products', products); renderProducts(); renderAdminProductColors(); }
+        function renderAdminPanel() {
+            const liveOrders = ordersDB.filter(o => !o.cancelled);
+            const totalRev = liveOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+            const totalUnits = products.reduce((s, p) => s + Number(inv[p.id]?.qty ?? 0), 0);
+            const lowCount = products.filter(p => (inv[p.id]?.qty ?? 0) <= 5).length;
+            if ($('adminRevenue')) $('adminRevenue').textContent = '₹' + totalRev;
+            if ($('adminActiveOrders')) $('adminActiveOrders').textContent = liveOrders.length;
+            if ($('adminProductCount')) $('adminProductCount').textContent = products.length;
+            if ($('adminInvTotalUnits')) $('adminInvTotalUnits').textContent = totalUnits;
+            if ($('adminInvLowBadge')) $('adminInvLowBadge').textContent = lowCount + ' low';
+            if ($('adminColorCount')) $('adminColorCount').textContent = customColors.length;
+            updateFeedbackNotificationBadges();
+
+            if ($('adminRevenueList')) {
+                const fl = liveOrders.filter(o => revFilter === 'all' || String(o.method).toUpperCase() === revFilter.toUpperCase());
+                $('adminRevenueList').innerHTML = fbtns([['all', 'All'], ['upi', 'UPI'], ['cod', 'COD'], ['card', 'Card']], revFilter, 'revFilter = ')
+                    + `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-2">${[['Total Rev', '₹' + totalRev], ['Orders', liveOrders.length], ['Avg Order', '₹' + (liveOrders.length ? Math.round(totalRev / liveOrders.length) : 0)], ['Cancelled', ordersDB.length - liveOrders.length]].map(([l, v]) => `<div class="glass rounded-xl p-2.5 text-center"><p class="text-sm font-black">${v}</p><p class="text-[9px] text-zinc-500 uppercase">${l}</p></div>`).join('')}</div>`
+                    + fl.map(o => `<div class="glass rounded-xl p-3 flex items-center justify-between text-xs"><div><b>#${esc(o.id)}</b> • ${esc(o.method)}<p class="text-[10px] text-zinc-500">${esc(o.userContact)} • ${esc(o.date)}</p></div><b class="text-emerald-600 dark:text-emerald-400">₹${o.total}</b></div>`).join('');
+            }
+            if ($('adminOrdersList')) {
+                const ol = ordersDB.filter(o => orderFilter === 'all' || (orderFilter === 'pending' && !o.accepted && !o.cancelled) || (orderFilter === 'accepted' && o.accepted && !o.cancelled && o.statusIndex < 3) || (orderFilter === 'delivered' && !o.cancelled && o.statusIndex >= 3) || (orderFilter === 'cancelled' && o.cancelled) || (orderFilter === 'exchange' && o.exchangeRequested));
+                $('adminOrdersList').innerHTML = fbtns([['all', 'All'], ['pending', 'Pending'], ['accepted', 'Accepted'], ['delivered', 'Delivered'], ['cancelled', 'Cancelled'], ['exchange', 'Exchange']], orderFilter, 'orderFilter = ')
+                    + (ol.length ? ol.map(o => {
+                        const meta = getOrderStatusMeta(o), codRec = getCodLimitRecord(o.userContact);
+                        return `<div class="glass rounded-2xl p-3 text-xs space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><div><b>Order #${esc(o.id)}</b> • ₹${o.total} (${esc(o.method)})<p class="text-[10px] text-zinc-500">${esc(o.userContact)} • ${esc(o.date)} • COD limit: <b>${codRec.remainingCancels ?? 3}/${codRec.maxLimit ?? 3}</b></p></div><span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full ${meta.badgeCls}">${esc(meta.label)}</span></div>${o.advanceRequired ? `<p class="text-[10px] font-bold text-amber-600 dark:text-amber-400">Advance Paid: ₹${o.advancePaid} (${o.advancePct}%) • Balance on Delivery: ₹${o.balanceDue}</p>` : ''}<div class="flex flex-wrap gap-1.5 items-center">${!o.accepted && !o.cancelled ? `<button type="button" onclick="adminAcceptOrder('${esc(o.id)}')" class="abtn" style="background:#059669">Accept</button>` : ''}${!o.cancelled ? `<button type="button" onclick="adminCancelOrder('${esc(o.id)}')" class="abtn" style="background:#e11d48">Cancel</button>` : ''}<select onchange="adminAdvanceOrderStatus('${esc(o.id)}',this.value)" class="glass px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer"><option value="0" ${o.statusIndex === 0 ? 'selected' : ''}>Placed</option><option value="1" ${o.statusIndex === 1 ? 'selected' : ''}>Packed</option><option value="2" ${o.statusIndex === 2 ? 'selected' : ''}>Shipped</option><option value="3" ${o.statusIndex === 3 ? 'selected' : ''}>Delivered</option></select>${o.method === 'COD' && (codRec.remainingCancels ?? 3) < (codRec.maxLimit ?? 3) ? `<button type="button" onclick="adminRestoreCodLimit('${esc(o.userContact)}')" class="abtn" style="background:#0284c7">Restore COD</button>` : ''}<button type="button" onclick="adminDeleteOrder('${esc(o.id)}')" class="abtn" style="background:#52525b">Delete</button></div>${adminExchangeHtml(o)}</div>`;
+                    }).join('') : '<p class="text-xs text-zinc-500 text-center py-6">No orders in this filter.</p>');
+            }
+            if ($('adminProductsList')) {
+                const pl = products.filter(p => prodFilter === 'all' || p.category === prodFilter);
+                $('adminProductsList').innerHTML = `<div class="col-span-full">${fbtns([['all', 'All'], ['Men', 'Men'], ['Women', 'Women'], ['Kids', 'Kids'], ['Footwear', 'Footwear'], ['Custom Shoes', 'Custom Shoes'], ['Zodiac Signs', 'Zodiac Signs']], prodFilter, 'prodFilter = ')}</div>`
+                    + pl.map(p => `<div class="glass rounded-2xl p-2.5 flex flex-col gap-2 text-xs"><div class="flex gap-2 min-w-0"><img src="${p.img}" onerror="handleImgError(this,'Prod')" class="w-12 h-14 rounded-xl object-cover shrink-0"><div class="min-w-0"><p class="font-bold text-[11px] truncate">${esc(p.name)}</p><p class="text-[10px] text-zinc-500">${esc(p.category)} • ₹${p.price}</p></div></div>${photoManager(p)}<div class="flex flex-wrap gap-1.5 items-center mt-auto"><input id="admPrice_${p.id}" type="number" value="${p.price}" class="glass px-2 py-1 rounded-lg text-[10px] w-16"><button type="button" onclick="adminUpdateProductPrice(${p.id})" class="abtn">Save</button><button type="button" onclick="adminSetVideo(${p.id})" class="abtn">${p.video ? 'Edit Video' : 'Add Video'}</button><button type="button" onclick="adminDeleteProduct(${p.id})" class="abtn" style="background:#e11d48">Del</button></div></div>`).join('');
+            }
+            if ($('adminInvKPIs')) $('adminInvKPIs').innerHTML = [['Total Units', totalUnits], ['In Stock', products.filter(p => (inv[p.id]?.qty ?? 0) > 5).length], ['Low Stock', products.filter(p => { const q = inv[p.id]?.qty ?? 0; return q > 0 && q <= 5; }).length], ['Out of Stock', products.filter(p => (inv[p.id]?.qty ?? 0) <= 0).length]].map(([l, v]) => `<div class="glass rounded-xl p-2.5 text-center"><p class="text-sm font-black">${v}</p><p class="text-[9px] uppercase text-zinc-500">${l}</p></div>`).join('');
+            if ($('adminInvList')) {
+                const il = products.filter(p => { const q = inv[p.id]?.qty ?? 0; return invFilter === 'all' || (invFilter === 'ok' && q > 5) || (invFilter === 'low' && q > 0 && q <= 5) || (invFilter === 'out' && q <= 0); });
+                $('adminInvList').innerHTML = `<div class="col-span-full">${fbtns([['all', 'All'], ['ok', 'In Stock'], ['low', 'Low ≤5'], ['out', 'Out']], invFilter, 'invFilter = ')}</div>`
+                    + il.map(p => { const q = inv[p.id]?.qty ?? 0; return `<div class="glass rounded-2xl p-2.5 flex flex-col gap-1.5 text-xs"><p class="font-bold text-[11px] truncate">${esc(p.name)}</p><div class="flex items-center justify-between"><span class="text-[10px] font-extrabold ${q <= 0 ? 'text-rose-500' : q <= 5 ? 'text-amber-500' : 'text-emerald-600'}">${q <= 0 ? 'OUT' : q <= 5 ? 'LOW' : 'OK'} • ${q}</span><div class="flex gap-1"><button type="button" onclick="adjustInv(${p.id},-1)" class="w-6 h-6 rounded-lg glass font-bold cursor-pointer">-</button><button type="button" onclick="adjustInv(${p.id},1)" class="w-6 h-6 rounded-lg glass font-bold cursor-pointer">+</button></div></div></div>`; }).join('');
+            }
+            if ($('adminCustomColorsGrid')) $('adminCustomColorsGrid').innerHTML = customColors.map((c, idx) => `<span class="glass rounded-full px-3 py-1.5 text-[10px] font-bold flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full border border-black/20" style="background:${esc(c.hex)}"></span>${esc(c.name)} <button type="button" onclick="adminRemoveCustomColor(${idx})" class="text-rose-500 font-black cursor-pointer">×</button></span>`).join('');
+            if ($('admColorProdSelect')) { $('admColorProdSelect').innerHTML = products.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join(''); renderAdminProductColors(); }
+            if ($('adminFeedbackList')) {
+                const fl = feedbacksDB.filter(f => fbFilter === 'all' || (fbFilter === 'unread' && !f.reply) || (fbFilter === 'replied' && f.reply));
+                $('adminFeedbackList').innerHTML = fbtns([['all', 'All'], ['unread', 'Unread'], ['replied', 'Replied']], fbFilter, 'fbFilter = ')
+                    + (fl.length ? fl.map(f => `<div class="glass rounded-2xl p-3.5 text-xs space-y-2"><div class="flex justify-between gap-2"><div><b>${esc(f.name)}</b> • ${esc(f.topic)} • ${'★'.repeat(Number(f.rating || 5))}<p class="text-[10px] text-zinc-500">${esc(f.contact)} • ${esc(f.date)}</p></div><button type="button" onclick="adminDeleteFeedback(${f.id})" class="text-[10px] font-bold text-rose-500 cursor-pointer">Delete</button></div><p class="leading-relaxed">${esc(f.message)}</p><div class="flex gap-2"><input id="fbReply_${f.id}" type="text" value="${esc(f.reply || '')}" placeholder="Write a reply..." class="flex-1 glass px-3 py-1.5 rounded-xl text-[11px]"><button type="button" onclick="adminSaveFeedbackReply(${f.id})" class="abtn">Save Reply</button></div></div>`).join('') : '<p class="text-xs text-zinc-500 text-center py-6">No feedbacks found.</p>');
+            }
+        }
+
+        // Global Listeners & App Bootstrap
+        document.addEventListener('click', (e) => {
+            const dd = $('accountDropdown'), btn = $('navUserBtn');
+            if (dd && !dd.classList.contains('hidden') && !dd.contains(e.target) && btn && !btn.contains(e.target)) closeAccountDropdown();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') ['searchOverlay', 'mobileMenu', 'wishlistDrawer', 'cartDrawer', 'checkoutModal', 'quickViewModal', 'lookPopup', 'sizeChartModal', 'sizePickerModal', 'policyModal', 'authModal', 'accountModal', 'adminModal'].forEach(id => setOverlayVisible(id, false));
+        });
+
+        function initApp() {
+            const savedTheme = lsGet('vastra_theme', null);
+            const legacyDark = lsGet('vastra_dark', null);
+            applyThemeState(savedTheme ? savedTheme === 'dark' : Boolean(legacyDark), false);
+            products.forEach(p => { if (inv[p.id] === undefined) inv[p.id] = { qty: p.stock === 'Limited' ? 4 : p.stock === 'Low Stock' ? 3 : 12 }; });
+            lsSet('vastra_inv', inv);
+            updateAuthUI();
+            renderProducts();
+            initZodiacSection();
+            initCustomStudio();
+            renderRecentlyViewed();
+            updateCartUI();
+            updateWishlistUI();
+            startCountdown();
+            initializeSupabaseAuth();
+            if ($('adminModal')) renderAdminPanel();
+        }
+        window.addEventListener('DOMContentLoaded', initApp);
+        if (document.readyState !== 'loading') initApp();
+    </script>
+</body>
+</html>
