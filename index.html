@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -2545,7 +2544,7 @@
         function scrollZodiacSlider(dir) {
             const grid = $('zodiacSignGrid');
             if (!grid) return;
-            grid.scrollBy({ left: dir * 260, behavior: 'smooth' });
+            grid.scrollBy({ left: dir * 280, behavior: 'smooth' });
         }
         // FIX 7: Graceful placehold.co fallback when local relative assets/zodiac/ PNGs are missing
         function handleZodiacCardImgError(imgEl, label) {
@@ -2575,22 +2574,38 @@
             $('zSideBackBtn')?.classList.toggle('dark:text-zinc-950', !isFront);
             $('zSideBackBtn')?.classList.toggle('text-zinc-700', isFront);
             $('zSideBackBtn')?.classList.toggle('dark:text-zinc-300', isFront);
-            updateZodiacPreview();
+            initZodiacSection();
+        }
+        function selectZodiacSignAndSide(i, side) {
+            zodiacState.signIndex = i;
+            setZodiacSide(side);
         }
         function initZodiacSection() {
             const signGrid = $('zodiacSignGrid'), garmentPicker = $('zodiacGarmentPicker'), colorWrap = $('zodiacColorSwatches'), sizeWrap = $('zodiacSizePicker');
             if (signGrid) {
                 signGrid.innerHTML = ZODIAC_SIGNS.map((z, i) => {
                     const active = zodiacState.signIndex === i;
-                    const cardImg = zodiacState.side === 'back' ? z.backImg : z.frontImg;
-                    return `<button type="button" onclick="selectZodiacSign(${i})" class="shrink-0 w-32 sm:w-36 snap-start rounded-2xl p-2 text-left transition cursor-pointer ${active ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 ring-2 ring-purple-500 shadow-lg scale-[1.02]' : 'glass hover:bg-black/5 dark:hover:bg-white/10'}">
-                        <div class="relative aspect-[4/5] rounded-xl overflow-hidden bg-zinc-900 mb-2">
-                            <img src="${cardImg}" onerror="handleZodiacCardImgError(this, '${esc(z.symbol + ' ' + z.name)}')" alt="${esc(z.name)}" class="w-full h-full object-cover">
-                            <span class="absolute top-1.5 left-1.5 glass-strong text-zinc-950 dark:text-white text-[9px] font-black px-1.5 py-0.5 rounded-full">${esc(z.symbol)} ${esc(z.name)}</span>
+                    const frontActive = active && zodiacState.side === 'front';
+                    const backActive = active && zodiacState.side === 'back';
+                    return `<div class="shrink-0 w-[238px] sm:w-[264px] snap-start rounded-2xl p-2.5 text-left transition ${active ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 ring-2 ring-purple-500 shadow-lg' : 'glass hover:bg-black/5 dark:hover:bg-white/10'}">
+                        <div class="grid grid-cols-2 gap-1.5 mb-2.5">
+                            <button type="button" onclick="selectZodiacSignAndSide(${i}, 'front')" class="relative aspect-[4/5] rounded-xl overflow-hidden bg-zinc-900 cursor-pointer transition ${frontActive ? 'ring-2 ring-amber-400 scale-[1.02]' : 'opacity-90 hover:opacity-100'}" aria-label="${esc(z.name)} Front view">
+                                <img src="${z.frontImg}" onerror="handleZodiacCardImgError(this, '${esc(z.symbol + ' ' + z.name + ' FRONT')}')" alt="${esc(z.name)} Front" class="w-full h-full object-cover">
+                                <span class="absolute bottom-1 left-1 right-1 text-center text-[8px] font-black tracking-wider uppercase px-1 py-0.5 rounded-md bg-black/70 text-white backdrop-blur-sm">FRONT</span>
+                            </button>
+                            <button type="button" onclick="selectZodiacSignAndSide(${i}, 'back')" class="relative aspect-[4/5] rounded-xl overflow-hidden bg-zinc-900 cursor-pointer transition ${backActive ? 'ring-2 ring-amber-400 scale-[1.02]' : 'opacity-90 hover:opacity-100'}" aria-label="${esc(z.name)} Back view">
+                                <img src="${z.backImg}" onerror="handleZodiacCardImgError(this, '${esc(z.symbol + ' ' + z.name + ' BACK')}')" alt="${esc(z.name)} Back" class="w-full h-full object-cover">
+                                <span class="absolute bottom-1 left-1 right-1 text-center text-[8px] font-black tracking-wider uppercase px-1 py-0.5 rounded-md bg-black/70 text-white backdrop-blur-sm">BACK</span>
+                            </button>
                         </div>
-                        <p class="text-[11px] font-black truncate">${esc(z.name)}</p>
-                        <p class="text-[9px] opacity-75 truncate">${esc(z.dates)}</p>
-                    </button>`;
+                        <button type="button" onclick="selectZodiacSign(${i})" class="w-full text-left flex items-center justify-between gap-2 cursor-pointer">
+                            <div class="min-w-0">
+                                <p class="text-[11px] font-black truncate">${esc(z.symbol)} ${esc(z.name)}</p>
+                                <p class="text-[9px] opacity-75 truncate">${esc(z.dates)}</p>
+                            </div>
+                            <span class="shrink-0 text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full ${active ? 'bg-amber-400 text-zinc-950' : 'bg-purple-500/15 text-purple-600 dark:text-purple-300'}">${esc(z.element)}</span>
+                        </button>
+                    </div>`;
                 }).join('');
             }
             const zGarments = [16, 17, 18].map(id => products.find(p => p.id === id)).filter(Boolean);
