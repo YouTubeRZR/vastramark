@@ -2425,7 +2425,8 @@
         }
         function getCartTotals() {
             const subtotal = cart.reduce((s, it) => s + (it.custom ? it.custom.price * it.qty : it.price * it.qty), 0);
-            const bDisc = Math.min(bundleDiscount, subtotal);
+            const q = id => cart.filter(it => it.id === id).reduce((n, it) => n + it.qty, 0);
+            const bDisc = Math.min(bundleDiscount, 300 * (Math.min(q(1), q(12)) + Math.min(q(2), q(13))), subtotal);
             const autoOffer = subtotal >= 1999 ? 150 : 0;
             const promoDisc = promoApplied ? Math.round(Math.max(0, subtotal - bDisc - autoOffer) * 0.1) : 0;
             const total = Math.max(0, subtotal - bDisc - autoOffer - promoDisc);
