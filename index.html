@@ -1648,6 +1648,7 @@
         vastraSupabaseClient?.auth.onAuthStateChange((_e, session) => {
             document.body.classList.toggle('is-admin', session?.user?.app_metadata?.role === 'admin');
             setTimeout(loadCloudProducts, 0);
+            setTimeout(loadCloudOrders, 0);
         });
 
         function vastraAuthError(message) {
@@ -2064,7 +2065,7 @@
             if (loggedIn) {
                 if ($('ddUserName')) $('ddUserName').textContent = currentUser.name;
                 if ($('ddUserContact')) $('ddUserContact').textContent = currentUser.contact;
-                const myOrders = ordersDB.filter(o => normalizeContactKey(o.userContact) === normalizeContactKey(currentUser.contact));
+                const myOrders = ordersDB.filter(o => o.mine || normalizeContactKey(o.userContact) === normalizeContactKey(currentUser.contact));
                 if ($('ddOrdersCount')) $('ddOrdersCount').textContent = myOrders.length;
                 if ($('ddWishlistCount')) $('ddWishlistCount').textContent = wishlist.length;
             }
@@ -2125,6 +2126,7 @@
             if (size === (it.size || 'L')) return showToast('Choose a different size');
             o.exchangeRequested = true;
             o.exchange = { name: it.name, from: it.size || 'L', to: size, reason: ($('exReason_' + id)?.value || '').trim() };
+            callOrderRpc('request_exchange', { p_ref: String(o.id), p_exchange: o.exchange });
             saveAuthState(); renderAccountViews(); renderAdminPanel(); showToast('Exchange request submitted!');
         }
         let openOrderId = null;
@@ -2141,7 +2143,7 @@
             if (!o || !currentUser || normalizeContactKey(o.userContact) !== normalizeContactKey(currentUser.contact)) return;
             if (o.cancelled || (o.statusIndex ?? 0) >= 2) return renderAccountViews();
             if (btn.dataset.sure !== '1') { btn.dataset.sure = '1'; btn.textContent = 'Tap again to confirm cancellation'; return; }
-            o.cancelledBy = 'Customer'; o.cancelled = true; o.accepted = false; applyCodCancelPenalty(o); restoreStock(o); saveAuthState(); renderAccountViews(); renderProducts(); renderAdminPanel(); showToast(`Order #${id} cancelled`);
+            o.cancelledBy = 'Customer'; o.cancelled = true; o.accepted = false; applyCodCancelPenalty(o); restoreStock(o); callOrderRpc('cancel_order', { p_ref: String(o.id) }); saveAuthState(); renderAccountViews(); renderProducts(); renderAdminPanel(); showToast(`Order #${id} cancelled`);
         }
         function orderDetailHtml(o) {
             const meta = getOrderStatusMeta(o), items = o.items || [], first = items[0];
@@ -2167,7 +2169,7 @@
                 $('accProfileView').innerHTML = `<div class="glass rounded-2xl p-4 space-y-2 text-xs"><p class="font-black text-sm">${esc(currentUser.name)}</p><p class="text-zinc-500">${esc(currentUser.contact)}</p><p class="font-bold text-amber-600 dark:text-amber-400">COD Cancel Limit: ${codRec.remainingCancels ?? 3}/${codRec.maxLimit ?? 3}</p><textarea id="accAddressInput" rows="2" placeholder="Saved delivery address..." class="w-full glass px-3 py-2 rounded-xl text-xs mt-2">${esc(savedAddress)}</textarea><button type="button" onclick="saveAccountAddress()" class="bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-xs font-bold px-4 py-2 rounded-xl cursor-pointer">Save Address</button></div>`;
             }
             if ($('accOrdersView')) {
-                const mine = ordersDB.filter(o => normalizeContactKey(o.userContact) === normalizeContactKey(currentUser.contact));
+                const mine = ordersDB.filter(o => o.mine || normalizeContactKey(o.userContact) === normalizeContactKey(currentUser.contact));
                 const open = mine.find(o => String(o.id) === openOrderId);
                 $('accOrdersView').innerHTML = open ? orderDetailHtml(open) : mine.length ? mine.map(o => {
                     const meta = getOrderStatusMeta(o);
@@ -2491,7 +2493,8 @@
             (o.items || []).forEach(it => { if (it.id != null && inv[it.id]) inv[it.id].qty = (inv[it.id].qty || 0) + (it.qty || 1); });
             lsSet('vastra_inv', inv);
         }
-        function confirmOrder() {
+        let placingOrder = false;
+        async function confirmOrder() {
             const name = ($('coName')?.value || '').trim(), contact = ($('coContact')?.value || '').trim(), address = ($('coAddress')?.value || '').trim();
             if (!cart.length) return showToast('Your bag is empty.');
             if (!name || !contact || !address) return showToast('Please fill name, contact, and address.');
@@ -2504,13 +2507,20 @@
             const adv = needsAdvance ? Math.round(finalTotal * (codAdvancePct / 100)) : 0;
             let orderId;
             do { orderId = String(Math.floor(100000 + Math.random() * 900000)); } while (ordersDB.some(o => String(o.id) === orderId));
-            ordersDB.unshift({
+            const newOrder = {
                 id: orderId, userContact: contact, date: new Date().toLocaleDateString('en-IN'),
                 itemsCount: cart.reduce((s, it) => s + (it.qty || 1), 0), total: finalTotal, method,
                 statusIndex: 0, accepted: false, cancelled: false, exchangeRequested: false, shipName: name, address,
                 advanceRequired: needsAdvance, advancePct: needsAdvance ? codAdvancePct : 0, advancePaid: adv, balanceDue: Math.max(0, finalTotal - adv),
                 items: cart.map(it => ({ id: it.custom ? null : it.id, img: it.custom ? it.custom.baseImg : it.img, name: it.custom ? it.custom.name : it.name, qty: it.qty, size: it.custom ? it.custom.size : it.size, color: it.color, zodiacSign: it.zodiacSign || '', recipient: it.recipient || '', recipientNote: it.recipientNote || '' }))
-            });
+            };
+            if (placingOrder) return;
+            placingOrder = true;
+            const saved = await insertCloudOrder(newOrder);
+            placingOrder = false;
+            if (!saved) return;
+            newOrder.mine = true;
+            ordersDB.unshift(newOrder);
             cart.forEach(it => { if (!it.custom && inv[it.id]) inv[it.id].qty = Math.max(0, (inv[it.id].qty ?? 0) - (it.qty || 1)); });
             lsSet('vastra_inv', inv);
             cart = []; bundleDiscount = 0; promoApplied = false;
@@ -2859,7 +2869,7 @@
                 const res = await vastraSupabaseClient?.auth.getUser();
                 if (res?.data?.user?.app_metadata?.role !== 'admin') return showToast('Admin access only.');
             }
-            closeAccountDropdown(); switchAdminTab(activeAdminTab || 'orders'); setOverlayVisible('adminModal', true); }
+            loadCloudOrders(); closeAccountDropdown(); switchAdminTab(activeAdminTab || 'orders'); setOverlayVisible('adminModal', true); } 
         function closeAdminModal() { setOverlayVisible('adminModal', false); }
         function switchAdminTab(tab) {
             activeAdminTab = tab || 'orders';
@@ -2911,7 +2921,7 @@
             o.exchange = o.exchange || {};
             const now = exchangeStatus(o);
             if (now === 'Rejected' || (status === 'Rejected' ? now !== 'Requested' : EX_STEPS.indexOf(status) <= EX_STEPS.indexOf(now))) return;
-            o.exchange.status = status; saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Exchange ${status.toLowerCase()}`);
+            o.exchange.status = status; updateCloudOrder(o); saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Exchange ${status.toLowerCase()}`);
         }
         function renderAdminOrders() {
             const box = $('adminOrdersList'); if (!box) return;
@@ -2930,9 +2940,9 @@
                 return `<div class="glass rounded-2xl p-3.5 text-xs space-y-2.5"><div class="flex flex-wrap items-center justify-between gap-2"><div><span class="font-black">Order #${esc(o.id)}</span> <span class="text-zinc-500">• ${esc(o.userContact)} • ₹${o.total} (${esc(o.method)})</span></div><div class="flex items-center gap-1.5">${statusBadge}${o.exchangeRequested && !exRejected(o) ? `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300">Exchange</span>` : ''}</div></div>${o.method === 'COD' ? `<p class="text-[10px] text-zinc-500">COD Limit: <b>${codRec.remainingCancels ?? 3}/${codRec.maxLimit ?? 3}</b>${o.advanceRequired ? ` • Adv ₹${o.advancePaid} / Bal ₹${o.balanceDue}` : ''}</p>` : ''}<div class="flex flex-wrap items-center gap-1.5">${o.cancelled || isPending(o) ? '' : st.map((lbl, i) => `<button type="button" onclick="adminSetOrderStage('${esc(o.id)}',${i})" ${o.cancelled || i < idx ? 'disabled' : ''} class="disabled:opacity-35 disabled:cursor-not-allowed px-2.5 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${!o.cancelled && i === idx ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950' : 'glass'}">${lbl}</button>`).join('')}${isPending(o) ? `<button type="button" onclick="adminAcceptOrder('${esc(o.id)}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-600 text-white cursor-pointer">Accept</button>` : ''}${!o.cancelled && idx < 2 ? `<button type="button" onclick="adminCancelOrder('${esc(o.id)}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-rose-600 text-white cursor-pointer">Cancel</button>` : ''}</div></div>`;
             }).join('') : '<p class="text-xs text-zinc-500 glass rounded-2xl p-4 text-center">No orders in this filter.</p>');
         }
-        function adminAcceptOrder(id) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o) return; if (o.cancelled) return; o.accepted = true; saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} accepted`); }
-        function adminSetOrderStage(id, idx) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o || o.cancelled || idx <= (o.statusIndex ?? 0)) return; o.statusIndex = idx; if (idx >= 1) o.accepted = true; if (idx === 3) { o.deliveredAt = o.deliveredAt || Date.now(); awardCodDeliveryQuota(o); } saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} -> ${['Placed', 'Packed', 'Shipped', 'Delivered'][idx]}`); }
-        function adminCancelOrder(id) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o || o.cancelled || (o.statusIndex ?? 0) >= 2) return; o.cancelledBy = 'Admin'; o.cancelled = true; o.accepted = false; applyCodCancelPenalty(o); restoreStock(o); saveAuthState(); renderProducts(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} cancelled`); }
+        function adminAcceptOrder(id) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o) return; if (o.cancelled) return; o.accepted = true; updateCloudOrder(o); saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} accepted`); }
+        function adminSetOrderStage(id, idx) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o || o.cancelled || idx <= (o.statusIndex ?? 0)) return; o.statusIndex = idx; if (idx >= 1) o.accepted = true; if (idx === 3) { o.deliveredAt = o.deliveredAt || Date.now(); awardCodDeliveryQuota(o); } updateCloudOrder(o); saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} -> ${['Placed', 'Packed', 'Shipped', 'Delivered'][idx]}`); }
+        function adminCancelOrder(id) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o || o.cancelled || (o.statusIndex ?? 0) >= 2) return; o.cancelledBy = 'Admin'; o.cancelled = true; o.accepted = false; applyCodCancelPenalty(o); restoreStock(o); updateCloudOrder(o); saveAuthState(); renderProducts(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} cancelled`); }
         function renderAdminProducts() {
             const box = $('adminProductsList'); if (!box) return;
             const filtered = products.filter(p => prodFilter === 'all' ? true : p.category === prodFilter);
@@ -2949,6 +2959,36 @@
             inv[id] = { qty: 10, reorder: 5 }; lsSet('vastra_inv', inv); saveProducts();
             e.target.reset(); admImages = []; renderAdmImages(); admColors = ['#18181b']; renderProducts(); initCustomStudio(); renderAdminPanel(); showToast(`${name} added to catalog!`);
         }
+        // ---- Orders: Supabase sync ----
+        const orderColumns = o => ({ status_index: o.statusIndex ?? 0, accepted: !!o.accepted, cancelled: !!o.cancelled, cancelled_by: o.cancelledBy || null, exchange: o.exchangeRequested ? (o.exchange || {}) : null });
+        async function insertCloudOrder(o) {
+            const user = (await vastraSupabaseClient?.auth.getSession())?.data?.session?.user;
+            if (!user) { showToast('Order place karne ke liye pehle login karein.'); return false; }
+            const { error } = await vastraSupabaseClient.from('orders').insert({ ref: String(o.id), data: o, contact: o.userContact, ship_name: o.shipName, address: o.address, items: o.items, total: o.total, method: o.method });
+            if (error) { showToast('Order save nahi hua: ' + error.message); return false; }
+            return true;
+        }
+        async function loadCloudOrders() {
+            const user = (await vastraSupabaseClient?.auth.getSession())?.data?.session?.user;
+            let rows = [];
+            if (user) {
+                const res = await vastraSupabaseClient.from('orders').select('*').order('created_at', { ascending: false });
+                if (res.error) return showToast('Orders load nahi hue: ' + res.error.message);
+                rows = res.data;
+            }
+            ordersDB = rows.map(r => ({ ...r.data, id: r.ref, mine: r.user_id === user.id, statusIndex: r.status_index, accepted: r.accepted, cancelled: r.cancelled, cancelledBy: r.cancelled_by, exchangeRequested: !!r.exchange, exchange: r.exchange || undefined }));
+            lsSet('vastra_orders', ordersDB);
+            renderAccountViews(); renderAdminPanel();
+        }
+        async function updateCloudOrder(o) {
+            const { data, error } = await vastraSupabaseClient.from('orders').update(orderColumns(o)).eq('ref', String(o.id)).select('ref');
+            if (error || !data.length) { showToast('Order update save nahi hua'); loadCloudOrders(); }
+        }
+        async function callOrderRpc(name, args) {
+            const { error } = await vastraSupabaseClient.rpc(name, args);
+            if (error) { showToast('Save nahi hua: ' + error.message); loadCloudOrders(); }
+        }
+
         // ---- Products: Supabase sync ----
         let pushQueue = Promise.resolve();
         const isAdminUser = () => document.body.classList.contains('is-admin');
