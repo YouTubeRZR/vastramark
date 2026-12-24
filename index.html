@@ -330,6 +330,7 @@
             overflow-y: auto;
         }
     </style>
+<style>body:not(.is-admin) [onclick*="openAdminModal"]{display:none!important}</style>
 </head>
 <body class="text-zinc-900 dark:text-zinc-100 antialiased relative">
 
@@ -1637,13 +1638,16 @@
     <script>
         // VASTRA Supabase browser client. Publishable keys are intended for browser use;
         // never put a Supabase secret/service_role key in this file.
-        const VASTRA_SUPABASE_URL = 'https://ejmngpvmefvccclmodma.supabase.co';
-        const VASTRA_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ASLFPLLU1Cxuz4nIZNIyAQ_9JHu5Glq';
+        const VASTRA_SUPABASE_URL = 'https://fnhvdukteoneifuwmwnc.supabase.co';
+        const VASTRA_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_x8RrkWEnVkNDEMCeEI9DHA_LQ1CODKj';
         const vastraSupabaseClient = window.supabase?.createClient
             ? window.supabase.createClient(VASTRA_SUPABASE_URL, VASTRA_SUPABASE_PUBLISHABLE_KEY, {
                 auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
               })
             : null;
+        vastraSupabaseClient?.auth.onAuthStateChange((_e, session) => {
+            document.body.classList.toggle('is-admin', session?.user?.app_metadata?.role === 'admin');
+        });
 
         function vastraAuthError(message) {
             const target = $('loginError') && !$('loginForm')?.classList.contains('hidden')
@@ -2136,7 +2140,7 @@
             if (!o || !currentUser || normalizeContactKey(o.userContact) !== normalizeContactKey(currentUser.contact)) return;
             if (o.cancelled || (o.statusIndex ?? 0) >= 2) return renderAccountViews();
             if (btn.dataset.sure !== '1') { btn.dataset.sure = '1'; btn.textContent = 'Tap again to confirm cancellation'; return; }
-            o.cancelledBy = 'Customer'; o.cancelled = true; o.accepted = false; applyCodCancelPenalty(o); saveAuthState(); renderAccountViews(); renderAdminPanel(); showToast(`Order #${id} cancelled`);
+            o.cancelledBy = 'Customer'; o.cancelled = true; o.accepted = false; applyCodCancelPenalty(o); restoreStock(o); saveAuthState(); renderAccountViews(); renderProducts(); renderAdminPanel(); showToast(`Order #${id} cancelled`);
         }
         function orderDetailHtml(o) {
             const meta = getOrderStatusMeta(o), items = o.items || [], first = items[0];
@@ -2482,22 +2486,29 @@
                 if ($('codBalanceAmt')) $('codBalanceAmt').textContent = '₹' + Math.max(0, finalTotal - adv);
             }
         }
+        function restoreStock(o) {
+            (o.items || []).forEach(it => { if (it.id != null && inv[it.id]) inv[it.id].qty = (inv[it.id].qty || 0) + (it.qty || 1); });
+            lsSet('vastra_inv', inv);
+        }
         function confirmOrder() {
             const name = ($('coName')?.value || '').trim(), contact = ($('coContact')?.value || '').trim(), address = ($('coAddress')?.value || '').trim();
+            if (!cart.length) return showToast('Your bag is empty.');
             if (!name || !contact || !address) return showToast('Please fill name, contact, and address.');
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) && !/^[6-9]\d{9}$/.test(contact)) return showToast('Enter a valid email or 10-digit mobile number.');
             const method = getPayMethod(), { total } = getCartTotals();
             const finalTotal = Math.max(0, total + (method === 'UPI' ? -50 : method === 'COD' ? 49 : 0));
             const codRec = getCodLimitRecord(contact);
             const needsAdvance = method === 'COD' && (codRec.remainingCancels ?? 3) <= 0;
             if (needsAdvance && !$('codAdvanceConfirm')?.checked) return showToast('Please confirm the advance deposit for COD.');
             const adv = needsAdvance ? Math.round(finalTotal * (codAdvancePct / 100)) : 0;
-            const orderId = String(Math.floor(100000 + Math.random() * 900000));
+            let orderId;
+            do { orderId = String(Math.floor(100000 + Math.random() * 900000)); } while (ordersDB.some(o => String(o.id) === orderId));
             ordersDB.unshift({
                 id: orderId, userContact: contact, date: new Date().toLocaleDateString('en-IN'),
                 itemsCount: cart.reduce((s, it) => s + (it.qty || 1), 0), total: finalTotal, method,
                 statusIndex: 0, accepted: false, cancelled: false, exchangeRequested: false, shipName: name, address,
                 advanceRequired: needsAdvance, advancePct: needsAdvance ? codAdvancePct : 0, advancePaid: adv, balanceDue: Math.max(0, finalTotal - adv),
-                items: cart.map(it => ({ img: it.custom ? it.custom.baseImg : it.img, name: it.custom ? it.custom.name : it.name, qty: it.qty, size: it.custom ? it.custom.size : it.size, color: it.color, zodiacSign: it.zodiacSign || '', recipient: it.recipient || '', recipientNote: it.recipientNote || '' }))
+                items: cart.map(it => ({ id: it.custom ? null : it.id, img: it.custom ? it.custom.baseImg : it.img, name: it.custom ? it.custom.name : it.name, qty: it.qty, size: it.custom ? it.custom.size : it.size, color: it.color, zodiacSign: it.zodiacSign || '', recipient: it.recipient || '', recipientNote: it.recipientNote || '' }))
             });
             cart.forEach(it => { if (!it.custom && inv[it.id]) inv[it.id].qty = Math.max(0, (inv[it.id].qty ?? 0) - (it.qty || 1)); });
             lsSet('vastra_inv', inv);
@@ -2840,7 +2851,14 @@
         function setProdFilter(f) { prodFilter = f; renderAdminProducts(); }
         function setInvFilter(f) { invFilter = f; renderAdminInventory(); }
         function setFbFilter(f) { fbFilter = f; renderAdminFeedbacks(); }
-        function openAdminModal() { closeAccountDropdown(); switchAdminTab(activeAdminTab || 'orders'); setOverlayVisible('adminModal', true); }
+        // Backend ready hone par true karein. Ye sirf UI lock hai; asli security database ke RLS se aati hai.
+        const ADMIN_REQUIRE_ROLE = true;
+        async function openAdminModal() {
+            if (ADMIN_REQUIRE_ROLE) {
+                const res = await vastraSupabaseClient?.auth.getUser();
+                if (res?.data?.user?.app_metadata?.role !== 'admin') return showToast('Admin access only.');
+            }
+            closeAccountDropdown(); switchAdminTab(activeAdminTab || 'orders'); setOverlayVisible('adminModal', true); }
         function closeAdminModal() { setOverlayVisible('adminModal', false); }
         function switchAdminTab(tab) {
             activeAdminTab = tab || 'orders';
@@ -2913,7 +2931,7 @@
         }
         function adminAcceptOrder(id) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o) return; if (o.cancelled) return; o.accepted = true; saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} accepted`); }
         function adminSetOrderStage(id, idx) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o || o.cancelled || idx <= (o.statusIndex ?? 0)) return; o.statusIndex = idx; if (idx >= 1) o.accepted = true; if (idx === 3) { o.deliveredAt = o.deliveredAt || Date.now(); awardCodDeliveryQuota(o); } saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} -> ${['Placed', 'Packed', 'Shipped', 'Delivered'][idx]}`); }
-        function adminCancelOrder(id) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o || o.cancelled || (o.statusIndex ?? 0) >= 2) return; o.cancelledBy = 'Admin'; o.cancelled = true; o.accepted = false; applyCodCancelPenalty(o); saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} cancelled`); }
+        function adminCancelOrder(id) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o || o.cancelled || (o.statusIndex ?? 0) >= 2) return; o.cancelledBy = 'Admin'; o.cancelled = true; o.accepted = false; applyCodCancelPenalty(o); restoreStock(o); saveAuthState(); renderProducts(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} cancelled`); }
         function renderAdminProducts() {
             const box = $('adminProductsList'); if (!box) return;
             const filtered = products.filter(p => prodFilter === 'all' ? true : p.category === prodFilter);
