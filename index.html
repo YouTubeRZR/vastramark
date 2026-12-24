@@ -2977,7 +2977,7 @@
                 const rzp = new Razorpay({
                     key: data.key_id, order_id: data.order_id, amount: data.amount, currency: data.currency,
                     name: 'VASTRA', description: 'Order #' + order.id,
-                    method: { upi, card: !upi, netbanking: false, wallet: false },
+                    method: upi ? undefined : { upi: false, card: true, netbanking: false, wallet: false },
                     handler: async (res) => {
                         const check = await vastraSupabaseClient.functions.invoke('verify-payment-ts', { body: res });
                         if (check.error || !check.data?.success) showToast('Payment verify nahi hua. Dobara pay na karein, humse contact karein. Order #' + order.id);
