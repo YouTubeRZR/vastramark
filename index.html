@@ -1647,6 +1647,7 @@
             : null;
         vastraSupabaseClient?.auth.onAuthStateChange((_e, session) => {
             document.body.classList.toggle('is-admin', session?.user?.app_metadata?.role === 'admin');
+            setTimeout(loadCloudProducts, 0);
         });
 
         function vastraAuthError(message) {
@@ -2300,7 +2301,7 @@
             const p = products.find(x => x.id === id); if (!p) return;
             const url = prompt('Video link (YouTube, ya .mp4 file ka path). Hatane ke liye khali chhodo.', p.video || '');
             if (url === null) return;
-            p.video = url.trim(); lsSet('vastra_products', products); renderProducts(); renderAdminPanel(); showToast(p.video ? 'Video saved' : 'Video removed');
+            p.video = url.trim(); saveProducts(); renderProducts(); renderAdminPanel(); showToast(p.video ? 'Video saved' : 'Video removed');
         }
         function sliderHtml(p) {
             const n = slideCount(p), many = n > 1;
@@ -2945,10 +2946,54 @@
             const id = Date.now(), tier = price < 1000 ? 'Entry' : price < 2000 ? 'Mid' : 'Premium';
             products.unshift({ id, name, category, tier, price, mrp: Math.round(price * 1.3), stock: badge, colors: [...admColors], img: admImages[0], images: [...admImages], video: ($('admProdVideo')?.value || '').trim(), rating: '4.9', isNew: true });
             try { localStorage.setItem('vastra_products', JSON.stringify(products)); } catch { products.shift(); return showToast('Storage is full. Delete some products first.'); }
-            inv[id] = { qty: 10, reorder: 5 }; lsSet('vastra_inv', inv); lsSet('vastra_products', products);
+            inv[id] = { qty: 10, reorder: 5 }; lsSet('vastra_inv', inv); saveProducts();
             e.target.reset(); admImages = []; renderAdmImages(); admColors = ['#18181b']; renderProducts(); initCustomStudio(); renderAdminPanel(); showToast(`${name} added to catalog!`);
         }
-        function adminDeleteProduct(id) { products = products.filter(p => p.id !== id); lsSet('vastra_products', products); renderProducts(); initCustomStudio(); renderAdminPanel(); showToast('Product removed'); }
+        // ---- Products: Supabase sync ----
+        let pushQueue = Promise.resolve();
+        const isAdminUser = () => document.body.classList.contains('is-admin');
+        async function loadCloudProducts() {
+            const { data, error } = await vastraSupabaseClient.from('products').select('details').order('id');
+            if (error) return showToast('Products load nahi hue: ' + error.message);
+            window.cloudReady = true;
+            if (!data.length) { if (isAdminUser()) saveProducts(); return; }
+            products = data.map(r => r.details);
+            lsSet('vastra_products', products);
+            ensureInv(); renderProducts(); initCustomStudio();
+        }
+        async function uploadImages(node) {
+            for (const k in node) {
+                const v = node[k];
+                if (typeof v === 'string' && v.startsWith('data:image/')) {
+                    const blob = await (await fetch(v)).blob();
+                    const path = `${crypto.randomUUID()}.${blob.type.split('/')[1]}`;
+                    const bucket = vastraSupabaseClient.storage.from('product-images');
+                    const { error } = await bucket.upload(path, blob, { contentType: blob.type });
+                    if (error) throw error;
+                    node[k] = bucket.getPublicUrl(path).data.publicUrl;
+                } else if (v && typeof v === 'object') await uploadImages(v);
+            }
+        }
+        function saveProducts() {
+            lsSet('vastra_products', products);
+            if (!window.cloudReady || !isAdminUser()) return;
+            pushQueue = pushQueue.then(async () => {
+                await uploadImages(products);
+                const rows = products.map(p => ({ id: p.id, name: p.name, category: p.category || 'Other', price: Math.round(+p.price || 0), images: p.images || [], details: p }));
+                const { error } = await vastraSupabaseClient.from('products').upsert(rows);
+                if (error) throw error;
+                lsSet('vastra_products', products);
+                showToast('Products database mein save ho gaye');
+            }).catch(e => showToast('Save failed: ' + e.message));
+        }
+        function deleteCloudProduct(id) {
+            if (!window.cloudReady || !isAdminUser()) return;
+            pushQueue = pushQueue.then(async () => {
+                const { error } = await vastraSupabaseClient.from('products').delete().eq('id', id);
+                if (error) throw error;
+            }).catch(e => showToast('Delete failed: ' + e.message));
+        }
+        function adminDeleteProduct(id) { deleteCloudProduct(id); products = products.filter(p => p.id !== id); saveProducts(); renderProducts(); initCustomStudio(); renderAdminPanel(); showToast('Product removed'); }
         function ensureInv() {
             let changed = false;
             products.forEach(p => { if (!inv[p.id]) { inv[p.id] = { qty: p.id % 5 === 0 ? 3 : 12, reorder: 5 }; changed = true; } });
@@ -3000,9 +3045,9 @@
             if (!p) return;
             p.colors = p.colors || []; const clean = String(hex || '#18181b').toLowerCase();
             if (!p.colors.includes(clean)) p.colors.push(clean);
-            lsSet('vastra_products', products); renderProducts(); renderAdminProductColors(); showToast('Variant added!');
+            saveProducts(); renderProducts(); renderAdminProductColors(); showToast('Variant added!');
         }
-        function adminRemoveProductColor(pid, idx) { const p = products.find(x => x.id === pid); if (!p || !p.colors || p.colors.length <= 1) return; p.colors.splice(idx, 1); lsSet('vastra_products', products); renderProducts(); renderAdminProductColors(); }
+        function adminRemoveProductColor(pid, idx) { const p = products.find(x => x.id === pid); if (!p || !p.colors || p.colors.length <= 1) return; p.colors.splice(idx, 1); saveProducts(); renderProducts(); renderAdminProductColors(); }
         function renderAdminFeedbacks() {
             const box = $('adminFeedbackList'); if (!box) return;
             const filtered = feedbacksDB.filter(f => fbFilter === 'unread' ? !(f.reply && String(f.reply).trim()) : fbFilter === 'replied' ? !!(f.reply && String(f.reply).trim()) : true);
