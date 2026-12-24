@@ -2968,7 +2968,8 @@
             const user = (await vastraSupabaseClient?.auth.getSession())?.data?.session?.user;
             if (!user) { showToast('Order place karne ke liye pehle login karein.'); return false; }
             const { error } = await vastraSupabaseClient.from('orders').insert({ ref: String(o.id), data: o, contact: o.userContact, ship_name: o.shipName, address: o.address, items: o.items, total: o.total, method: o.method });
-            if (error) { showToast('Order save nahi hua: ' + error.message); return false; }
+            if (error) { showToast('Order save nahi hua: ' + error.message); loadCloudProducts(); return false; }
+            loadCloudProducts();
             return true;
         }
         async function loadCloudOrders() {
@@ -2986,23 +2987,27 @@
         async function updateCloudOrder(o) {
             const { data, error } = await vastraSupabaseClient.from('orders').update(orderColumns(o)).eq('ref', String(o.id)).select('ref');
             if (error || !data.length) { showToast('Order update save nahi hua'); loadCloudOrders(); }
+            loadCloudProducts();
         }
         async function callOrderRpc(name, args) {
             const { error } = await vastraSupabaseClient.rpc(name, args);
             if (error) { showToast('Save nahi hua: ' + error.message); loadCloudOrders(); }
+            loadCloudProducts();
         }
 
         // ---- Products: Supabase sync ----
         let pushQueue = Promise.resolve();
         const isAdminUser = () => document.body.classList.contains('is-admin');
         async function loadCloudProducts() {
-            const { data, error } = await vastraSupabaseClient.from('products').select('details').order('id');
+            const { data, error } = await vastraSupabaseClient.from('products').select('id,stock,details').order('id');
             if (error) return showToast('Products load nahi hue: ' + error.message);
             window.cloudReady = true;
             if (!data.length) { if (isAdminUser()) saveProducts(); return; }
             products = data.map(r => r.details);
             lsSet('vastra_products', products);
-            ensureInv(); renderProducts(); initCustomStudio();
+            ensureInv();
+            data.forEach(r => { const p = r.details; inv[p.id] = { reorder: 5, ...inv[p.id], qty: r.stock }; });
+            lsSet('vastra_inv', inv); renderProducts(); initCustomStudio(); renderAdminPanel();
         }
         async function uploadImages(node) {
             for (const k in node) {
@@ -3042,8 +3047,8 @@
             products.forEach(p => { if (!inv[p.id]) { inv[p.id] = { qty: p.id % 5 === 0 ? 3 : 12, reorder: 5 }; changed = true; } });
             if (changed) lsSet('vastra_inv', inv);
         }
-        function adjInv(id, d) { ensureInv(); inv[id].qty = Math.max(0, (inv[id].qty || 0) + d); lsSet('vastra_inv', inv); renderAdminPanel(); showToast(`Stock updated: ${inv[id].qty}`); }
-        function restockAllLow() { ensureInv(); products.forEach(p => { if ((inv[p.id]?.qty ?? 0) <= (inv[p.id]?.reorder ?? 5)) inv[p.id].qty = (inv[p.id].qty || 0) + 5; }); lsSet('vastra_inv', inv); renderAdminPanel(); showToast('Low stock items restocked (+5)'); }
+        function adjInv(id, d) { ensureInv(); callOrderRpc('adjust_stock', { p_id: id, p_delta: d }); inv[id].qty = Math.max(0, (inv[id].qty || 0) + d); lsSet('vastra_inv', inv); renderAdminPanel(); showToast(`Stock updated: ${inv[id].qty}`); }
+        function restockAllLow() { ensureInv(); products.forEach(p => { if ((inv[p.id]?.qty ?? 0) <= (inv[p.id]?.reorder ?? 5)) { inv[p.id].qty = (inv[p.id].qty || 0) + 5; callOrderRpc('adjust_stock', { p_id: p.id, p_delta: 5 }); } }); lsSet('vastra_inv', inv); renderAdminPanel(); showToast('Low stock items restocked (+5)'); }
         function renderAdminInventory() {
             ensureInv();
             const totalUnits = products.reduce((s, p) => s + (inv[p.id]?.qty ?? 0), 0);
