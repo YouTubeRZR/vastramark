@@ -2867,7 +2867,7 @@
             const activeOrders = ordersDB.filter(o => !o.cancelled);
             const revenue = activeOrders.reduce((s, o) => s + (+o.total || 0), 0);
             if ($('adminRevenue')) $('adminRevenue').textContent = '₹' + revenue;
-            if ($('adminActiveOrders')) $('adminActiveOrders').textContent = ordersDB.filter(o => !o.cancelled && !o.accepted && (o.statusIndex ?? 0) < 3).length;
+            if ($('adminActiveOrders')) $('adminActiveOrders').textContent = ordersDB.filter(o => !o.cancelled && !exRejected(o) && ((o.statusIndex ?? 0) < 3 || (o.exchangeRequested && exchangeStatus(o) !== 'Delivered'))).length;
             if ($('adminProductCount')) $('adminProductCount').textContent = products.length;
             if ($('adminColorCount')) $('adminColorCount').textContent = customColors.length;
             updateFeedbackNotificationBadges();
