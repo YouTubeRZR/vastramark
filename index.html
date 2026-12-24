@@ -2830,7 +2830,7 @@
             const fake = /^(\d)\1{9}$/.test(d) || d === '9876543210';
             return /^[6-9]\d{9}$/.test(d) && !fake ? d : null;
         }
-        function handleFeedbackSubmit(e) {
+        async function handleFeedbackSubmit(e) {
             e.preventDefault();
             const msg = ($('fbMessage')?.value || '').trim(), err = $('feedbackError');
             if (selectedFeedbackRating < 1 || !msg) { if (err) { err.textContent = 'Please rate (1–5) and enter feedback.'; err.classList.remove('hidden'); } return; }
@@ -2840,16 +2840,18 @@
             const today = new Date().toLocaleDateString('en-IN');
             const sent = lsGet('vastra_fb_limit', {});
             if (sent.device === today || sent[contact] === today) return showFbError('You have already sent feedback today. Please try again tomorrow.');
+            const { error: saveError } = await vastraSupabaseClient.from('feedbacks').insert({ name: ($('fbName')?.value || '').trim().slice(0, 80) || 'Anonymous', contact, category: $('fbTopic')?.value || 'Other', rating: selectedFeedbackRating || null, message: String(msg).slice(0, 2000) });
+            if (saveError) return showFbError('Feedback could not be sent. Please try again.');
             sent.device = today; sent[contact] = today; lsSet('vastra_fb_limit', sent);
-            feedbacksDB.unshift({ id: Date.now(), name: ($('fbName')?.value || '').trim() || 'Anonymous', contact, topic: $('fbTopic')?.value || 'Other', rating: selectedFeedbackRating, message: msg, date: new Date().toLocaleDateString('en-IN'), reply: '' });
-            lsSet('vastra_feedbacks', feedbacksDB); updateFeedbackNotificationBadges(); renderAdminFeedbacks();
             $('feedbackForm')?.reset(); setFeedbackRating(0); err?.classList.add('hidden'); $('feedbackSuccess')?.classList.remove('hidden');
             showToast('Thank you for your feedback!');
         }
-        function handleSubscribeSubmit(e) {
+        async function handleSubscribeSubmit(e) {
             e.preventDefault();
             const email = ($('subEmail')?.value || '').trim(), err = $('subscribeError');
             if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { if (err) { err.textContent = 'Enter a valid email.'; err.classList.remove('hidden'); } return; }
+            const { error: saveError } = await vastraSupabaseClient.from('subscribers').insert({ email: email.toLowerCase() });
+            if (saveError && saveError.code !== '23505') return showToast('Subscribe nahi ho paya. Dobara try karein.');
             lsSet('vastra_subscribed_email', email); err?.classList.add('hidden'); $('subscribeSuccess')?.classList.remove('hidden');
             showToast('Welcome to the M.A.R.K Club!');
         }
@@ -2972,7 +2974,23 @@
             loadCloudProducts();
             return true;
         }
+        async function loadCloudFeedbacks() {
+            let rows = [];
+            if (isAdminUser()) {
+                const { data, error } = await vastraSupabaseClient.from('feedbacks').select('*').order('created_at', { ascending: false });
+                if (error) return showToast('Feedback load nahi hua: ' + error.message);
+                rows = data;
+            }
+            feedbacksDB = rows.map(r => ({ id: r.id, name: r.name, contact: r.contact, topic: r.category, rating: r.rating || 0, message: r.message, date: new Date(r.created_at).toLocaleDateString('en-IN'), reply: r.reply || '' }));
+            lsSet('vastra_feedbacks', feedbacksDB); updateFeedbackNotificationBadges(); renderAdminPanel();
+        }
+        async function changeCloudFeedback(id, changes) {
+            const table = vastraSupabaseClient.from('feedbacks');
+            const { error } = await (changes ? table.update(changes) : table.delete()).eq('id', id);
+            if (error) { showToast('Save nahi hua: ' + error.message); loadCloudFeedbacks(); }
+        }
         async function loadCloudOrders() {
+            loadCloudFeedbacks();
             const user = (await vastraSupabaseClient?.auth.getSession())?.data?.session?.user;
             let rows = [];
             if (user) {
@@ -3104,8 +3122,8 @@
                 return `<div class="glass rounded-2xl p-4 space-y-2.5 text-xs"><div class="flex flex-wrap items-center justify-between gap-2"><div><span class="font-black">${esc(f.name)}</span> <span class="text-zinc-500">• ${f.contact ? esc(f.contact) + ' • ' : ''}${esc(f.topic)} • ${esc(f.date)}</span></div><div class="flex items-center gap-1.5"><span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold ${isUnread ? 'bg-rose-500/15 text-rose-500' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'}">${isUnread ? 'NEW' : 'REPLIED'}</span><span class="text-amber-400 font-bold">${'★'.repeat(f.rating || 5)}</span></div></div><p class="text-zinc-700 dark:text-zinc-300">${esc(f.message)}</p><div class="flex gap-2"><input id="fbReply_${f.id}" type="text" value="${esc(f.reply || '')}" placeholder="Write reply..." class="flex-1 glass px-3 py-2 rounded-xl text-xs focus:outline-none"><button type="button" onclick="adminReplyFeedback(${f.id})" class="bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 font-bold px-3.5 py-2 rounded-xl text-[10px] uppercase cursor-pointer">Reply</button><button type="button" onclick="adminDeleteFeedback(${f.id})" class="bg-rose-500/15 text-rose-500 font-bold px-3 py-2 rounded-xl text-[10px] cursor-pointer">Delete</button></div></div>`;
             }).join('') : '<p class="text-xs text-zinc-500 glass rounded-2xl p-4 text-center">No feedback in this filter.</p>');
         }
-        function adminReplyFeedback(id) { const f = feedbacksDB.find(x => x.id === id); if (!f) return; f.reply = ($('fbReply_' + id)?.value || '').trim(); lsSet('vastra_feedbacks', feedbacksDB); updateFeedbackNotificationBadges(); renderAdminFeedbacks(); showToast('Reply saved!'); }
-        function adminDeleteFeedback(id) { feedbacksDB = feedbacksDB.filter(x => x.id !== id); lsSet('vastra_feedbacks', feedbacksDB); updateFeedbackNotificationBadges(); renderAdminFeedbacks(); showToast('Feedback deleted'); }
+        function adminReplyFeedback(id) { const f = feedbacksDB.find(x => x.id === id); if (!f) return; f.reply = ($('fbReply_' + id)?.value || '').trim(); changeCloudFeedback(id, { reply: f.reply }); lsSet('vastra_feedbacks', feedbacksDB); updateFeedbackNotificationBadges(); renderAdminFeedbacks(); showToast('Reply saved!'); }
+        function adminDeleteFeedback(id) { changeCloudFeedback(id, null); feedbacksDB = feedbacksDB.filter(x => x.id !== id); lsSet('vastra_feedbacks', feedbacksDB); updateFeedbackNotificationBadges(); renderAdminFeedbacks(); showToast('Feedback deleted'); }
         function exportCSV(type) {
             let rows = [], name = type + '.csv';
             if (type === 'orders') { rows = [['id', 'user', 'date', 'total', 'method', 'status'], ...ordersDB.map(o => [o.id, o.userContact, o.date, o.total, o.method, o.cancelled ? 'Cancelled' : 'Active'])]; }
