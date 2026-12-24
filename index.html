@@ -2971,7 +2971,12 @@
             const cancel = async (msg) => { await callOrderRpc('cancel_order', { p_ref: String(order.id) }); showToast(msg); return false; };
             if (!window.Razorpay) return cancel('Payment page load nahi hua. Dobara try karein.');
             const { data, error } = await vastraSupabaseClient.functions.invoke('create-order-ts', { body: { ref: String(order.id) } });
-            if (error || !data?.order_id) return cancel('Payment shuru nahi ho paya. Dobara try karein.');
+            if (error || !data?.order_id) {
+                const info = await error?.context?.json?.().catch(() => null);
+                const reason = (error?.context?.status || '') + ' ' + (info?.error || info?.message || error?.message || 'no order id') + ' (Order #' + order.id + ')';
+                alert('Payment error: ' + reason);
+                return cancel('Payment shuru nahi ho paya.');
+            }
             const upi = String(order.method).toUpperCase() === 'UPI';
             return new Promise(resolve => {
                 const rzp = new Razorpay({
