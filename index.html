@@ -355,7 +355,7 @@
         <header class="sticky top-3 z-[9990] px-3 sm:px-6 max-w-7xl mx-auto">
             <nav class="glass-strong rounded-2xl px-3 sm:px-6 py-3 shadow-lg flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 sm:gap-3">
-                    <button type="button" data-nav-action="menu" onclick="toggleMobileMenu(true)" class="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition md:hidden cursor-pointer" aria-label="Open menu">
+                    <button type="button" data-nav-action="menu" onclick="toggleMobileMenu(true)" class="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition cursor-pointer" aria-label="Open menu">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10"/>
                         </svg>
@@ -364,17 +364,6 @@
                         <span class="text-lg sm:text-xl font-black tracking-[0.18em]">VASTRA</span>
                         <span class="text-[9px] font-semibold tracking-[0.26em] text-zinc-500 dark:text-zinc-400 mt-0.5">M.A.R.K FASHION</span>
                     </a>
-                </div>
-
-                <div class="hidden md:flex items-center gap-5 text-xs font-bold tracking-wider uppercase">
-                    <button type="button" onclick="applyQuickFilter('All')" class="hover:text-amber-600 dark:hover:text-amber-400 transition cursor-pointer">All</button>
-                    <button type="button" onclick="applyQuickFilter('Men')" class="hover:text-amber-600 dark:hover:text-amber-400 transition cursor-pointer">Men</button>
-                    <button type="button" onclick="applyQuickFilter('Women')" class="hover:text-amber-600 dark:hover:text-amber-400 transition cursor-pointer">Women</button>
-                    <button type="button" onclick="applyQuickFilter('Kids')" class="hover:text-amber-600 dark:hover:text-amber-400 transition cursor-pointer">Kids</button>
-                    <button type="button" onclick="applyQuickFilter('Footwear')" class="hover:text-amber-600 dark:hover:text-amber-400 transition cursor-pointer">Footwear</button>
-                    <a href="#zodiac" class="hover:text-amber-600 dark:hover:text-amber-400 transition cursor-pointer">Zodiac Signs</a>
-                    <a href="#customize" class="hover:text-amber-600 dark:hover:text-amber-400 transition cursor-pointer">Customize</a>
-                    <a href="#lookbook" class="hover:text-amber-600 dark:hover:text-amber-400 transition cursor-pointer">Lookbook</a>
                 </div>
 
                 <div class="flex items-center gap-0.5 sm:gap-1.5">
@@ -1023,6 +1012,27 @@
         </section>
 
         <!-- 10. Customer Feedback Form Section -->
+        <section id="about" class="scroll-mt-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
+            <div class="rounded-[2rem] bg-zinc-950 text-white border border-white/10 p-7 md:p-12 grid md:grid-cols-2 gap-8 md:gap-14 items-center shadow-2xl">
+                <div>
+                    <h2 class="text-4xl md:text-6xl font-black leading-[1.02] tracking-tight">Wear what feels like you.</h2>
+                    <p class="text-sm text-zinc-300 mt-5 max-w-md leading-relaxed">We are VASTRA by M.A.R.K Fashion. Pick a ready style, find your sign, or design a piece of your own.</p>
+                    <a href="#customize" class="inline-block mt-6 px-6 py-3 rounded-full bg-amber-300 text-zinc-950 text-xs font-black hover:bg-white transition">Design your piece</a>
+                </div>
+                <ul><li class="py-4 border-t border-white/15"><p class="text-lg font-black text-amber-300">Everyday wear</p><p class="text-xs text-zinc-400 mt-1">Clothing for men, women and kids.</p></li><li class="py-4 border-t border-white/15"><p class="text-lg font-black text-amber-300">Footwear</p><p class="text-xs text-zinc-400 mt-1">Pairs to finish the look.</p></li><li class="py-4 border-t border-white/15"><p class="text-lg font-black text-amber-300">Made personal</p><p class="text-xs text-zinc-400 mt-1">Zodiac pieces and custom designs.</p></li></ul>
+            </div>
+        </section>
+
+        <section id="blog" class="scroll-mt-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
+            <h2 class="text-3xl md:text-4xl font-black tracking-tight">Style notes</h2>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1 mb-6">Small tips on fit, care and styling from our blog.</p>
+            <div class="grid md:grid-cols-3 gap-4">
+                <article class="glass rounded-3xl overflow-hidden shadow-lg"><div class="h-44 bg-gradient-to-br from-rose-900 via-rose-700 to-amber-300" aria-hidden="true"></div><div class="p-5"><h3 class="text-base font-black">Styling one tee three ways</h3><p class="text-xs text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">Wear it with denim, layer it under an overshirt, or tuck it into tailored trousers.</p></div></article>
+                <article class="glass rounded-3xl overflow-hidden shadow-lg "><div class="h-44 bg-gradient-to-br from-indigo-900 to-sky-400" aria-hidden="true"></div><div class="p-5"><h3 class="text-base font-black">How to find your fit</h3><p class="text-xs text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">Measure a garment you love and compare it with the size you plan to order.</p></div></article>
+                <article class="glass rounded-3xl overflow-hidden shadow-lg "><div class="h-44 bg-gradient-to-br from-emerald-900 to-lime-300" aria-hidden="true"></div><div class="p-5"><h3 class="text-base font-black">Make your clothes last</h3><p class="text-xs text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">Wash inside out in cold water and dry in shade to protect colour and prints.</p></div></article>
+            </div>
+        </section>
+
         <section id="feedback" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
             <div class="glass-strong rounded-3xl p-6 sm:p-8 md:p-10 shadow-xl">
                 <div class="max-w-2xl mx-auto">
@@ -1185,6 +1195,8 @@
                     <a href="#customize" onclick="toggleMobileMenu(false)" class="sidebar-nav-row w-full rounded-2xl px-3.5 py-2.5 flex items-center justify-between cursor-pointer"><span>✦ CUSTOMIZE</span><span class="row-arrow text-zinc-400">→</span></a>
                     <a href="#bundles" onclick="toggleMobileMenu(false)" class="sidebar-nav-row w-full rounded-2xl px-3.5 py-2.5 flex items-center justify-between cursor-pointer"><span>BUNDLES (-₹300)</span><span class="row-arrow text-zinc-400">→</span></a>
                     <a href="#lookbook" onclick="toggleMobileMenu(false)" class="sidebar-nav-row w-full rounded-2xl px-3.5 py-2.5 flex items-center justify-between cursor-pointer"><span>◈ LOOKBOOK</span><span class="row-arrow text-zinc-400">→</span></a>
+                    <a href="#about" onclick="toggleMobileMenu(false)" class="sidebar-nav-row w-full rounded-2xl px-3.5 py-2.5 flex items-center justify-between cursor-pointer"><span>ℹ️ About</span><span class="row-arrow text-zinc-400">→</span></a>
+                    <a href="#blog" onclick="toggleMobileMenu(false)" class="sidebar-nav-row w-full rounded-2xl px-3.5 py-2.5 flex items-center justify-between cursor-pointer"><span>📝 Blog</span><span class="row-arrow text-zinc-400">→</span></a>
                     <a href="#feedback" onclick="toggleMobileMenu(false)" class="sidebar-nav-row w-full rounded-2xl px-3.5 py-2.5 flex items-center justify-between cursor-pointer"><span>💬 FEEDBACK</span><span class="row-arrow text-zinc-400">→</span></a>
                 </nav>
             </div>
@@ -2093,7 +2105,7 @@
             if (o.exchangeRequested) {
                 const status = exchangeStatus(o), idx = EX_STEPS.indexOf(status);
                 if (status === 'Rejected') return '<p class="text-[11px] font-bold text-rose-500">Exchange request rejected.</p>';
-                return `<div class="rounded-2xl border-2 border-dashed border-amber-500/40 p-3 space-y-2"><p class="text-[11px] font-black">Exchange: ${idx < 0 ? 'Waiting for approval' : status}</p><div class="grid grid-cols-4 gap-1">${EX_STEPS.map((st, i) => `<div class="text-center"><span class="block h-1.5 rounded-full ${i <= idx ? 'bg-amber-500' : 'bg-zinc-400/30'}"></span><span class="block text-[9px] font-bold mt-1 ${i <= idx ? '' : 'text-zinc-400'}">${i <= idx ? '✓ ' : ''}${st}</span></div>`).join('')}</div></div>`;
+                return `<div class="rounded-2xl border-2 border-dashed border-amber-500/40 p-3 space-y-2"><p class="text-[11px] font-black">Exchange: ${idx < 0 ? 'Waiting for approval' : status}</p><div class="grid grid-cols-3 gap-1">${EX_STEPS.map((st, i) => `<div class="text-center"><span class="block h-1.5 rounded-full ${i <= idx ? 'bg-amber-500' : 'bg-zinc-400/30'}"></span><span class="block text-[9px] font-bold mt-1 ${i <= idx ? '' : 'text-zinc-400'}">${i <= idx ? '✓ ' : ''}${st}</span></div>`).join('')}</div></div>`;
             }
             const items = (o.items || []).map((it, i) => ({ it, i })).filter(x => !String(x.it.name).startsWith('Custom '));
             if (!canExchange(o) || !items.length) return '';
@@ -2861,37 +2873,47 @@
             updateFeedbackNotificationBadges();
             renderAdminRevenue(); renderAdminOrders(); renderAdminProducts(); renderAdminInventory(); renderAdminColorsTab(); renderAdminFeedbacks();
         }
-        const EX_STEPS = ['Accepted', 'Packed', 'Shipped', 'Delivered'];
-        function exchangeStatus(o) { const v = o.exchange?.status || 'Requested'; return v === 'Approved' ? 'Accepted' : v === 'Completed' ? 'Delivered' : v; }
+        const EX_STEPS = ['Placed', 'Shipped', 'Delivered'];
+        const exRejected = o => o.exchangeRequested && exchangeStatus(o) === 'Rejected';
+        const isPending = o => !o.cancelled && !o.accepted && (o.statusIndex ?? 0) < 2;
+        function exchangeStatus(o) { const v = o.exchange?.status || 'Requested'; return ['Approved', 'Accepted', 'Packed'].includes(v) ? 'Placed' : v === 'Completed' ? 'Delivered' : v; }
         function adminExchangeListHtml() {
-            const list = ordersDB.filter(o => o.exchangeRequested);
+            const list = ordersDB.filter(o => o.exchangeRequested && !o.cancelled && !exRejected(o));
             return list.length ? list.map(o => {
                 const x = o.exchange || {}, status = exchangeStatus(o), idx = EX_STEPS.indexOf(status);
                 const item = (o.items || []).find(it => it.name === x.name) || o.items?.[0] || {};
                 const btn = (label, next, cls, off) => `<button type="button" onclick="adminSetExchange('${esc(o.id)}','${next}')" ${off ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-[10px] font-bold cursor-pointer disabled:cursor-not-allowed ${cls}">${label}</button>`;
-                const actions = status === 'Rejected' ? '' : status === 'Requested' ? btn('Accept', 'Accepted', 'bg-emerald-600 text-white') + btn('Reject', 'Rejected', 'bg-rose-600 text-white') : EX_STEPS.map((st, i) => btn(st, st, i === idx ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950' : i < idx ? 'glass opacity-35' : 'glass', i <= idx)).join('');
+                const actions = status === 'Rejected' ? '' : status === 'Requested' ? btn('Accept', 'Placed', 'bg-emerald-600 text-white') + btn('Reject', 'Rejected', 'bg-rose-600 text-white') : EX_STEPS.map((st, i) => btn(st, st, i === idx ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950' : i < idx ? 'glass opacity-35' : 'glass', i <= idx)).join('');
                 return `<div class="glass rounded-2xl p-3.5 text-xs space-y-2.5"><div class="flex flex-wrap items-center justify-between gap-2"><span class="font-black">Order #${esc(o.id)}</span><span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600">${esc(status)}</span></div><p class="text-[10px] text-zinc-500">${esc(o.userContact)}</p><div class="flex items-center gap-3"><img src="${esc(item.img || findOrderProduct(item)?.img || '')}" onerror="handleImgError(this,'Product')" alt="Product" class="w-12 h-14 rounded-xl object-cover shrink-0"><div class="min-w-0"><p class="font-bold">${esc(x.name || item.name || 'Product')}</p><p>Size <b>${esc(x.from || '-')}</b> → <b>${esc(x.to || '-')}</b></p><p class="text-[10px] text-zinc-500">Reason: ${esc(x.reason || 'Not given')}</p></div></div>${actions ? `<div class="flex flex-wrap gap-1.5">${actions}</div>` : ''}</div>`;
             }).join('') : '<p class="text-xs text-zinc-500 glass rounded-2xl p-4 text-center">No exchange requests.</p>';
         }
         function adminSetExchange(id, status) {
-            const o = ordersDB.find(x => String(x.id) === String(id)); if (!o?.exchange) return;
+            const o = ordersDB.find(x => String(x.id) === String(id)); if (!o?.exchangeRequested) return;
+            o.exchange = o.exchange || {};
             const now = exchangeStatus(o);
             if (now === 'Rejected' || (status === 'Rejected' ? now !== 'Requested' : EX_STEPS.indexOf(status) <= EX_STEPS.indexOf(now))) return;
             o.exchange.status = status; saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Exchange ${status.toLowerCase()}`);
         }
         function renderAdminOrders() {
             const box = $('adminOrdersList'); if (!box) return;
-            const filtered = ordersDB.filter(o => orderFilter === 'pending' ? (!o.cancelled && !o.accepted && (o.statusIndex ?? 0) < 3) : orderFilter === 'accepted' ? (!o.cancelled && o.accepted) : orderFilter === 'delivered' ? (!o.cancelled && (o.statusIndex ?? 0) >= 3) : orderFilter === 'cancelled' ? o.cancelled : true);
+            const filtered = ordersDB.filter(o => {
+                const done = (o.statusIndex ?? 0) >= 3, live = !o.cancelled && !exRejected(o);
+                if (orderFilter === 'pending') return isPending(o);
+                if (orderFilter === 'accepted') return live && !done && !isPending(o);
+                if (orderFilter === 'delivered') return live && done;
+                if (orderFilter === 'cancelled') return o.cancelled || exRejected(o);
+                return true;
+            });
             box.innerHTML = adminFilterBar('orderFilterBar', [['all', 'All'], ['pending', 'Pending'], ['accepted', 'Accepted'], ['delivered', 'Delivered'], ['exchange', `Exchange (${ordersDB.filter(o => o.exchangeRequested && !['Delivered', 'Rejected'].includes(exchangeStatus(o))).length})`], ['cancelled', 'Cancelled']], orderFilter, 'setOrderFilter') + (orderFilter === 'exchange' ? adminExchangeListHtml() : filtered.length ? filtered.map(o => {
-                const st = ['Placed', 'Packed', 'Shipped', 'Delivered'], idx = Math.max(0, Math.min(3, Number(o.statusIndex ?? 1)));
+                const st = ['Placed', 'Packed', 'Shipped', 'Delivered'], idx = Math.max(0, Math.min(3, Number(o.statusIndex ?? 0)));
                 const codRec = getCodLimitRecord(o.userContact);
-                const statusBadge = o.cancelled ? `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-500">Cancelled by ${esc(o.cancelledBy || 'Admin')}</span>` : `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full ${idx === 3 ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-sky-500/15 text-sky-600 dark:text-sky-400'}">${o.accepted ? 'Accepted • ' : ''}${st[idx]}</span>`;
-                return `<div class="glass rounded-2xl p-3.5 text-xs space-y-2.5"><div class="flex flex-wrap items-center justify-between gap-2"><div><span class="font-black">Order #${esc(o.id)}</span> <span class="text-zinc-500">• ${esc(o.userContact)} • ₹${o.total} (${esc(o.method)})</span></div><div class="flex items-center gap-1.5">${statusBadge}${o.exchangeRequested ? `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300">Exchange</span>` : ''}</div></div>${o.method === 'COD' ? `<p class="text-[10px] text-zinc-500">COD Limit: <b>${codRec.remainingCancels ?? 3}/${codRec.maxLimit ?? 3}</b>${o.advanceRequired ? ` • Adv ₹${o.advancePaid} / Bal ₹${o.balanceDue}` : ''}</p>` : ''}<div class="flex flex-wrap items-center gap-1.5">${st.map((lbl, i) => `<button type="button" onclick="adminSetOrderStage('${esc(o.id)}',${i})" ${o.cancelled || i < idx ? 'disabled' : ''} class="disabled:opacity-35 disabled:cursor-not-allowed px-2.5 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${!o.cancelled && i === idx ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950' : 'glass'}">${lbl}</button>`).join('')}${!o.cancelled && !o.accepted ? `<button type="button" onclick="adminAcceptOrder('${esc(o.id)}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-600 text-white cursor-pointer">Accept</button>` : ''}${!o.cancelled && idx < 3 ? `<button type="button" onclick="adminCancelOrder('${esc(o.id)}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-rose-600 text-white cursor-pointer">Cancel</button>` : ''}</div></div>`;
+                const statusBadge = exRejected(o) ? '<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-500">Exchange rejected</span>' : o.cancelled ? `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-500">Cancelled by ${esc(o.cancelledBy || 'Admin')}</span>` : `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full ${idx === 3 ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-sky-500/15 text-sky-600 dark:text-sky-400'}">${o.accepted ? 'Accepted • ' : ''}${st[idx]}</span>`;
+                return `<div class="glass rounded-2xl p-3.5 text-xs space-y-2.5"><div class="flex flex-wrap items-center justify-between gap-2"><div><span class="font-black">Order #${esc(o.id)}</span> <span class="text-zinc-500">• ${esc(o.userContact)} • ₹${o.total} (${esc(o.method)})</span></div><div class="flex items-center gap-1.5">${statusBadge}${o.exchangeRequested && !exRejected(o) ? `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300">Exchange</span>` : ''}</div></div>${o.method === 'COD' ? `<p class="text-[10px] text-zinc-500">COD Limit: <b>${codRec.remainingCancels ?? 3}/${codRec.maxLimit ?? 3}</b>${o.advanceRequired ? ` • Adv ₹${o.advancePaid} / Bal ₹${o.balanceDue}` : ''}</p>` : ''}<div class="flex flex-wrap items-center gap-1.5">${o.cancelled || isPending(o) ? '' : st.map((lbl, i) => `<button type="button" onclick="adminSetOrderStage('${esc(o.id)}',${i})" ${o.cancelled || i < idx ? 'disabled' : ''} class="disabled:opacity-35 disabled:cursor-not-allowed px-2.5 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${!o.cancelled && i === idx ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950' : 'glass'}">${lbl}</button>`).join('')}${isPending(o) ? `<button type="button" onclick="adminAcceptOrder('${esc(o.id)}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-600 text-white cursor-pointer">Accept</button>` : ''}${!o.cancelled && idx < 2 ? `<button type="button" onclick="adminCancelOrder('${esc(o.id)}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-rose-600 text-white cursor-pointer">Cancel</button>` : ''}</div></div>`;
             }).join('') : '<p class="text-xs text-zinc-500 glass rounded-2xl p-4 text-center">No orders in this filter.</p>');
         }
-        function adminAcceptOrder(id) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o) return; o.accepted = true; o.cancelled = false; if ((o.statusIndex ?? 0) < 1) o.statusIndex = 1; saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} accepted`); }
+        function adminAcceptOrder(id) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o) return; if (o.cancelled) return; o.accepted = true; saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} accepted`); }
         function adminSetOrderStage(id, idx) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o || o.cancelled || idx <= (o.statusIndex ?? 0)) return; o.statusIndex = idx; if (idx >= 1) o.accepted = true; if (idx === 3) { o.deliveredAt = o.deliveredAt || Date.now(); awardCodDeliveryQuota(o); } saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} -> ${['Placed', 'Packed', 'Shipped', 'Delivered'][idx]}`); }
-        function adminCancelOrder(id) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o || o.cancelled || (o.statusIndex ?? 0) >= 3) return; o.cancelledBy = 'Admin'; o.cancelled = true; o.accepted = false; applyCodCancelPenalty(o); saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} cancelled`); }
+        function adminCancelOrder(id) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o || o.cancelled || (o.statusIndex ?? 0) >= 2) return; o.cancelledBy = 'Admin'; o.cancelled = true; o.accepted = false; applyCodCancelPenalty(o); saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} cancelled`); }
         function renderAdminProducts() {
             const box = $('adminProductsList'); if (!box) return;
             const filtered = products.filter(p => prodFilter === 'all' ? true : p.category === prodFilter);
