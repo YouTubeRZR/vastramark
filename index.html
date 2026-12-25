@@ -3032,6 +3032,15 @@
             }
             ordersDB = rows.map(r => ({ ...r.data, id: r.ref, mine: r.user_id === user.id, paid: r.paid, statusIndex: r.status_index, accepted: r.accepted, cancelled: r.cancelled, cancelledBy: r.cancelled_by, exchangeRequested: !!r.exchange, exchange: r.exchange || undefined }));
             lsSet('vastra_orders', ordersDB);
+            if (user) {
+                const { data: limits, error } = await vastraSupabaseClient.from('cod_limits').select('user_id, remaining');
+                if (!error) {
+                    const left = Object.fromEntries(limits.map(l => [l.user_id, l.remaining]));
+                    rows.forEach(r => { getCodLimitRecord(r.contact).remainingCancels = left[r.user_id] ?? 3; });
+                    if (currentUser?.contact) getCodLimitRecord(currentUser.contact).remainingCancels = left[user.id] ?? 3;
+                    saveCodLimits();
+                }
+            }
             renderAccountViews(); renderAdminPanel();
         }
         async function updateCloudOrder(o) {
