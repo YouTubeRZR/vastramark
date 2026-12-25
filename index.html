@@ -1972,12 +1972,12 @@
             if (btn) btn.textContent = next === 'text' ? '🙈' : '👁';
         }
         function openGooglePicker() { switchAuthTab('google'); }
-        function loginWithGoogleAccount() {
-            showToast('Google sign-in is not configured yet. Please use email and password.');
+        async function loginWithGoogleAccount() {
+            if (!vastraSupabaseClient) return showToast('Login abhi available nahi hai.');
+            const { error } = await vastraSupabaseClient.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin + window.location.pathname } });
+            if (error) showToast('Google login failed: ' + error.message);
         }
-        function openGooglePicker() {
-            showToast('Google sign-in will be added after Google provider setup. Please use email and password.');
-        }
+        function openGooglePicker() { loginWithGoogleAccount(); }
         async function handleLogin(e) {
             e.preventDefault();
             const email = ($('loginContact')?.value || '').trim().toLowerCase();
