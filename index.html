@@ -2945,7 +2945,7 @@
                 const st = ['Placed', 'Packed', 'Shipped', 'Delivered'], idx = Math.max(0, Math.min(3, Number(o.statusIndex ?? 0)));
                 const codRec = getCodLimitRecord(o.userContact);
                 const statusBadge = exRejected(o) ? '<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-500">Exchange rejected</span>' : o.cancelled ? `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-500">Cancelled by ${esc(o.cancelledBy || 'Admin')}</span>` : `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full ${idx === 3 ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-sky-500/15 text-sky-600 dark:text-sky-400'}">${o.accepted ? 'Accepted • ' : ''}${st[idx]}</span>`;
-                return `<div class="glass rounded-2xl p-3.5 text-xs space-y-2.5"><div class="flex flex-wrap items-center justify-between gap-2"><div><span class="font-black">Order #${esc(o.id)}</span> <span class="text-zinc-500">• ${esc(o.userContact)} • ₹${o.total} (${esc(o.method)})</span></div><div class="flex items-center gap-1.5">${statusBadge}${String(o.method).toUpperCase() === 'COD' ? '' : `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full ${o.paid ? 'bg-emerald-500/15 text-emerald-600' : 'bg-rose-500/15 text-rose-500'}">${o.paid ? 'PAID' : 'UNPAID'}</span>`}${o.exchangeRequested && !exRejected(o) ? `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300">Exchange</span>` : ''}</div></div>${o.method === 'COD' ? `<p class="text-[10px] text-zinc-500">COD Limit: <b>${codRec.remainingCancels ?? 3}/${codRec.maxLimit ?? 3}</b>${o.advanceRequired ? ` • Adv ₹${o.advancePaid} / Bal ₹${o.balanceDue}` : ''}</p>` : ''}<div class="flex flex-wrap items-center gap-1.5">${o.cancelled || isPending(o) ? '' : st.map((lbl, i) => `<button type="button" onclick="adminSetOrderStage('${esc(o.id)}',${i})" ${o.cancelled || i < idx ? 'disabled' : ''} class="disabled:opacity-35 disabled:cursor-not-allowed px-2.5 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${!o.cancelled && i === idx ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950' : 'glass'}">${lbl}</button>`).join('')}${isPending(o) ? `<button type="button" onclick="adminAcceptOrder('${esc(o.id)}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-600 text-white cursor-pointer">Accept</button>` : ''}${!o.cancelled && idx < 2 ? `<button type="button" onclick="adminCancelOrder('${esc(o.id)}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-rose-600 text-white cursor-pointer">Cancel</button>` : ''}</div></div>`;
+                return `<div class="glass rounded-2xl p-3.5 text-xs space-y-2.5"><div class="flex flex-wrap items-center justify-between gap-2"><div><span class="font-black">Order #${esc(o.id)}</span> <span class="text-zinc-500">• ${esc(o.userContact)} • ₹${o.total} (${esc(o.method)})</span></div><div class="flex items-center gap-1.5">${statusBadge}${String(o.method).toUpperCase() === 'COD' ? '' : `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full ${o.paid ? 'bg-emerald-500/15 text-emerald-600' : 'bg-rose-500/15 text-rose-500'}">${o.refunded ? 'REFUNDED' : o.paid ? 'PAID' : 'UNPAID'}</span>`}${o.exchangeRequested && !exRejected(o) ? `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300">Exchange</span>` : ''}</div></div>${o.method === 'COD' ? `<p class="text-[10px] text-zinc-500">COD Limit: <b>${codRec.remainingCancels ?? 3}/${codRec.maxLimit ?? 3}</b>${o.advanceRequired ? ` • Adv ₹${o.advancePaid} / Bal ₹${o.balanceDue}` : ''}</p>` : ''}<div class="flex flex-wrap items-center gap-1.5">${o.cancelled || isPending(o) ? '' : st.map((lbl, i) => `<button type="button" onclick="adminSetOrderStage('${esc(o.id)}',${i})" ${o.cancelled || i < idx ? 'disabled' : ''} class="disabled:opacity-35 disabled:cursor-not-allowed px-2.5 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${!o.cancelled && i === idx ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950' : 'glass'}">${lbl}</button>`).join('')}${isPending(o) ? `<button type="button" onclick="adminAcceptOrder('${esc(o.id)}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-600 text-white cursor-pointer">Accept</button>` : ''}${!o.cancelled && idx < 2 ? `<button type="button" onclick="adminCancelOrder('${esc(o.id)}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-rose-600 text-white cursor-pointer">Cancel</button>` : ''}</div></div>`;
             }).join('') : requests.length ? '' : '<p class="text-xs text-zinc-500 glass rounded-2xl p-4 text-center">No orders in this filter.</p>'));
         }
         function adminAcceptOrder(id) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o) return; if (o.cancelled) return; o.accepted = true; updateCloudOrder(o); saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} accepted`); }
@@ -3053,7 +3053,7 @@
                 if (res.error) return showToast('Orders load nahi hue: ' + res.error.message);
                 rows = res.data;
             }
-            ordersDB = rows.map(r => ({ ...r.data, id: r.ref, mine: r.user_id === user.id, paid: r.paid, statusIndex: r.status_index, accepted: r.accepted, cancelled: r.cancelled, cancelledBy: r.cancelled_by, exchangeRequested: !!r.exchange, exchange: r.exchange || undefined }));
+            ordersDB = rows.map(r => ({ ...r.data, id: r.ref, mine: r.user_id === user.id, paid: r.paid, refunded: !!r.refund_id, statusIndex: r.status_index, accepted: r.accepted, cancelled: r.cancelled, cancelledBy: r.cancelled_by, exchangeRequested: !!r.exchange, exchange: r.exchange || undefined }));
             lsSet('vastra_orders', ordersDB);
             if (user) {
                 const { data: limits, error } = await vastraSupabaseClient.from('cod_limits').select('user_id, remaining');
@@ -3069,10 +3069,17 @@
         async function updateCloudOrder(o) {
             const { data, error } = await vastraSupabaseClient.from('orders').update(orderColumns(o)).eq('ref', String(o.id)).select('ref');
             if (error || !data.length) { showToast('Order update save nahi hua'); loadCloudOrders(); }
+            else if (o.cancelled && o.paid) refundOrder(o.id);
             loadCloudProducts();
+        }
+        async function refundOrder(ref) {
+            const { data, error } = await vastraSupabaseClient.functions.invoke('refund-payment', { body: { ref: String(ref) } });
+            showToast(!error && data?.success ? 'Refund shuru ho gaya' : 'Refund nahi hua. Order #' + ref + ' ke liye humse contact karein.');
+            loadCloudOrders();
         }
         async function callOrderRpc(name, args) {
             const { error } = await vastraSupabaseClient.rpc(name, args);
+            if (!error && name === 'cancel_order' && ordersDB.find(o => String(o.id) === args.p_ref)?.paid) refundOrder(args.p_ref);
             if (error) { showToast('Save nahi hua: ' + error.message); loadCloudOrders(); }
             loadCloudProducts();
         }
