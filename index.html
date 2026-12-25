@@ -1973,7 +1973,7 @@
         }
         function openGooglePicker() { switchAuthTab('google'); }
         async function loginWithGoogleAccount() {
-            if (!vastraSupabaseClient) return showToast('Login abhi available nahi hai.');
+            if (!vastraSupabaseClient) return showToast('Login is not available right now.');
             const { error } = await vastraSupabaseClient.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin + window.location.pathname } });
             if (error) showToast('Google login failed: ' + error.message);
         }
@@ -2269,7 +2269,7 @@
             const p = products.find(x => x.id === id); if (!p) return;
             const images = [...getImages(p)]; if (i >= MAX_IMAGES) return;
             images[i] = data;
-            if (saveImages(p, images)) showToast(images.length < MIN_IMAGES ? 'Saved. Ek aur photo add karo (min 2)' : 'Photo saved');
+            if (saveImages(p, images)) showToast(images.length < MIN_IMAGES ? 'Saved. Add one more photo (min 2)' : 'Photo saved');
         }
         function adminRemoveImage(id, i) {
             const p = products.find(x => x.id === id); if (!p || getImages(p).length <= MIN_IMAGES) return;
@@ -2303,7 +2303,7 @@
         }
         function adminSetVideo(id) {
             const p = products.find(x => x.id === id); if (!p) return;
-            const url = prompt('Video link (YouTube, ya .mp4 file ka path). Hatane ke liye khali chhodo.', p.video || '');
+            const url = prompt('Video link (YouTube or an .mp4 file path). Leave empty to remove.', p.video || '');
             if (url === null) return;
             p.video = url.trim(); saveProducts(); renderProducts(); renderAdminPanel(); showToast(p.video ? 'Video saved' : 'Video removed');
         }
@@ -2854,7 +2854,7 @@
             const email = ($('subEmail')?.value || '').trim(), err = $('subscribeError');
             if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { if (err) { err.textContent = 'Enter a valid email.'; err.classList.remove('hidden'); } return; }
             const { error: saveError } = await vastraSupabaseClient.from('subscribers').insert({ email: email.toLowerCase() });
-            if (saveError && saveError.code !== '23505') return showToast('Subscribe nahi ho paya. Dobara try karein.');
+            if (saveError && saveError.code !== '23505') return showToast('Could not subscribe. Please try again.');
             lsSet('vastra_subscribed_email', email); err?.classList.add('hidden'); $('subscribeSuccess')?.classList.remove('hidden');
             showToast('Welcome to the M.A.R.K Club!');
         }
@@ -2868,7 +2868,7 @@
         function setProdFilter(f) { prodFilter = f; renderAdminProducts(); }
         function setInvFilter(f) { invFilter = f; renderAdminInventory(); }
         function setFbFilter(f) { fbFilter = f; renderAdminFeedbacks(); }
-        // Backend ready hone par true karein. Ye sirf UI lock hai; asli security database ke RLS se aati hai.
+        // UI lock only; real security comes from database RLS.
         const ADMIN_REQUIRE_ROLE = true;
         async function openAdminModal() {
             if (ADMIN_REQUIRE_ROLE) {
@@ -2992,13 +2992,13 @@
         // ---- Razorpay (the secret key stays in Supabase Edge Function secrets) ----
         async function payOnline(order) {
             const cancel = async (msg) => { await callOrderRpc('cancel_order', { p_ref: String(order.id) }); showToast(msg); return false; };
-            if (!window.Razorpay) return cancel('Payment page load nahi hua. Dobara try karein.');
+            if (!window.Razorpay) return cancel('The payment page did not load. Please try again.');
             const { data, error } = await vastraSupabaseClient.functions.invoke('create-order-ts', { body: { ref: String(order.id) } });
             if (error || !data?.order_id) {
                 const info = await error?.context?.json?.().catch(() => null);
                 const reason = (error?.context?.status || '') + ' ' + (info?.error || info?.message || error?.message || 'no order id') + ' (Order #' + order.id + ')';
-                alert('Payment error: ' + reason);
-                return cancel('Payment shuru nahi ho paya.');
+                console.error('Payment error: ' + reason);
+                return cancel('Could not start the payment.');
             }
             const upi = String(order.method).toUpperCase() === 'UPI';
             return new Promise(resolve => {
@@ -3008,13 +3008,13 @@
                     method: upi ? undefined : { upi: false, card: true, netbanking: false, wallet: false },
                     handler: async (res) => {
                         const check = await vastraSupabaseClient.functions.invoke('verify-payment-ts', { body: res });
-                        if (check.error || !check.data?.success) showToast('Payment verify nahi hua. Dobara pay na karein, humse contact karein. Order #' + order.id);
+                        if (check.error || !check.data?.success) showToast('Payment could not be verified. Do not pay again; please contact us. Order #' + order.id);
                         else order.paid = true;
                         resolve(true); loadCloudOrders();
                     },
-                    modal: { ondismiss: async () => resolve(await cancel('Payment cancel hua. Aapka bag safe hai.')) }
+                    modal: { ondismiss: async () => resolve(await cancel('Payment cancelled. Your bag is safe.')) }
                 });
-                rzp.on('payment.failed', r => showToast('Payment failed: ' + (r.error?.description || 'dobara try karein')));
+                rzp.on('payment.failed', r => showToast('Payment failed: ' + (r.error?.description || 'please try again')));
                 rzp.open();
             });
         }
@@ -3023,9 +3023,9 @@
         const orderColumns = o => ({ status_index: o.statusIndex ?? 0, accepted: !!o.accepted, cancelled: !!o.cancelled, cancelled_by: o.cancelledBy || null, exchange: o.exchangeRequested ? (o.exchange || {}) : null });
         async function insertCloudOrder(o) {
             const user = (await vastraSupabaseClient?.auth.getSession())?.data?.session?.user;
-            if (!user) { showToast('Order place karne ke liye pehle login karein.'); return false; }
+            if (!user) { showToast('Please log in to place your order.'); return false; }
             const { error } = await vastraSupabaseClient.from('orders').insert({ ref: String(o.id), data: o, contact: o.userContact, ship_name: o.shipName, address: o.address, items: o.items, total: o.total, method: String(o.method).toUpperCase() });
-            if (error) { showToast('Order save nahi hua: ' + error.message); loadCloudProducts(); return false; }
+            if (error) { showToast('Order could not be placed: ' + error.message); loadCloudProducts(); return false; }
             loadCloudProducts();
             return true;
         }
@@ -3033,7 +3033,7 @@
             let rows = [];
             if (isAdminUser()) {
                 const { data, error } = await vastraSupabaseClient.from('feedbacks').select('*').order('created_at', { ascending: false });
-                if (error) return showToast('Feedback load nahi hua: ' + error.message);
+                if (error) return showToast('Could not load feedback: ' + error.message);
                 rows = data;
             }
             feedbacksDB = rows.map(r => ({ id: r.id, name: r.name, contact: r.contact, topic: r.category, rating: r.rating || 0, message: r.message, date: new Date(r.created_at).toLocaleDateString('en-IN'), reply: r.reply || '' }));
@@ -3042,7 +3042,7 @@
         async function changeCloudFeedback(id, changes) {
             const table = vastraSupabaseClient.from('feedbacks');
             const { error } = await (changes ? table.update(changes) : table.delete()).eq('id', id);
-            if (error) { showToast('Save nahi hua: ' + error.message); loadCloudFeedbacks(); }
+            if (error) { showToast('Could not save: ' + error.message); loadCloudFeedbacks(); }
         }
         async function loadCloudOrders() {
             loadCloudFeedbacks();
@@ -3050,7 +3050,7 @@
             let rows = [];
             if (user) {
                 const res = await vastraSupabaseClient.from('orders').select('*').order('created_at', { ascending: false });
-                if (res.error) return showToast('Orders load nahi hue: ' + res.error.message);
+                if (res.error) return showToast('Could not load orders: ' + res.error.message);
                 rows = res.data;
             }
             ordersDB = rows.map(r => ({ ...r.data, id: r.ref, mine: r.user_id === user.id, paid: r.paid, refunded: !!r.refund_id, statusIndex: r.status_index, accepted: r.accepted, cancelled: r.cancelled, cancelledBy: r.cancelled_by, exchangeRequested: !!r.exchange, exchange: r.exchange || undefined }));
@@ -3068,19 +3068,19 @@
         }
         async function updateCloudOrder(o) {
             const { data, error } = await vastraSupabaseClient.from('orders').update(orderColumns(o)).eq('ref', String(o.id)).select('ref');
-            if (error || !data.length) { showToast('Order update save nahi hua'); loadCloudOrders(); }
+            if (error || !data.length) { showToast('Could not update the order'); loadCloudOrders(); }
             else if (o.cancelled && o.paid) refundOrder(o.id);
             loadCloudProducts();
         }
         async function refundOrder(ref) {
             const { data, error } = await vastraSupabaseClient.functions.invoke('refund-payment', { body: { ref: String(ref) } });
-            showToast(!error && data?.success ? 'Refund shuru ho gaya' : 'Refund nahi hua. Order #' + ref + ' ke liye humse contact karein.');
+            showToast(!error && data?.success ? 'Refund initiated' : 'Refund failed. Please contact us about order #' + ref + '.');
             loadCloudOrders();
         }
         async function callOrderRpc(name, args) {
             const { error } = await vastraSupabaseClient.rpc(name, args);
             if (!error && name === 'cancel_order' && ordersDB.find(o => String(o.id) === args.p_ref)?.paid) refundOrder(args.p_ref);
-            if (error) { showToast('Save nahi hua: ' + error.message); loadCloudOrders(); }
+            if (error) { showToast('Could not save: ' + error.message); loadCloudOrders(); }
             loadCloudProducts();
         }
 
@@ -3089,7 +3089,7 @@
         const isAdminUser = () => document.body.classList.contains('is-admin');
         async function loadCloudProducts() {
             const { data, error } = await vastraSupabaseClient.from('products').select('id,stock,details').order('id');
-            if (error) return showToast('Products load nahi hue: ' + error.message);
+            if (error) return showToast('Could not load products: ' + error.message);
             window.cloudReady = true;
             if (!data.length) { if (isAdminUser()) saveProducts(); return; }
             products = data.map(r => r.details);
@@ -3120,7 +3120,7 @@
                 const { error } = await vastraSupabaseClient.from('products').upsert(rows);
                 if (error) throw error;
                 lsSet('vastra_products', products);
-                showToast('Products database mein save ho gaye');
+                showToast('Products saved');
             }).catch(e => showToast('Save failed: ' + e.message));
         }
         function deleteCloudProduct(id) {
