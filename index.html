@@ -332,6 +332,7 @@
     </style>
 <style>body:not(.is-admin) [onclick*="openAdminModal"]{display:none!important}</style>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </head>
 <body class="text-zinc-900 dark:text-zinc-100 antialiased relative">
 
@@ -2966,6 +2967,28 @@
             inv[id] = { qty: 10, reorder: 5 }; lsSet('vastra_inv', inv); saveProducts();
             e.target.reset(); admImages = []; renderAdmImages(); admColors = ['#18181b']; renderProducts(); initCustomStudio(); renderAdminPanel(); showToast(`${name} added to catalog!`);
         }
+        // ---- Cloudflare Turnstile (the secret key stays in Supabase) ----
+        const TURNSTILE_SITE_KEY = '0x4AAAAAAHAoY4Qvg1pKfrJn';
+        function getCaptchaToken() {
+            return new Promise(resolve => {
+                if (!window.turnstile) return resolve(undefined);
+                const box = document.createElement('div');
+                box.style.cssText = 'position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.5)';
+                const slot = document.createElement('div');
+                box.appendChild(slot); document.body.appendChild(box);
+                const done = token => { box.remove(); resolve(token); };
+                box.onclick = e => { if (e.target === box) done(undefined); };
+                turnstile.render(slot, { sitekey: TURNSTILE_SITE_KEY, callback: done, 'error-callback': () => done(undefined) });
+            });
+        }
+        if (vastraSupabaseClient) {
+            const auth = vastraSupabaseClient.auth;
+            const signIn = auth.signInWithPassword.bind(auth), signUp = auth.signUp.bind(auth), reset = auth.resetPasswordForEmail.bind(auth);
+            auth.signInWithPassword = async c => signIn({ ...c, options: { ...c.options, captchaToken: await getCaptchaToken() } });
+            auth.signUp = async c => signUp({ ...c, options: { ...c.options, captchaToken: await getCaptchaToken() } });
+            auth.resetPasswordForEmail = async (email, o) => reset(email, { ...o, captchaToken: await getCaptchaToken() });
+        }
+
         // ---- Razorpay (the secret key stays in Supabase Edge Function secrets) ----
         async function payOnline(order) {
             const cancel = async (msg) => { await callOrderRpc('cancel_order', { p_ref: String(order.id) }); showToast(msg); return false; };
