@@ -333,6 +333,7 @@
 <style>body:not(.is-admin) [onclick*="openAdminModal"]{display:none!important}</style>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<style>label:has(> input[name="pay"][value="UPI"]){display:none}</style>
 </head>
 <body class="text-zinc-900 dark:text-zinc-100 antialiased relative">
 
@@ -1283,8 +1284,8 @@
                 <input id="coContact" type="text" oninput="updateCheckoutTotal()" placeholder="Email or Mobile Number" class="w-full glass px-3.5 py-2.5 rounded-xl text-xs focus:outline-none">
                 <textarea id="coAddress" rows="2" placeholder="Delivery Address &amp; Pincode" class="w-full glass px-3.5 py-2.5 rounded-xl text-xs focus:outline-none"></textarea>
                 <div class="grid grid-cols-3 gap-2 pt-1">
-                    <label class="glass rounded-xl p-2.5 text-center text-[11px] font-bold cursor-pointer flex flex-col items-center gap-0.5"><span class="flex items-center"><input type="radio" name="pay" value="UPI" checked onchange="updateCheckoutTotal()" class="mr-1"> UPI</span><span class="text-[9px] text-emerald-600">-₹50 Off</span></label>
-                    <label class="glass rounded-xl p-2.5 text-center text-[11px] font-bold cursor-pointer flex flex-col items-center gap-0.5"><span class="flex items-center"><input type="radio" name="pay" value="Card" onchange="updateCheckoutTotal()" class="mr-1"> Card</span><span class="text-[9px] text-zinc-500">No fee</span></label>
+                    <label class="glass rounded-xl p-2.5 text-center text-[11px] font-bold cursor-pointer flex flex-col items-center gap-0.5"><span class="flex items-center"><input type="radio" name="pay" value="UPI" onchange="updateCheckoutTotal()" class="mr-1"> UPI</span><span class="text-[9px] text-emerald-600">-₹50 Off</span></label>
+                    <label class="glass rounded-xl p-2.5 text-center text-[11px] font-bold cursor-pointer flex flex-col items-center gap-0.5"><span class="flex items-center"><input type="radio" name="pay" value="Card" checked onchange="updateCheckoutTotal()" class="mr-1"> Card</span><span class="text-[9px] text-zinc-500">No fee</span></label>
                     <label class="glass rounded-xl p-2.5 text-center text-[11px] font-bold cursor-pointer flex flex-col items-center gap-0.5"><span class="flex items-center"><input type="radio" name="pay" value="COD" onchange="updateCheckoutTotal()" class="mr-1"> COD</span><span class="text-[9px] text-rose-500">+₹49 Fee</span></label>
                 </div>
                 <div id="codAdvanceNotice" class="hidden glass rounded-2xl p-3 space-y-2 border border-amber-500/40 bg-amber-500/10">
@@ -2427,9 +2428,14 @@
             updateCartUI();
         }
         function getCartTotals() {
-            const subtotal = cart.reduce((s, it) => s + (it.custom ? it.custom.price * it.qty : it.price * it.qty), 0);
+            cart.forEach(it => {  // always price from the current catalogue, not from the saved bag
+                const p = products.find(x => it.custom ? 'Custom ' + x.name === it.custom.name : x.id === it.id);
+                if (!p) return;
+                if (it.custom) it.custom.price = p.price + CUSTOM_FEE; else it.price = p.price;
+            });
+            const subtotal = cart.reduce((s, it) => s + (it.custom ? it.custom.price : it.price) * it.qty, 0);
             const q = id => cart.filter(it => it.id === id).reduce((n, it) => n + it.qty, 0);
-            const bDisc = Math.min(bundleDiscount, 300 * (Math.min(q(1), q(12)) + Math.min(q(2), q(13))), subtotal);
+            const bDisc = Math.min(300 * (Math.min(q(1), q(12)) + Math.min(q(2), q(13))), subtotal);
             const autoOffer = subtotal >= 1999 ? 150 : 0;
             const promoDisc = promoApplied ? Math.round(Math.max(0, subtotal - bDisc - autoOffer) * 0.1) : 0;
             const total = Math.max(0, subtotal - bDisc - autoOffer - promoDisc);
@@ -2512,7 +2518,7 @@
             let orderId;
             do { orderId = String(Math.floor(100000 + Math.random() * 900000)); } while (ordersDB.some(o => String(o.id) === orderId));
             const newOrder = {
-                id: orderId, userContact: contact, date: new Date().toLocaleDateString('en-IN'),
+                id: orderId, coupon: promoApplied ? 'MARK10' : null, userContact: contact, date: new Date().toLocaleDateString('en-IN'),
                 itemsCount: cart.reduce((s, it) => s + (it.qty || 1), 0), total: finalTotal, method,
                 statusIndex: 0, accepted: false, cancelled: false, exchangeRequested: false, shipName: name, address,
                 advanceRequired: needsAdvance, advancePct: needsAdvance ? codAdvancePct : 0, advancePaid: adv, balanceDue: Math.max(0, finalTotal - adv),
@@ -3065,7 +3071,7 @@
         async function insertCloudOrder(o) {
             const user = (await vastraSupabaseClient?.auth.getSession())?.data?.session?.user;
             if (!user) { showToast('Please log in to place your order.'); return false; }
-            const { data: row, error } = await vastraSupabaseClient.from('orders').insert({ ref: String(o.id), data: o, contact: o.userContact, ship_name: o.shipName, address: o.address, items: o.items, total: o.total, method: String(o.method).toUpperCase() }).select('ref').single();
+            const { data: row, error } = await vastraSupabaseClient.from('orders').insert({ ref: String(o.id), data: o, contact: o.userContact, ship_name: o.shipName, address: o.address, items: o.items, coupon: o.coupon, total: o.total, method: String(o.method).toUpperCase() }).select('ref').single();
             if (error) { showToast('Order could not be placed: ' + error.message); loadCloudProducts(); return false; }
             o.id = row.ref;  // the database assigns the order number
             loadCloudProducts();
