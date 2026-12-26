@@ -2442,6 +2442,16 @@
             return { subtotal, bDisc, autoOffer, promoDisc, total };
         }
         function updateCartUI() {
+            let units = 0, trimmed = false; const perItem = {};
+            cart = cart.filter(it => {  // same limits as the database: 20 per item, 50 per order
+                const wanted = Math.max(1, Math.floor(Number(it.qty)) || 1), used = it.custom ? 0 : (perItem[it.id] || 0);
+                const q = Math.min(wanted, 20 - used, 50 - units);
+                if (q < wanted) trimmed = true;
+                if (q < 1) return false;
+                it.qty = q; units += q; if (!it.custom) perItem[it.id] = used + q;
+                return true;
+            });
+            if (trimmed) showToast('Limit: 20 of one item and 50 items per order');
             lsSet('vastra_cart', cart), syncUserData();
             const count = cart.reduce((s, it) => s + (it.qty || 1), 0);
             if ($('navCartCount')) $('navCartCount').textContent = count;
