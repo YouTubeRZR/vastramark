@@ -2871,9 +2871,8 @@
         function setInvFilter(f) { invFilter = f; renderAdminInventory(); }
         function setFbFilter(f) { fbFilter = f; renderAdminFeedbacks(); }
         // UI lock only; real security comes from database RLS.
-        const ADMIN_REQUIRE_ROLE = true;
         async function openAdminModal() {
-            if (ADMIN_REQUIRE_ROLE) {
+            {
                 const res = await vastraSupabaseClient?.auth.getUser();
                 if (res?.data?.user?.app_metadata?.role !== 'admin') return showToast('Admin access only.');
             }
