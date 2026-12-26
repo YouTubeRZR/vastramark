@@ -2525,6 +2525,7 @@
             placingOrder = false;
             if (!ok) return;
             newOrder.mine = true;
+            vastraSupabaseClient.functions.invoke('order-email', { body: { ref: String(newOrder.id) } });
             ordersDB.unshift(newOrder);
             cart.forEach(it => { if (!it.custom && inv[it.id]) inv[it.id].qty = Math.max(0, (inv[it.id].qty ?? 0) - (it.qty || 1)); });
             lsSet('vastra_inv', inv);
