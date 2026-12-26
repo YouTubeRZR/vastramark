@@ -2532,7 +2532,7 @@
             cart = []; bundleDiscount = 0; promoApplied = false;
             $('promoMsg')?.classList.add('hidden'); if ($('promoInput')) $('promoInput').value = '';
             updateCartUI(); saveAuthState(); renderProducts();
-            if ($('orderSuccessId')) $('orderSuccessId').textContent = `Order #${orderId} • ₹${finalTotal} (${method})`;
+            if ($('orderSuccessId')) $('orderSuccessId').textContent = `Order #${newOrder.id} • ₹${finalTotal} (${method})`;
             $('checkoutForm')?.classList.add('hidden'); $('orderSuccess')?.classList.remove('hidden');
         }
 
@@ -3065,8 +3065,9 @@
         async function insertCloudOrder(o) {
             const user = (await vastraSupabaseClient?.auth.getSession())?.data?.session?.user;
             if (!user) { showToast('Please log in to place your order.'); return false; }
-            const { error } = await vastraSupabaseClient.from('orders').insert({ ref: String(o.id), data: o, contact: o.userContact, ship_name: o.shipName, address: o.address, items: o.items, total: o.total, method: String(o.method).toUpperCase() });
+            const { data: row, error } = await vastraSupabaseClient.from('orders').insert({ ref: String(o.id), data: o, contact: o.userContact, ship_name: o.shipName, address: o.address, items: o.items, total: o.total, method: String(o.method).toUpperCase() }).select('ref').single();
             if (error) { showToast('Order could not be placed: ' + error.message); loadCloudProducts(); return false; }
+            o.id = row.ref;  // the database assigns the order number
             loadCloudProducts();
             return true;
         }
