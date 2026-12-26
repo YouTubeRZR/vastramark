@@ -1651,6 +1651,7 @@
             document.body.classList.toggle('is-admin', session?.user?.app_metadata?.role === 'admin');
             setTimeout(loadCloudProducts, 0);
             setTimeout(loadCloudOrders, 0);
+            setTimeout(() => loadUserData(_e, session?.user), 0);
         });
 
         function vastraAuthError(message) {
@@ -2073,7 +2074,7 @@
             }
             updateFeedbackNotificationBadges();
         }
-        function saveAuthState() { lsSet('vastra_orders', ordersDB); lsSet('vastra_users', usersDB); lsSet('vastra_address', savedAddress); saveCodLimits(); }
+        function saveAuthState() { lsSet('vastra_orders', ordersDB); lsSet('vastra_users', usersDB); lsSet('vastra_address', savedAddress), syncUserData(); saveCodLimits(); }
         function openAccountModal(tab = 'profile') { closeAccountDropdown(); if (!currentUser) { openAuthModal('login'); return; } switchAccountTab(tab); setOverlayVisible('accountModal', true); }
         function closeAccountModal() { setOverlayVisible('accountModal', false); }
         function switchAccountTab(tab) {
@@ -2179,7 +2180,7 @@
                 }).join('') : '<p class="text-xs text-zinc-500 glass rounded-2xl p-4 text-center">No orders yet.</p>';
             }
         }
-        function saveAccountAddress() { savedAddress = ($('accAddressInput')?.value || '').trim(); lsSet('vastra_address', savedAddress); showToast('Address saved!'); }
+        function saveAccountAddress() { savedAddress = ($('accAddressInput')?.value || '').trim(); lsSet('vastra_address', savedAddress), syncUserData(); showToast('Address saved!'); }
 
         // Catalog, Filters, Size Picker, Bag & Checkout
         function applyQuickFilter(cat) {
@@ -2387,7 +2388,7 @@
         function toggleWishlist(id) {
             const p = products.find(x => x.id === id); if (!p) return;
             const idx = wishlist.indexOf(id); if (idx >= 0) wishlist.splice(idx, 1); else wishlist.push(id);
-            lsSet('vastra_wishlist', wishlist); updateWishlistUI(); renderProducts(); updateAuthUI();
+            lsSet('vastra_wishlist', wishlist), syncUserData(); updateWishlistUI(); renderProducts(); updateAuthUI();
             showToast(idx >= 0 ? `${p.name} removed from wishlist` : `${p.name} saved to wishlist`);
         }
         function updateWishlistUI() {
@@ -2435,7 +2436,7 @@
             return { subtotal, bDisc, autoOffer, promoDisc, total };
         }
         function updateCartUI() {
-            lsSet('vastra_cart', cart);
+            lsSet('vastra_cart', cart), syncUserData();
             const count = cart.reduce((s, it) => s + (it.qty || 1), 0);
             if ($('navCartCount')) $('navCartCount').textContent = count;
             const box = $('cartItems');
@@ -3017,6 +3018,46 @@
                 rzp.on('payment.failed', r => showToast('Payment failed: ' + (r.error?.description || 'please try again')));
                 rzp.open();
             });
+        }
+
+        // ---- Bag, wishlist and address sync ----
+        function syncUserData() {
+            if (!window.userDataFor) return;
+            clearTimeout(window.userDataTimer);
+            window.userDataTimer = setTimeout(async () => {
+                const { error } = await vastraSupabaseClient.from('user_data').upsert({ user_id: window.userDataFor, cart, wishlist, address: savedAddress || '', updated_at: new Date().toISOString() });
+                if (error) console.error('Sync failed: ' + error.message);
+            }, 800);
+        }
+        async function loadUserData(event, user) {
+            const owner = lsGet('vastra_data_owner', null);
+            if (!user) {
+                window.userDataFor = null;
+                if (event !== 'SIGNED_OUT' || !owner) return;
+                clearTimeout(window.userDataTimer);
+                cart = []; wishlist = []; savedAddress = '';
+                lsSet('vastra_data_owner', null); refreshUserData();
+                return;
+            }
+            if (window.userDataFor === user.id) return;
+            const { data, error } = await vastraSupabaseClient.from('user_data').select('*').eq('user_id', user.id).maybeSingle();
+            if (error) return console.error('Sync load failed: ' + error.message);
+            if (data && owner === user.id) { cart = data.cart; wishlist = data.wishlist; savedAddress = data.address; }
+            else if (data) {
+                // First login on this device: keep what was added as a guest too
+                const guest = owner ? [] : cart, liked = owner ? [] : wishlist;
+                const seen = new Set(data.cart.map(it => JSON.stringify([it.id, it.name, it.size, it.color])));
+                cart = data.cart.concat(guest.filter(it => !seen.has(JSON.stringify([it.id, it.name, it.size, it.color]))));
+                wishlist = [...new Set(data.wishlist.concat(liked))];
+                savedAddress = data.address || (owner ? '' : savedAddress);
+            } else if (owner && owner !== user.id) { cart = []; wishlist = []; savedAddress = ''; }
+            window.userDataFor = user.id;
+            lsSet('vastra_data_owner', user.id); refreshUserData();
+        }
+        function refreshUserData() {
+            lsSet('vastra_address', savedAddress);
+            updateCartUI(); updateWishlistUI(); renderProducts();
+            lsSet('vastra_cart', cart); lsSet('vastra_wishlist', wishlist); syncUserData();
         }
 
         // ---- Orders: Supabase sync ----
