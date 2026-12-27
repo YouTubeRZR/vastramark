@@ -14,4 +14,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test tests/access.test.mjs tests/auth.test.mjs
+      - run: node --test tests/access.test.mjs tests/auth.test.mjs tests/xss.test.mjs
