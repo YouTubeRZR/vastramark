@@ -2,6 +2,9 @@
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://checkout.razorpay.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' data: blob: https://fnhvdukteoneifuwmwnc.supabase.co https://*.razorpay.com https://challenges.cloudflare.com; frame-src https://www.youtube.com https://*.razorpay.com https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vastra | M.A.R.K Fashion — Glassmorphism Streetwear &amp; Footwear</title>
     <meta property="og:title" content="Vastra | M.A.R.K Fashion — Glassmorphism Streetwear &amp; Footwear">
@@ -1637,7 +1640,7 @@
     <div id="toastBanner" class="fixed top-24 left-1/2 -translate-x-1/2 z-[10090] glass-strong px-5 py-2.5 rounded-full shadow-xl text-xs font-bold opacity-0 pointer-events-none transition-all duration-300"></div>
 
     <!-- ================= MAIN APPLICATION JAVASCRIPT ================= -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
     <script>
         // VASTRA Supabase browser client. Publishable keys are intended for browser use;
         // never put a Supabase secret/service_role key in this file.
@@ -1704,8 +1707,22 @@
 
         const $ = id => document.getElementById(id);
         const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-        const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
-        const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+        // ---- XSS protection: everything read or stored passes through clean() ----
+        // Characters that can break out of HTML, an attribute or an inline handler become look-alikes.
+        const LOOKALIKE = { '<': '‹', '>': '›', '"': '”', "'": '’', '`': '‘', '\\': '＼' };
+        const cleanText = v => {
+            if (/^\s*(javascript|vbscript|data:(?!image\/(png|jpe?g|webp|gif)[;,]))\s*:?/i.test(v)) return '';
+            return v.replace(/[<>"'`\\]/g, c => LOOKALIKE[c]).replace(/&(?=#?\w+;)/g, '＆');
+        };
+        const clean = v => {
+            if (typeof v === 'string') return cleanText(v);
+            if (v && typeof v === 'object') for (const k of Object.keys(v)) {
+                if (cleanText(k) !== k) delete v[k]; else v[k] = clean(v[k]);
+            }
+            return v;
+        };
+        const lsGet = (k, d) => { try { return clean(JSON.parse(localStorage.getItem(k))) ?? d; } catch (e) { return d; } };
+        const lsSet = (k, v) => { clean(v); try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
         const setOverlayVisible = (id, show) => {
             const el = $(id);
             if (!el) return;
