@@ -1432,7 +1432,7 @@
                 <input id="signupName" type="text" required placeholder="Full Name" class="w-full glass px-3.5 py-2.5 rounded-xl text-xs focus:outline-none">
                 <input id="signupContact" type="email" required autocomplete="email" placeholder="Email Address" class="w-full glass px-3.5 py-2.5 rounded-xl text-xs focus:outline-none">
                 <div class="relative">
-                    <input id="signupPassword" type="password" required minlength="6" placeholder="Password (min 6 chars)" class="w-full glass px-3.5 py-2.5 pr-10 rounded-xl text-xs focus:outline-none">
+                    <input id="signupPassword" type="password" required minlength="8" placeholder="Password (min 8 chars)" class="w-full glass px-3.5 py-2.5 pr-10 rounded-xl text-xs focus:outline-none">
                     <button type="button" onclick="togglePasswordVisibility('signupPassword', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-900 dark:hover:text-white cursor-pointer" aria-label="Show password">👁</button>
                 </div>
                 <p id="signupError" class="hidden text-[11px] font-semibold text-rose-500"></p>
@@ -1452,7 +1452,7 @@
                 <input id="fpContact" type="email" required autocomplete="email" placeholder="Registered Email Address" class="w-full glass px-3.5 py-2.5 rounded-xl text-xs focus:outline-none">
                 <input id="fpName" type="text" class="hidden" placeholder="Full Name on Account" class="w-full glass px-3.5 py-2.5 rounded-xl text-xs focus:outline-none">
                 <div class="relative">
-                    <input id="fpNewPassword" type="password" minlength="6" placeholder="New Password (min 6 chars)" class="hidden w-full glass px-3.5 py-2.5 pr-10 rounded-xl text-xs focus:outline-none">
+                    <input id="fpNewPassword" type="password" minlength="8" placeholder="New Password (min 8 chars)" class="hidden w-full glass px-3.5 py-2.5 pr-10 rounded-xl text-xs focus:outline-none">
                     <button type="button" onclick="togglePasswordVisibility('fpNewPassword', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-900 dark:hover:text-white cursor-pointer" aria-label="Show password">👁</button>
                 </div>
                 <p id="fpError" class="hidden text-[11px] font-semibold text-rose-500"></p>
@@ -1999,7 +1999,7 @@
             const email = ($('signupContact')?.value || '').trim().toLowerCase();
             const password = $('signupPassword')?.value || '';
             $('signupError')?.classList.add('hidden');
-            if (!name || !email || password.length < 6) return;
+            if (!name || !email || password.length < 8) return;
             if (!email.includes('@')) return vastraAuthError('Please enter a valid email address. Phone signup is not enabled yet.');
             if (!vastraSupabaseClient) return vastraAuthError('Supabase is not available. Refresh and try again.');
             const { data, error } = await vastraSupabaseClient.auth.signUp({
@@ -2024,10 +2024,11 @@
             if (!vastraSupabaseClient) return showToast('Supabase is not available. Refresh and try again.');
             if (window.vastraPasswordRecoveryMode) {
                 const password = $('fpNewPassword')?.value || '';
-                if (password.length < 6) {
-                    if (err) { err.textContent = 'Password must be at least 6 characters.'; err.classList.remove('hidden'); }
+                if (password.length < 8) {
+                    if (err) { err.textContent = 'Password must be at least 8 characters.'; err.classList.remove('hidden'); }
                     return;
                 }
+                if (!await ensureMfa(false)) return;
                 const { error } = await vastraSupabaseClient.auth.updateUser({ password });
                 if (error) {
                     if (err) { err.textContent = error.message; err.classList.remove('hidden'); }
@@ -2891,6 +2892,7 @@
             {
                 const res = await vastraSupabaseClient?.auth.getUser();
                 if (res?.data?.user?.app_metadata?.role !== 'admin') return showToast('Admin access only.');
+                if (!await ensureMfa(true)) return;
             }
             loadCloudOrders(); closeAccountDropdown(); switchAdminTab(activeAdminTab || 'orders'); setOverlayVisible('adminModal', true); } 
         function closeAdminModal() { setOverlayVisible('adminModal', false); }
@@ -2940,6 +2942,7 @@
             }).join('') : '<p class="text-xs text-zinc-500 glass rounded-2xl p-4 text-center">No exchange requests.</p>';
         }
         function adminSetExchange(id, status) {
+            if (status === 'Rejected' && !confirm('Reject the exchange for order #' + id + '?')) return;
             const o = ordersDB.find(x => String(x.id) === String(id)); if (!o?.exchangeRequested) return;
             o.exchange = o.exchange || {};
             const now = exchangeStatus(o);
@@ -2967,7 +2970,7 @@
         }
         function adminAcceptOrder(id) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o) return; if (o.cancelled) return; o.accepted = true; updateCloudOrder(o); saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} accepted`); }
         function adminSetOrderStage(id, idx) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o || o.cancelled || idx <= (o.statusIndex ?? 0)) return; o.statusIndex = idx; if (idx >= 1) o.accepted = true; if (idx === 3) { o.deliveredAt = o.deliveredAt || Date.now(); awardCodDeliveryQuota(o); } updateCloudOrder(o); saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} -> ${['Placed', 'Packed', 'Shipped', 'Delivered'][idx]}`); }
-        function adminCancelOrder(id) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o || o.cancelled || (o.statusIndex ?? 0) >= 2) return; o.cancelledBy = 'Admin'; o.cancelled = true; o.accepted = false; applyCodCancelPenalty(o); restoreStock(o); updateCloudOrder(o); saveAuthState(); renderProducts(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} cancelled`); }
+        function adminCancelOrder(id) { if (!confirm('Cancel order #' + id + '? A paid order will be refunded.')) return; const o = ordersDB.find(x => String(x.id) === String(id)); if (!o || o.cancelled || (o.statusIndex ?? 0) >= 2) return; o.cancelledBy = 'Admin'; o.cancelled = true; o.accepted = false; applyCodCancelPenalty(o); restoreStock(o); updateCloudOrder(o); saveAuthState(); renderProducts(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} cancelled`); }
         function renderAdminProducts() {
             const box = $('adminProductsList'); if (!box) return;
             const filtered = products.filter(p => prodFilter === 'all' ? true : p.category === prodFilter);
@@ -2984,6 +2987,49 @@
             inv[id] = { qty: 10, reorder: 5 }; lsSet('vastra_inv', inv); saveProducts();
             e.target.reset(); admImages = []; renderAdmImages(); admColors = ['#18181b']; renderProducts(); initCustomStudio(); renderAdminPanel(); showToast(`${name} added to catalog!`);
         }
+        // ---- Two-factor authentication (authenticator app) ----
+        async function ensureMfa(enroll) {
+            const mfa = vastraSupabaseClient.auth.mfa;
+            const level = await mfa.getAuthenticatorAssuranceLevel();
+            const list = await mfa.listFactors();
+            if (level.error || list.error) { showToast('Could not check two-factor login'); return false; }
+            if (level.data.currentLevel === 'aal2') return true;
+            let factorId = list.data.totp[0]?.id, setup = null;
+            if (!factorId) {
+                if (!enroll) return true;
+                for (const f of list.data.all.filter(f => f.status !== 'verified')) await mfa.unenroll({ factorId: f.id });
+                const made = await mfa.enroll({ factorType: 'totp', friendlyName: 'VASTRA admin ' + Date.now() });
+                if (made.error) { showToast('Could not set up two-factor: ' + made.error.message); return false; }
+                factorId = made.data.id; setup = made.data.totp;
+            }
+            return new Promise(resolve => {
+                const box = document.createElement('div');
+                box.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';
+                box.innerHTML = '<div style="background:#fff;color:#111;border-radius:16px;padding:20px;max-width:320px;width:100%;text-align:center;max-height:100%;overflow:auto"><b>Two-factor code</b><div></div><input inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" style="width:100%;border:1px solid #999;border-radius:8px;padding:10px;margin:12px 0;text-align:center"><p style="color:#c00;font-size:12px"></p><button style="width:100%;background:#111;color:#fff;border-radius:8px;padding:10px">Verify</button><button style="padding:10px">Cancel</button></div>';
+                const [info, input, message] = [box.querySelector('div div'), box.querySelector('input'), box.querySelector('p')];
+                const [ok, cancel] = box.querySelectorAll('button');
+                if (setup) {
+                    const qr = document.createElement('img'); qr.src = setup.qr_code; qr.style.cssText = 'width:180px;margin:8px auto;display:block';
+                    const text = document.createElement('p'); text.style.cssText = 'font-size:12px;word-break:break-all;user-select:all';
+                    text.textContent = 'Add this key in Google Authenticator: ' + setup.secret;
+                    info.append(qr, text);
+                }
+                const done = value => { box.remove(); resolve(value); };
+                let tries = 0;
+                cancel.onclick = () => done(false);
+                ok.onclick = async () => {
+                    if (!/^[0-9]{6}$/.test(input.value)) return message.textContent = 'Enter the 6-digit code.';
+                    ok.disabled = true;
+                    const { error } = await mfa.challengeAndVerify({ factorId, code: input.value });
+                    ok.disabled = false; input.value = '';
+                    if (!error) { done(true); loadCloudProducts(); loadCloudOrders(); return; }
+                    message.textContent = 'Wrong or expired code.';
+                    if (++tries >= 5) done(false);
+                };
+                document.body.appendChild(box);
+            });
+        }
+
         // ---- Cloudflare Turnstile (the secret key stays in Supabase) ----
         const TURNSTILE_SITE_KEY = '0x4AAAAAAHAoY4Qvg1pKfrJn';
         function getCaptchaToken() {
@@ -3189,7 +3235,7 @@
                 if (error) throw error;
             }).catch(e => showToast('Delete failed: ' + e.message));
         }
-        function adminDeleteProduct(id) { deleteCloudProduct(id); products = products.filter(p => p.id !== id); saveProducts(); renderProducts(); initCustomStudio(); renderAdminPanel(); showToast('Product removed'); }
+        function adminDeleteProduct(id) { if (!confirm('Delete this product for everyone? This cannot be undone.')) return; deleteCloudProduct(id); products = products.filter(p => p.id !== id); saveProducts(); renderProducts(); initCustomStudio(); renderAdminPanel(); showToast('Product removed'); }
         function ensureInv() {
             let changed = false;
             products.forEach(p => { if (!inv[p.id]) { inv[p.id] = { qty: p.id % 5 === 0 ? 3 : 12, reorder: 5 }; changed = true; } });
@@ -3253,7 +3299,7 @@
             }).join('') : '<p class="text-xs text-zinc-500 glass rounded-2xl p-4 text-center">No feedback in this filter.</p>');
         }
         function adminReplyFeedback(id) { const f = feedbacksDB.find(x => x.id === id); if (!f) return; f.reply = ($('fbReply_' + id)?.value || '').trim(); changeCloudFeedback(id, { reply: f.reply }); lsSet('vastra_feedbacks', feedbacksDB); updateFeedbackNotificationBadges(); renderAdminFeedbacks(); showToast('Reply saved!'); }
-        function adminDeleteFeedback(id) { changeCloudFeedback(id, null); feedbacksDB = feedbacksDB.filter(x => x.id !== id); lsSet('vastra_feedbacks', feedbacksDB); updateFeedbackNotificationBadges(); renderAdminFeedbacks(); showToast('Feedback deleted'); }
+        function adminDeleteFeedback(id) { if (!confirm('Delete this feedback permanently?')) return; changeCloudFeedback(id, null); feedbacksDB = feedbacksDB.filter(x => x.id !== id); lsSet('vastra_feedbacks', feedbacksDB); updateFeedbackNotificationBadges(); renderAdminFeedbacks(); showToast('Feedback deleted'); }
         function exportCSV(type) {
             let rows = [], name = type + '.csv';
             if (type === 'orders') { rows = [['id', 'user', 'date', 'total', 'method', 'status'], ...ordersDB.map(o => [o.id, o.userContact, o.date, o.total, o.method, o.cancelled ? 'Cancelled' : 'Active'])]; }
