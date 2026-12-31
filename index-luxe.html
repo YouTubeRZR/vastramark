@@ -3651,5 +3651,23 @@ main button:active,footer a:active{transform:perspective(400px) rotateX(18deg) s
     document.getElementById('community')?.before(tape('two', 'Wear presence'));
 })();
 </script>
+<style>
+/* ---- neon: static glow, only opacity animates ---- */
+:root{--n1:#00e5ff;--n2:#ff2bd6}
+.lx h1{text-shadow:0 0 8px #fff,0 0 22px var(--n1),0 0 48px var(--n1)}
+.lx b,.r3 h2{text-shadow:0 0 10px var(--n2),0 0 30px var(--n2)}
+.lx small,.orbit p{color:var(--n1);text-shadow:0 0 10px var(--n1)}
+.lx a,.lx em,.ax-shop{border-color:var(--n1)!important;box-shadow:0 0 10px var(--n1),inset 0 0 10px rgba(0,229,255,.35)}
+.lx-panel{border-top:2px solid var(--n2)!important;box-shadow:0 -6px 24px -8px var(--n2)}
+.r3-card,.orbit button{border-color:var(--n1)!important;box-shadow:0 0 14px rgba(0,229,255,.55)}
+.ax-bar{background:linear-gradient(90deg,var(--n1),var(--n2))!important;box-shadow:0 0 12px var(--n2)}
+.ax-facts b,.tape div{color:var(--n1)!important;text-shadow:0 0 12px var(--n1)}
+.tape.two div{color:var(--n2)!important;text-shadow:0 0 12px var(--n2)}
+html.dark h2{text-shadow:0 0 14px rgba(0,229,255,.75)}
+html.dark [id$="Grid"]>*,html.dark article,html.dark #feedback>*,html.dark #subscribe>*,html.dark #customize>*,html.dark header nav{box-shadow:0 0 0 1px rgba(0,229,255,.35),0 0 18px -4px rgba(255,43,214,.45)}
+.lx-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--n1),var(--n2),var(--n1));box-shadow:0 0 18px var(--n2);animation:np 2.4s ease-in-out infinite}
+@keyframes np{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.lx-hero::after{animation:none}}
+</style>
 </body>
 </html>
