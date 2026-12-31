@@ -934,7 +934,7 @@ h2{text-transform:uppercase;letter-spacing:.06em}
                                     </div>
                                 </div>
                                 <span class="bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-[10px] font-extrabold uppercase tracking-wider px-4 py-2 rounded-xl shrink-0 text-center">Choose File</span>
-                                <input id="customDesignFile" type="file" accept=".png,.jpg,.jpeg,.webp,.svg,image/*" onchange="handleCustomDesignUpload(event)" class="hidden">
+                                <input id="customDesignFile" type="file" accept="image/jpeg,image/png,image/webp" onchange="handleCustomDesignUpload(event)" class="hidden">
                             </label>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -2575,7 +2575,7 @@ h2{text-transform:uppercase;letter-spacing:.06em}
                 itemsCount: cart.reduce((s, it) => s + (it.qty || 1), 0), total: finalTotal, method,
                 statusIndex: 0, accepted: false, cancelled: false, exchangeRequested: false, shipName: name, address,
                 advanceRequired: needsAdvance, advancePct: needsAdvance ? codAdvancePct : 0, advancePaid: adv, balanceDue: Math.max(0, finalTotal - adv),
-                items: cart.map(it => ({ id: it.custom ? null : it.id, img: it.custom ? it.custom.baseImg : it.img, name: it.custom ? it.custom.name : it.name, qty: it.qty, size: it.custom ? it.custom.size : it.size, color: it.color, zodiacSign: it.zodiacSign || '', recipient: it.recipient || '', recipientNote: it.recipientNote || '' }))
+                items: cart.map(it => ({ id: it.custom ? null : it.id, design: it.custom?.design || null, img: it.custom ? it.custom.baseImg : it.img, name: it.custom ? it.custom.name : it.name, qty: it.qty, size: it.custom ? it.custom.size : it.size, color: it.color, zodiacSign: it.zodiacSign || '', recipient: it.recipient || '', recipientNote: it.recipientNote || '' }))
             };
             if (placingOrder) return;
             placingOrder = true;
@@ -2824,13 +2824,28 @@ h2{text-transform:uppercase;letter-spacing:.06em}
             });
             updateCustomPreview();
         }
-        function handleCustomDesignUpload(e) {
-            const file = e.target.files?.[0]; if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => { customState.designDataUrl = String(reader.result || ''); customState.designName = file.name; $('customFileLabel').textContent = file.name; updateCustomPreview(); showToast('Design uploaded!'); };
-            reader.readAsDataURL(file);
+        async function downloadDesign(path) {
+            const { data, error } = await vastraSupabaseClient.storage.from('custom-designs').createSignedUrl(path, 60, { download: true });
+            if (error) return showToast('Could not open the design.');
+            const link = document.createElement('a'); link.href = data.signedUrl; document.body.appendChild(link); link.click(); link.remove();
         }
-        function clearCustomDesign() { customState.designDataUrl = ''; customState.designName = ''; customState.offsetX = 0; customState.offsetY = 0; customState.flipped = false; $('customTextInput').value = ''; $('customFileLabel').textContent = 'Upload PNG, JPG, WEBP or SVG'; updateCustomPreview(); }
+        async function uploadFile(kind, dataUrl) {
+            const { data, error } = await vastraSupabaseClient.functions.invoke('upload-file', { body: { kind, data: dataUrl.split(',')[1] } });
+            if (error || !data?.path) throw new Error((await error?.context?.json?.().catch(() => null))?.error || 'Upload failed');
+            return data;
+        }
+        async function handleCustomDesignUpload(e) {
+            const file = e.target.files?.[0]; e.target.value = ''; if (!file) return;
+            if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 8 * 1024 * 1024) return showToast('Use a JPG, PNG or WebP image under 8 MB.');
+            if (!(await vastraSupabaseClient.auth.getSession()).data.session) return showToast('Please log in to upload a design.');
+            try {
+                const small = await compressImage(file);  // redraws the picture and drops hidden data
+                const saved = await uploadFile('design', small);
+                customState.designDataUrl = small; customState.design = saved.path; customState.designName = 'Your design';
+                $('customFileLabel').textContent = 'Design uploaded'; updateCustomPreview(); showToast('Design uploaded!');
+            } catch (err) { showToast(err?.message || 'Could not read that image.'); }
+        }
+        function clearCustomDesign() { customState.design = ''; customState.designDataUrl = ''; customState.designName = ''; customState.offsetX = 0; customState.offsetY = 0; customState.flipped = false; $('customTextInput').value = ''; $('customFileLabel').textContent = 'Upload PNG, JPG, WEBP or SVG'; updateCustomPreview(); }
         function resetCustomPosition() { customState.offsetX = 0; customState.offsetY = 0; updateCustomPreview(); }
         function shareCustomWhatsApp() {
             const base = products.find(p => p.id === customState.baseId) || products[0];
@@ -2866,7 +2881,7 @@ h2{text-transform:uppercase;letter-spacing:.06em}
         }
         function orderCustomPiece(go) {
             const base = products.find(p => p.id === customState.baseId) || products[0];
-            cart.push({ id: Date.now(), qty: 1, custom: { name: 'Custom ' + base.name, price: base.price + CUSTOM_FEE, size: customState.size, baseImg: base.img, designDataUrl: customState.designDataUrl } });
+            cart.push({ id: Date.now(), qty: 1, custom: { name: 'Custom ' + base.name, price: base.price + CUSTOM_FEE, size: customState.size, baseImg: base.img, designDataUrl: customState.designDataUrl, design: customState.design || null } });
             updateCartUI(); if (go) openCheckoutModal(); else { toggleCartDrawer(true); showToast('Custom piece added!'); }
         }
 
@@ -3007,7 +3022,7 @@ h2{text-transform:uppercase;letter-spacing:.06em}
                 const st = ['Placed', 'Packed', 'Shipped', 'Delivered'], idx = Math.max(0, Math.min(3, Number(o.statusIndex ?? 0)));
                 const codRec = getCodLimitRecord(o.userContact);
                 const statusBadge = exRejected(o) ? '<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-500">Exchange rejected</span>' : o.cancelled ? `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-500">Cancelled by ${esc(o.cancelledBy || 'Admin')}</span>` : `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full ${idx === 3 ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-sky-500/15 text-sky-600 dark:text-sky-400'}">${o.accepted ? 'Accepted • ' : ''}${st[idx]}</span>`;
-                return `<div class="glass rounded-2xl p-3.5 text-xs space-y-2.5"><div class="flex flex-wrap items-center justify-between gap-2"><div><span class="font-black">Order #${esc(o.id)}</span> <span class="text-zinc-500">• ${esc(o.userContact)} • ₹${o.total} (${esc(o.method)})</span></div><div class="flex items-center gap-1.5">${statusBadge}${String(o.method).toUpperCase() === 'COD' ? '' : `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full ${o.paid ? 'bg-emerald-500/15 text-emerald-600' : 'bg-rose-500/15 text-rose-500'}">${o.refunded ? 'REFUNDED' : o.paid ? 'PAID' : 'UNPAID'}</span>`}${o.exchangeRequested && !exRejected(o) ? `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300">Exchange</span>` : ''}</div></div>${o.method === 'COD' ? `<p class="text-[10px] text-zinc-500">COD Limit: <b>${codRec.remainingCancels ?? 3}/${codRec.maxLimit ?? 3}</b>${o.advanceRequired ? ` • Adv ₹${o.advancePaid} / Bal ₹${o.balanceDue}` : ''}</p>` : ''}<div class="flex flex-wrap items-center gap-1.5">${o.cancelled || isPending(o) ? '' : st.map((lbl, i) => `<button type="button" onclick="adminSetOrderStage('${esc(o.id)}',${i})" ${o.cancelled || i < idx ? 'disabled' : ''} class="disabled:opacity-35 disabled:cursor-not-allowed px-2.5 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${!o.cancelled && i === idx ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950' : 'glass'}">${lbl}</button>`).join('')}${isPending(o) ? `<button type="button" onclick="adminAcceptOrder('${esc(o.id)}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-600 text-white cursor-pointer">Accept</button>` : ''}${!o.cancelled && idx < 2 ? `<button type="button" onclick="adminCancelOrder('${esc(o.id)}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-rose-600 text-white cursor-pointer">Cancel</button>` : ''}</div></div>`;
+                return `<div class="glass rounded-2xl p-3.5 text-xs space-y-2.5"><div class="flex flex-wrap items-center justify-between gap-2"><div><span class="font-black">Order #${esc(o.id)}</span> <span class="text-zinc-500">• ${esc(o.userContact)} • ₹${o.total} (${esc(o.method)})</span></div><div class="flex items-center gap-1.5">${(o.items || []).filter(i => i.design).map(i => `<button type="button" onclick="downloadDesign('${esc(i.design)}')" class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600">Download design</button>`).join('')}${statusBadge}${String(o.method).toUpperCase() === 'COD' ? '' : `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full ${o.paid ? 'bg-emerald-500/15 text-emerald-600' : 'bg-rose-500/15 text-rose-500'}">${o.refunded ? 'REFUNDED' : o.paid ? 'PAID' : 'UNPAID'}</span>`}${o.exchangeRequested && !exRejected(o) ? `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300">Exchange</span>` : ''}</div></div>${o.method === 'COD' ? `<p class="text-[10px] text-zinc-500">COD Limit: <b>${codRec.remainingCancels ?? 3}/${codRec.maxLimit ?? 3}</b>${o.advanceRequired ? ` • Adv ₹${o.advancePaid} / Bal ₹${o.balanceDue}` : ''}</p>` : ''}<div class="flex flex-wrap items-center gap-1.5">${o.cancelled || isPending(o) ? '' : st.map((lbl, i) => `<button type="button" onclick="adminSetOrderStage('${esc(o.id)}',${i})" ${o.cancelled || i < idx ? 'disabled' : ''} class="disabled:opacity-35 disabled:cursor-not-allowed px-2.5 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${!o.cancelled && i === idx ? 'bg-zinc-950 dark:bg-white text-white dark:text-zinc-950' : 'glass'}">${lbl}</button>`).join('')}${isPending(o) ? `<button type="button" onclick="adminAcceptOrder('${esc(o.id)}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-600 text-white cursor-pointer">Accept</button>` : ''}${!o.cancelled && idx < 2 ? `<button type="button" onclick="adminCancelOrder('${esc(o.id)}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-rose-600 text-white cursor-pointer">Cancel</button>` : ''}</div></div>`;
             }).join('') : requests.length ? '' : '<p class="text-xs text-zinc-500 glass rounded-2xl p-4 text-center">No orders in this filter.</p>'));
         }
         function adminAcceptOrder(id) { const o = ordersDB.find(x => String(x.id) === String(id)); if (!o) return; if (o.cancelled) return; o.accepted = true; updateCloudOrder(o); saveAuthState(); renderAdminPanel(); syncOpenAccountOrdersIfVisible(); showToast(`Order #${id} accepted`); }
@@ -3249,12 +3264,7 @@ h2{text-transform:uppercase;letter-spacing:.06em}
             for (const k in node) {
                 const v = node[k];
                 if (typeof v === 'string' && v.startsWith('data:image/')) {
-                    const blob = await (await fetch(v)).blob();
-                    const path = `${crypto.randomUUID()}.${blob.type.split('/')[1]}`;
-                    const bucket = vastraSupabaseClient.storage.from('product-images');
-                    const { error } = await bucket.upload(path, blob, { contentType: blob.type });
-                    if (error) throw error;
-                    node[k] = bucket.getPublicUrl(path).data.publicUrl;
+                    node[k] = (await uploadFile('product', v)).url;
                 } else if (v && typeof v === 'object') await uploadImages(v);
             }
         }
@@ -3347,7 +3357,8 @@ h2{text-transform:uppercase;letter-spacing:.06em}
             if (type === 'orders') { rows = [['id', 'user', 'date', 'total', 'method', 'status'], ...ordersDB.map(o => [o.id, o.userContact, o.date, o.total, o.method, o.cancelled ? 'Cancelled' : 'Active'])]; }
             else if (type === 'feedback') { rows = [['id', 'name', 'topic', 'rating', 'message', 'reply'], ...feedbacksDB.map(f => [f.id, f.name, f.topic, f.rating, f.message, f.reply || ''])]; }
             else { ensureInv(); rows = [['id', 'name', 'category', 'qty', 'reorder'], ...products.map(p => [p.id, p.name, p.category, inv[p.id]?.qty ?? 0, inv[p.id]?.reorder ?? 5])]; }
-            const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+            const csvCell = v => '"' + String(v ?? '').replace(/^(?=[=+\-@\t\r])/, "'").replace(/"/g, '""') + '"';
+            const csv = rows.map(r => r.map(csvCell).join(',')).join('\n');
             try { const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); } catch (e) {}
             showToast(`Exported ${name}`);
         }
